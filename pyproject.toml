@@ -11,12 +11,15 @@ requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11", "build>=1.2", "hatchling>=1.25"]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11", "build>=1.2", "hatchling>=1.25", "httpx>=0.27"]
+# The local browser workbench. `import dreamlab` and the `dreamlab` command never need these.
+studio = ["fastapi>=0.115", "uvicorn>=0.30", "python-multipart>=0.0.18"]
 # Vendor SDKs belong to user-written adapters. The shipped HTTP clients need only the standard library.
 model = []
 
 [project.scripts]
 dreamlab = "dreamlab.cli:main"
+dreamlab-studio = "dreamlab.studio.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dreamlab"]

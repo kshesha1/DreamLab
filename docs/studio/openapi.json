@@ -1,0 +1,7746 @@
+{
+ "components": {
+  "schemas": {
+   "Absent": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "missing",
+       "unmeasured",
+       "unavailable"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "reason"
+    ],
+    "title": "Absent",
+    "type": "object"
+   },
+   "Accepted": {
+    "additionalProperties": false,
+    "description": "A queued operation. Poll the job for its outcome.",
+    "properties": {
+     "job": {
+      "title": "Job",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "resource": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Resource"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "job",
+     "phase"
+    ],
+    "title": "Accepted",
+    "type": "object"
+   },
+   "AggregateRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "analysisHandles": {
+      "items": {
+       "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Analysishandles",
+      "type": "array"
+     },
+     "baseline": {
+      "$ref": "#/components/schemas/Method"
+     },
+     "law": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Law",
+      "type": "string"
+     },
+     "treatment": {
+      "$ref": "#/components/schemas/Method"
+     }
+    },
+    "required": [
+     "analysisHandles",
+     "treatment",
+     "baseline",
+     "law"
+    ],
+    "title": "AggregateRequest",
+    "type": "object"
+   },
+   "AggregateView": {
+    "additionalProperties": false,
+    "properties": {
+     "bootstrap": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bootstrap"
+     },
+     "groupDifferences": {
+      "additionalProperties": {
+       "discriminator": {
+        "mapping": {
+         "complete": "#/components/schemas/Measured",
+         "missing": "#/components/schemas/Absent",
+         "unavailable": "#/components/schemas/Absent",
+         "unmeasured": "#/components/schemas/Absent"
+        },
+        "propertyName": "status"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/Measured"
+        },
+        {
+         "$ref": "#/components/schemas/Absent"
+        }
+       ]
+      },
+      "title": "Groupdifferences",
+      "type": "object"
+     },
+     "histories": {
+      "items": {
+       "$ref": "#/components/schemas/HistoryRow"
+      },
+      "title": "Histories",
+      "type": "array"
+     },
+     "independentGroups": {
+      "title": "Independentgroups",
+      "type": "integer"
+     },
+     "mean": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Mean"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "population": {
+      "title": "Population",
+      "type": "string"
+     },
+     "sd": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Sd"
+     },
+     "se": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Se"
+     },
+     "weighting": {
+      "title": "Weighting",
+      "type": "string"
+     }
+    },
+    "required": [
+     "population",
+     "weighting",
+     "mean",
+     "independentGroups",
+     "histories",
+     "groupDifferences",
+     "sd",
+     "se",
+     "bootstrap",
+     "notes"
+    ],
+    "title": "AggregateView",
+    "type": "object"
+   },
+   "AnalysisRef": {
+    "additionalProperties": false,
+    "properties": {
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "partial": {
+      "title": "Partial",
+      "type": "boolean"
+     },
+     "persisted": {
+      "title": "Persisted",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "handle",
+     "name",
+     "persisted",
+     "partial"
+    ],
+    "title": "AnalysisRef",
+    "type": "object"
+   },
+   "AnalysisRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "epsilon": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "pattern": "^\\d+(\\.\\d+|/[1-9]\\d*)?$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Epsilon"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "partial": {
+      "default": false,
+      "title": "Partial",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "AnalysisRequest",
+    "type": "object"
+   },
+   "ArmRef": {
+    "additionalProperties": false,
+    "properties": {
+     "aliasEmpty": {
+      "title": "Aliasempty",
+      "type": "boolean"
+     },
+     "baseline": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline"
+     },
+     "blocks": {
+      "title": "Blocks",
+      "type": "integer"
+     },
+     "candidateDepth": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Candidatedepth"
+     },
+     "deterministic": {
+      "title": "Deterministic",
+      "type": "boolean"
+     },
+     "estimateLabel": {
+      "title": "Estimatelabel",
+      "type": "string"
+     },
+     "evidenceType": {
+      "title": "Evidencetype",
+      "type": "string"
+     },
+     "external": {
+      "title": "External",
+      "type": "boolean"
+     },
+     "finalLimit": {
+      "title": "Finallimit",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "maxQueries": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Maxqueries"
+     },
+     "reader": {
+      "title": "Reader",
+      "type": "string"
+     },
+     "recovery": {
+      "title": "Recovery",
+      "type": "string"
+     },
+     "renderer": {
+      "title": "Renderer",
+      "type": "string"
+     },
+     "repeats": {
+      "title": "Repeats",
+      "type": "integer"
+     },
+     "rho": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rho"
+     },
+     "scoreKind": {
+      "title": "Scorekind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "reader",
+     "scoreKind",
+     "evidenceType",
+     "recovery",
+     "rho",
+     "maxQueries",
+     "candidateDepth",
+     "repeats",
+     "blocks",
+     "finalLimit",
+     "renderer",
+     "aliasEmpty",
+     "deterministic",
+     "external",
+     "estimateLabel",
+     "baseline"
+    ],
+    "title": "ArmRef",
+    "type": "object"
+   },
+   "BestValue": {
+    "additionalProperties": false,
+    "properties": {
+     "arm": {
+      "title": "Arm",
+      "type": "string"
+     },
+     "law": {
+      "title": "Law",
+      "type": "string"
+     },
+     "left": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Left"
+     },
+     "leftWinners": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "title": "Leftwinners",
+      "type": "array"
+     },
+     "right": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Right"
+     },
+     "rightWinners": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "title": "Rightwinners",
+      "type": "array"
+     }
+    },
+    "required": [
+     "arm",
+     "law",
+     "left",
+     "right",
+     "leftWinners",
+     "rightWinners"
+    ],
+    "title": "BestValue",
+    "type": "object"
+   },
+   "Body_add_source_api_v1_sources_post": {
+    "properties": {
+     "file": {
+      "contentMediaType": "application/octet-stream",
+      "format": "binary",
+      "title": "File",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "trace",
+       "case",
+       "design",
+       "laws"
+      ],
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "file"
+    ],
+    "title": "Body_add_source_api_v1_sources_post",
+    "type": "object"
+   },
+   "Budget": {
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit",
+     "mode",
+     "limit"
+    ],
+    "title": "Budget",
+    "type": "object"
+   },
+   "BudgetIn": {
+    "additionalProperties": false,
+    "properties": {
+     "limit": {
+      "minimum": 0.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "mode": {
+      "enum": [
+       "exact",
+       "at_most"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "unit": {
+      "enum": [
+       "items",
+       "cost"
+      ],
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "unit",
+     "mode",
+     "limit"
+    ],
+    "title": "BudgetIn",
+    "type": "object"
+   },
+   "Capabilities": {
+    "additionalProperties": false,
+    "properties": {
+     "api": {
+      "title": "Api",
+      "type": "string"
+     },
+     "canCreate": {
+      "title": "Cancreate",
+      "type": "boolean"
+     },
+     "canExport": {
+      "title": "Canexport",
+      "type": "boolean"
+     },
+     "canResume": {
+      "title": "Canresume",
+      "type": "boolean"
+     },
+     "canRevealText": {
+      "title": "Canrevealtext",
+      "type": "boolean"
+     },
+     "engine": {
+      "title": "Engine",
+      "type": "string"
+     },
+     "fts5": {
+      "title": "Fts5",
+      "type": "boolean"
+     },
+     "limits": {
+      "$ref": "#/components/schemas/Limit"
+     },
+     "providers": {
+      "items": {
+       "$ref": "#/components/schemas/ProviderView"
+      },
+      "title": "Providers",
+      "type": "array"
+     },
+     "python": {
+      "title": "Python",
+      "type": "string"
+     },
+     "readOnly": {
+      "title": "Readonly",
+      "type": "boolean"
+     },
+     "readers": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Readers",
+      "type": "array"
+     },
+     "recoveryKinds": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Recoverykinds",
+      "type": "array"
+     },
+     "redactionProfiles": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Redactionprofiles",
+      "type": "array"
+     },
+     "remoteEnabled": {
+      "title": "Remoteenabled",
+      "type": "boolean"
+     },
+     "sqlite": {
+      "title": "Sqlite",
+      "type": "string"
+     }
+    },
+    "required": [
+     "engine",
+     "api",
+     "python",
+     "sqlite",
+     "fts5",
+     "readOnly",
+     "canCreate",
+     "canResume",
+     "canExport",
+     "canRevealText",
+     "readers",
+     "recoveryKinds",
+     "providers",
+     "redactionProfiles",
+     "limits",
+     "remoteEnabled"
+    ],
+    "title": "Capabilities",
+    "type": "object"
+   },
+   "CaseEdits": {
+    "additionalProperties": false,
+    "description": "The only parts of a draft a person may change. The original proposal is never accepted from a client.",
+    "properties": {
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BudgetIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "events": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Events"
+     },
+     "memories": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memories"
+     },
+     "private": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Private"
+     },
+     "tasks": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasks"
+     }
+    },
+    "title": "CaseEdits",
+    "type": "object"
+   },
+   "CaseList": {
+    "additionalProperties": false,
+    "properties": {
+     "cases": {
+      "items": {
+       "$ref": "#/components/schemas/CaseView"
+      },
+      "title": "Cases",
+      "type": "array"
+     }
+    },
+    "required": [
+     "cases"
+    ],
+    "title": "CaseList",
+    "type": "object"
+   },
+   "CaseRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "acceptProvisional": {
+      "default": false,
+      "title": "Acceptprovisional",
+      "type": "boolean"
+     },
+     "caseEdits": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CaseEdits"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "draft": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Draft"
+     },
+     "review": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ReviewIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     }
+    },
+    "title": "CaseRequest",
+    "type": "object"
+   },
+   "CaseView": {
+    "additionalProperties": false,
+    "properties": {
+     "budget": {
+      "$ref": "#/components/schemas/Budget"
+     },
+     "capabilities": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Capabilities",
+      "type": "array"
+     },
+     "events": {
+      "title": "Events",
+      "type": "integer"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "laws": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Laws",
+      "type": "array"
+     },
+     "memories": {
+      "title": "Memories",
+      "type": "integer"
+     },
+     "origin": {
+      "enum": [
+       "workspace",
+       "registered"
+      ],
+      "title": "Origin",
+      "type": "string"
+     },
+     "provisional": {
+      "title": "Provisional",
+      "type": "boolean"
+     },
+     "semanticDigest": {
+      "title": "Semanticdigest",
+      "type": "string"
+     },
+     "singleTask": {
+      "title": "Singletask",
+      "type": "boolean"
+     },
+     "tasks": {
+      "title": "Tasks",
+      "type": "integer"
+     },
+     "validation": {
+      "title": "Validation",
+      "type": "string"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "handle",
+     "label",
+     "validation",
+     "capabilities",
+     "budget",
+     "memories",
+     "tasks",
+     "events",
+     "laws",
+     "singleTask",
+     "provisional",
+     "warnings",
+     "semanticDigest",
+     "origin"
+    ],
+    "title": "CaseView",
+    "type": "object"
+   },
+   "ColumnRef": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "metric",
+       "set",
+       "sets",
+       "text",
+       "count",
+       "flag",
+       "json"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "kind"
+    ],
+    "title": "ColumnRef",
+    "type": "object"
+   },
+   "CompareRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "idMap": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "patternProperties": {
+          "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+           "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+           "type": "string"
+          }
+         },
+         "type": "object"
+        },
+        "propertyNames": {
+         "enum": [
+          "memories",
+          "tasks"
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idmap"
+     },
+     "leftRun": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Leftrun",
+      "type": "string"
+     },
+     "requireParity": {
+      "default": false,
+      "title": "Requireparity",
+      "type": "boolean"
+     },
+     "rightRun": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Rightrun",
+      "type": "string"
+     }
+    },
+    "required": [
+     "leftRun",
+     "rightRun"
+    ],
+    "title": "CompareRequest",
+    "type": "object"
+   },
+   "CompareView": {
+    "additionalProperties": false,
+    "properties": {
+     "bestValues": {
+      "items": {
+       "$ref": "#/components/schemas/BestValue"
+      },
+      "title": "Bestvalues",
+      "type": "array"
+     },
+     "checks": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "differingAxes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Differingaxes",
+      "type": "array"
+     },
+     "firstMismatch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Firstmismatch"
+     },
+     "note": {
+      "title": "Note",
+      "type": "string"
+     },
+     "origins": {
+      "additionalProperties": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "title": "Origins",
+      "type": "object"
+     },
+     "parity": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parity"
+     },
+     "provenanceDiffers": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provenancediffers"
+     }
+    },
+    "required": [
+     "parity",
+     "firstMismatch",
+     "checks",
+     "provenanceDiffers",
+     "origins",
+     "differingAxes",
+     "bestValues",
+     "note"
+    ],
+    "title": "CompareView",
+    "type": "object"
+   },
+   "Confirmation": {
+    "additionalProperties": false,
+    "properties": {
+     "costUsd": {
+      "anyOf": [
+       {
+        "maxLength": 40,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Costusd"
+     },
+     "externalCalls": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Externalcalls"
+     },
+     "retainContent": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retaincontent"
+     },
+     "uncertainCalls": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Uncertaincalls"
+     }
+    },
+    "title": "Confirmation",
+    "type": "object"
+   },
+   "Contrast": {
+    "additionalProperties": false,
+    "properties": {
+     "ledger": {
+      "items": {
+       "$ref": "#/components/schemas/LedgerRow"
+      },
+      "title": "Ledger",
+      "type": "array"
+     },
+     "left": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Left",
+      "type": "array"
+     },
+     "right": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Right",
+      "type": "array"
+     },
+     "total": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Total"
+     }
+    },
+    "required": [
+     "left",
+     "right",
+     "total",
+     "ledger"
+    ],
+    "title": "Contrast",
+    "type": "object"
+   },
+   "Credit": {
+    "additionalProperties": false,
+    "properties": {
+     "item": {
+      "title": "Item",
+      "type": "string"
+     },
+     "mcSe": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mcse"
+     },
+     "value": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "item",
+     "value",
+     "mcSe"
+    ],
+    "title": "Credit",
+    "type": "object"
+   },
+   "Destination": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Active",
+      "type": "array"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "active",
+     "eligible",
+     "cost"
+    ],
+    "title": "Destination",
+    "type": "object"
+   },
+   "DraftRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "budget": {
+      "$ref": "#/components/schemas/BudgetIn"
+     },
+     "builder": {
+      "enum": [
+       "rules",
+       "model"
+      ],
+      "title": "Builder",
+      "type": "string"
+     },
+     "confirmation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Confirmation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "providerAlias": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Provideralias"
+     },
+     "redactionProfile": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Redactionprofile"
+     },
+     "session": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Session",
+      "type": "string"
+     },
+     "singleTask": {
+      "default": false,
+      "title": "Singletask",
+      "type": "boolean"
+     },
+     "source": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Source",
+      "type": "string"
+     },
+     "through": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Through",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "session",
+     "through",
+     "builder",
+     "budget"
+    ],
+    "title": "DraftRequest",
+    "type": "object"
+   },
+   "DraftView": {
+    "additionalProperties": false,
+    "properties": {
+     "builder": {
+      "title": "Builder",
+      "type": "string"
+     },
+     "case": {
+      "additionalProperties": true,
+      "title": "Case",
+      "type": "object"
+     },
+     "constructionCalls": {
+      "title": "Constructioncalls",
+      "type": "integer"
+     },
+     "diagnostics": {
+      "additionalProperties": true,
+      "title": "Diagnostics",
+      "type": "object"
+     },
+     "evidence": {
+      "title": "Evidence",
+      "type": "string"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "provisional": {
+      "title": "Provisional",
+      "type": "boolean"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "review": {
+      "additionalProperties": true,
+      "title": "Review",
+      "type": "object"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "verification": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Verification",
+      "type": "object"
+     }
+    },
+    "required": [
+     "handle",
+     "revision",
+     "status",
+     "reasons",
+     "provisional",
+     "builder",
+     "case",
+     "review",
+     "verification",
+     "diagnostics",
+     "constructionCalls",
+     "evidence"
+    ],
+    "title": "DraftView",
+    "type": "object"
+   },
+   "Empty": {
+    "additionalProperties": false,
+    "properties": {},
+    "title": "Empty",
+    "type": "object"
+   },
+   "Envelope_Accepted_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Accepted"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[Accepted]",
+    "type": "object"
+   },
+   "Envelope_AggregateView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/AggregateView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[AggregateView]",
+    "type": "object"
+   },
+   "Envelope_Capabilities_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Capabilities"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[Capabilities]",
+    "type": "object"
+   },
+   "Envelope_CaseList_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CaseList"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[CaseList]",
+    "type": "object"
+   },
+   "Envelope_CaseView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CaseView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[CaseView]",
+    "type": "object"
+   },
+   "Envelope_CompareView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CompareView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[CompareView]",
+    "type": "object"
+   },
+   "Envelope_DraftView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/DraftView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[DraftView]",
+    "type": "object"
+   },
+   "Envelope_ExplanationView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/ExplanationView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[ExplanationView]",
+    "type": "object"
+   },
+   "Envelope_JobList_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/JobList"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[JobList]",
+    "type": "object"
+   },
+   "Envelope_JobView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/JobView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[JobView]",
+    "type": "object"
+   },
+   "Envelope_LineageView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/LineageView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[LineageView]",
+    "type": "object"
+   },
+   "Envelope_PlanList_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PlanList"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[PlanList]",
+    "type": "object"
+   },
+   "Envelope_PlanView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PlanView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[PlanView]",
+    "type": "object"
+   },
+   "Envelope_ReportView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/ReportView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[ReportView]",
+    "type": "object"
+   },
+   "Envelope_RevealView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/RevealView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[RevealView]",
+    "type": "object"
+   },
+   "Envelope_RunDetail_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/RunDetail"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[RunDetail]",
+    "type": "object"
+   },
+   "Envelope_RunList_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/RunList"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[RunList]",
+    "type": "object"
+   },
+   "Envelope_SessionView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/SessionView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[SessionView]",
+    "type": "object"
+   },
+   "Envelope_Snapshot_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Snapshot"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[Snapshot]",
+    "type": "object"
+   },
+   "Envelope_SourceBody_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/SourceBody"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[SourceBody]",
+    "type": "object"
+   },
+   "Envelope_SourceList_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/SourceList"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[SourceList]",
+    "type": "object"
+   },
+   "Envelope_SourceView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/SourceView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[SourceView]",
+    "type": "object"
+   },
+   "Envelope_Study_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Study"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[Study]",
+    "type": "object"
+   },
+   "Envelope_TablePage_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/TablePage"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[TablePage]",
+    "type": "object"
+   },
+   "Envelope_TwinView_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/TwinView"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "data"
+    ],
+    "title": "Envelope[TwinView]",
+    "type": "object"
+   },
+   "ErrorBody": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "details": {
+      "title": "Details"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "namespace": {
+      "enum": [
+       "engine",
+       "studio"
+      ],
+      "title": "Namespace",
+      "type": "string"
+     },
+     "objectId": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Objectid"
+     },
+     "remedy": {
+      "default": "",
+      "title": "Remedy",
+      "type": "string"
+     },
+     "stage": {
+      "default": "",
+      "title": "Stage",
+      "type": "string"
+     }
+    },
+    "required": [
+     "namespace",
+     "code",
+     "message"
+    ],
+    "title": "ErrorBody",
+    "type": "object"
+   },
+   "Evidence": {
+    "additionalProperties": false,
+    "properties": {
+     "admitted": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Admitted",
+      "type": "array"
+     },
+     "coveredFinal": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coveredfinal"
+     },
+     "evicted": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evicted",
+      "type": "array"
+     },
+     "fetched": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Fetched",
+      "type": "array"
+     },
+     "final": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Final",
+      "type": "array"
+     },
+     "initial": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Initial",
+      "type": "array"
+     },
+     "missingAfter": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Missingafter"
+     },
+     "ranked": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ranked",
+      "type": "array"
+     },
+     "stop": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stop"
+     }
+    },
+    "required": [
+     "initial",
+     "ranked",
+     "fetched",
+     "admitted",
+     "evicted",
+     "final",
+     "stop",
+     "coveredFinal",
+     "missingAfter"
+    ],
+    "title": "Evidence",
+    "type": "object"
+   },
+   "ExplainRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "arm": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Arm",
+      "type": "string"
+     },
+     "law": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Law"
+     },
+     "target": {
+      "items": {
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Target",
+      "type": "array"
+     },
+     "task": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task"
+     },
+     "versus": {
+      "anyOf": [
+       {
+        "items": {
+         "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+         "type": "string"
+        },
+        "maxItems": 256,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Versus"
+     }
+    },
+    "required": [
+     "arm",
+     "target"
+    ],
+    "title": "ExplainRequest",
+    "type": "object"
+   },
+   "ExplanationView": {
+    "additionalProperties": false,
+    "properties": {
+     "arm": {
+      "title": "Arm",
+      "type": "string"
+     },
+     "background": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Background",
+      "type": "array"
+     },
+     "baseline": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Baseline"
+     },
+     "complete": {
+      "title": "Complete",
+      "type": "boolean"
+     },
+     "contrast": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Contrast"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "draws": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Draws"
+     },
+     "efficiencyResidual": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Efficiencyresidual"
+     },
+     "interactions": {
+      "items": {
+       "$ref": "#/components/schemas/Interaction"
+      },
+      "title": "Interactions",
+      "type": "array"
+     },
+     "law": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Law"
+     },
+     "ledger": {
+      "items": {
+       "$ref": "#/components/schemas/LedgerRow"
+      },
+      "title": "Ledger",
+      "type": "array"
+     },
+     "operands": {
+      "items": {
+       "$ref": "#/components/schemas/Operand"
+      },
+      "title": "Operands",
+      "type": "array"
+     },
+     "pairDraws": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pairdraws"
+     },
+     "scope": {
+      "title": "Scope",
+      "type": "string"
+     },
+     "scoreKind": {
+      "title": "Scorekind",
+      "type": "string"
+     },
+     "shapley": {
+      "items": {
+       "$ref": "#/components/schemas/Credit"
+      },
+      "title": "Shapley",
+      "type": "array"
+     },
+     "target": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Target",
+      "type": "array"
+     },
+     "targetScore": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Targetscore"
+     },
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task"
+     },
+     "verification": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Verification",
+      "type": "array"
+     }
+    },
+    "required": [
+     "arm",
+     "scoreKind",
+     "scope",
+     "target",
+     "background",
+     "task",
+     "law",
+     "baseline",
+     "targetScore",
+     "shapley",
+     "interactions",
+     "operands",
+     "efficiencyResidual",
+     "complete",
+     "draws",
+     "pairDraws",
+     "verification",
+     "ledger",
+     "contrast"
+    ],
+    "title": "ExplanationView",
+    "type": "object"
+   },
+   "ExportRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "const": "public",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "title": "ExportRequest",
+    "type": "object"
+   },
+   "Failure": {
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     "schema": {
+      "const": "dreamlab.studio/1",
+      "default": "dreamlab.studio/1",
+      "title": "Schema",
+      "type": "string"
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "title": "Failure",
+    "type": "object"
+   },
+   "HistoryRow": {
+    "additionalProperties": false,
+    "properties": {
+     "case": {
+      "title": "Case",
+      "type": "string"
+     },
+     "difference": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Difference"
+     },
+     "group": {
+      "title": "Group",
+      "type": "string"
+     },
+     "split": {
+      "title": "Split",
+      "type": "string"
+     }
+    },
+    "required": [
+     "case",
+     "group",
+     "split",
+     "difference"
+    ],
+    "title": "HistoryRow",
+    "type": "object"
+   },
+   "Impact": {
+    "additionalProperties": false,
+    "properties": {
+     "addedCost": {
+      "title": "Addedcost",
+      "type": "integer"
+     },
+     "background": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Background",
+      "type": "array"
+     },
+     "delta": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Delta"
+     },
+     "item": {
+      "title": "Item",
+      "type": "string"
+     },
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "massNegative": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Massnegative"
+     },
+     "massPositive": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Masspositive"
+     },
+     "massZero": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Masszero"
+     },
+     "taskVariance": {
+      "anyOf": [
+       {
+        "discriminator": {
+         "mapping": {
+          "complete": "#/components/schemas/Measured",
+          "missing": "#/components/schemas/Absent",
+          "unavailable": "#/components/schemas/Absent",
+          "unmeasured": "#/components/schemas/Absent"
+         },
+         "propertyName": "status"
+        },
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/Measured"
+         },
+         {
+          "$ref": "#/components/schemas/Absent"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Taskvariance"
+     },
+     "with": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "With"
+     },
+     "withEligible": {
+      "title": "Witheligible",
+      "type": "boolean"
+     },
+     "without": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Without"
+     },
+     "withoutEligible": {
+      "title": "Withouteligible",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "item",
+     "background",
+     "with",
+     "without",
+     "delta",
+     "withEligible",
+     "withoutEligible",
+     "addedCost",
+     "taskVariance",
+     "massPositive",
+     "massZero",
+     "massNegative",
+     "lineageHandle"
+    ],
+    "title": "Impact",
+    "type": "object"
+   },
+   "Interaction": {
+    "additionalProperties": false,
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "string"
+     },
+     "pair": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Pair",
+      "type": "array"
+     },
+     "value": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "index",
+     "pair",
+     "value"
+    ],
+    "title": "Interaction",
+    "type": "object"
+   },
+   "ItemRow": {
+    "additionalProperties": false,
+    "description": "One memory against the shown requests, holding every other active memory fixed.",
+    "properties": {
+     "active": {
+      "title": "Active",
+      "type": "boolean"
+     },
+     "delta": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Delta"
+     },
+     "item": {
+      "title": "Item",
+      "type": "string"
+     },
+     "replacements": {
+      "items": {
+       "$ref": "#/components/schemas/Destination"
+      },
+      "title": "Replacements",
+      "type": "array"
+     },
+     "tasks": {
+      "additionalProperties": {
+       "discriminator": {
+        "mapping": {
+         "complete": "#/components/schemas/Measured",
+         "missing": "#/components/schemas/Absent",
+         "unavailable": "#/components/schemas/Absent",
+         "unmeasured": "#/components/schemas/Absent"
+        },
+        "propertyName": "status"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/Measured"
+        },
+        {
+         "$ref": "#/components/schemas/Absent"
+        }
+       ]
+      },
+      "title": "Tasks",
+      "type": "object"
+     },
+     "toggle": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Destination"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "item",
+     "active",
+     "toggle",
+     "replacements",
+     "delta",
+     "tasks"
+    ],
+    "title": "ItemRow",
+    "type": "object"
+   },
+   "JobList": {
+    "additionalProperties": false,
+    "properties": {
+     "jobs": {
+      "items": {
+       "$ref": "#/components/schemas/JobView"
+      },
+      "title": "Jobs",
+      "type": "array"
+     }
+    },
+    "required": [
+     "jobs"
+    ],
+    "title": "JobList",
+    "type": "object"
+   },
+   "JobView": {
+    "additionalProperties": false,
+    "properties": {
+     "counts": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counts"
+     },
+     "created": {
+      "title": "Created",
+      "type": "number"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ErrorBody"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "job": {
+      "title": "Job",
+      "type": "string"
+     },
+     "nextJob": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nextjob"
+     },
+     "operation": {
+      "title": "Operation",
+      "type": "string"
+     },
+     "phase": {
+      "enum": [
+       "queued",
+       "validating",
+       "running",
+       "analyzing",
+       "reporting",
+       "succeeded",
+       "incomplete",
+       "failed",
+       "interrupted",
+       "requires_action"
+      ],
+      "title": "Phase",
+      "type": "string"
+     },
+     "planned": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Planned"
+     },
+     "resource": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Resource"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "run": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run"
+     },
+     "terminal": {
+      "title": "Terminal",
+      "type": "boolean"
+     },
+     "updated": {
+      "title": "Updated",
+      "type": "number"
+     }
+    },
+    "required": [
+     "job",
+     "operation",
+     "phase",
+     "terminal",
+     "created",
+     "updated",
+     "run",
+     "counts",
+     "planned",
+     "resource",
+     "error",
+     "nextJob"
+    ],
+    "title": "JobView",
+    "type": "object"
+   },
+   "LaunchRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "secret": {
+      "maxLength": 128,
+      "minLength": 16,
+      "title": "Secret",
+      "type": "string"
+     }
+    },
+    "required": [
+     "secret"
+    ],
+    "title": "LaunchRequest",
+    "type": "object"
+   },
+   "LawRef": {
+    "additionalProperties": false,
+    "properties": {
+     "denominator": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Denominator"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "origin": {
+      "title": "Origin",
+      "type": "string"
+     },
+     "weights": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Weights",
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "origin",
+     "weights",
+     "denominator"
+    ],
+    "title": "LawRef",
+    "type": "object"
+   },
+   "LedgerRow": {
+    "additionalProperties": false,
+    "properties": {
+     "difference": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Difference"
+     },
+     "left": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Left"
+     },
+     "mass": {
+      "title": "Mass",
+      "type": "string"
+     },
+     "right": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Right"
+     },
+     "task": {
+      "title": "Task",
+      "type": "string"
+     },
+     "weighted": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Weighted"
+     }
+    },
+    "required": [
+     "task",
+     "mass",
+     "left",
+     "right",
+     "difference",
+     "weighted"
+    ],
+    "title": "LedgerRow",
+    "type": "object"
+   },
+   "Limit": {
+    "additionalProperties": false,
+    "properties": {
+     "page": {
+      "title": "Page",
+      "type": "integer"
+     },
+     "uploadBytes": {
+      "title": "Uploadbytes",
+      "type": "integer"
+     },
+     "workers": {
+      "title": "Workers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "page",
+     "uploadBytes",
+     "workers"
+    ],
+    "title": "Limit",
+    "type": "object"
+   },
+   "LineageOperand": {
+    "additionalProperties": false,
+    "properties": {
+     "coefficient": {
+      "title": "Coefficient",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "trial": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrialView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "value": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "label",
+     "coefficient",
+     "value",
+     "lineageHandle",
+     "trial"
+    ],
+    "title": "LineageOperand",
+    "type": "object"
+   },
+   "LineageRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cursor"
+     },
+     "limit": {
+      "default": 50,
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "lineageHandle": {
+      "pattern": "^n\\d{1,9}$",
+      "title": "Lineagehandle",
+      "type": "string"
+     }
+    },
+    "required": [
+     "lineageHandle"
+    ],
+    "title": "LineageRequest",
+    "type": "object"
+   },
+   "LineageView": {
+    "additionalProperties": false,
+    "properties": {
+     "formula": {
+      "title": "Formula",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "lineageHandle": {
+      "title": "Lineagehandle",
+      "type": "string"
+     },
+     "nextCursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nextcursor"
+     },
+     "operands": {
+      "items": {
+       "$ref": "#/components/schemas/LineageOperand"
+      },
+      "title": "Operands",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     },
+     "value": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "lineageHandle",
+     "label",
+     "formula",
+     "value",
+     "operands",
+     "total",
+     "nextCursor"
+    ],
+    "title": "LineageView",
+    "type": "object"
+   },
+   "Measured": {
+    "additionalProperties": false,
+    "properties": {
+     "basis": {
+      "enum": [
+       "analytic",
+       "evidence",
+       "behavior",
+       "sampled"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "decimal": {
+      "title": "Decimal",
+      "type": "string"
+     },
+     "exact": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Exact"
+     },
+     "status": {
+      "const": "complete",
+      "default": "complete",
+      "title": "Status",
+      "type": "string"
+     },
+     "unit": {
+      "enum": [
+       "score",
+       "difference",
+       "variance",
+       "se"
+      ],
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "decimal",
+     "exact",
+     "basis",
+     "unit"
+    ],
+    "title": "Measured",
+    "type": "object"
+   },
+   "MemoryRef": {
+    "additionalProperties": false,
+    "properties": {
+     "cost": {
+      "title": "Cost",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "cost"
+    ],
+    "title": "MemoryRef",
+    "type": "object"
+   },
+   "Method": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "items": {
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Active",
+      "type": "array"
+     },
+     "arm": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Arm",
+      "type": "string"
+     }
+    },
+    "required": [
+     "arm",
+     "active"
+    ],
+    "title": "Method",
+    "type": "object"
+   },
+   "Operand": {
+    "additionalProperties": false,
+    "properties": {
+     "example": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Evidence"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "initial": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Initial",
+      "type": "array"
+     },
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "observations": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Observations"
+     },
+     "outcomes": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outcomes"
+     },
+     "trials": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trials"
+     },
+     "value": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "initial",
+     "value",
+     "trials",
+     "observations",
+     "outcomes",
+     "example",
+     "lineageHandle"
+    ],
+    "title": "Operand",
+    "type": "object"
+   },
+   "PlanList": {
+    "additionalProperties": false,
+    "properties": {
+     "plans": {
+      "items": {
+       "$ref": "#/components/schemas/PlanView"
+      },
+      "title": "Plans",
+      "type": "array"
+     }
+    },
+    "required": [
+     "plans"
+    ],
+    "title": "PlanList",
+    "type": "object"
+   },
+   "PlanRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "caseHandle": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Casehandle",
+      "type": "string"
+     },
+     "designSource": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Designsource",
+      "type": "string"
+     },
+     "registryAlias": {
+      "anyOf": [
+       {
+        "const": "default",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Registryalias"
+     }
+    },
+    "required": [
+     "caseHandle",
+     "designSource"
+    ],
+    "title": "PlanRequest",
+    "type": "object"
+   },
+   "PlanView": {
+    "additionalProperties": false,
+    "properties": {
+     "arms": {
+      "items": {
+       "$ref": "#/components/schemas/PlannedArmView"
+      },
+      "title": "Arms",
+      "type": "array"
+     },
+     "caseHandle": {
+      "title": "Casehandle",
+      "type": "string"
+     },
+     "constructionCalls": {
+      "title": "Constructioncalls",
+      "type": "integer"
+     },
+     "costUsdUpperBound": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Costusdupperbound"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "digest": {
+      "title": "Digest",
+      "type": "string"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "laws": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Laws",
+      "type": "array"
+     },
+     "limits": {
+      "additionalProperties": true,
+      "title": "Limits",
+      "type": "object"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "needsConfirmation": {
+      "title": "Needsconfirmation",
+      "type": "boolean"
+     },
+     "retainContent": {
+      "title": "Retaincontent",
+      "type": "boolean"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "handle",
+     "digest",
+     "caseHandle",
+     "label",
+     "mode",
+     "counts",
+     "costUsdUpperBound",
+     "constructionCalls",
+     "limits",
+     "arms",
+     "laws",
+     "retainContent",
+     "needsConfirmation",
+     "warnings"
+    ],
+    "title": "PlanView",
+    "type": "object"
+   },
+   "PlannedArmView": {
+    "additionalProperties": false,
+    "properties": {
+     "cells": {
+      "title": "Cells",
+      "type": "integer"
+     },
+     "contextTokensUpperBound": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Contexttokensupperbound"
+     },
+     "externalCallsUpperBound": {
+      "title": "Externalcallsupperbound",
+      "type": "integer"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "orderBlocks": {
+      "title": "Orderblocks",
+      "type": "integer"
+     },
+     "priceKnown": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Priceknown"
+     },
+     "reader": {
+      "title": "Reader",
+      "type": "string"
+     },
+     "readerInvocations": {
+      "title": "Readerinvocations",
+      "type": "integer"
+     },
+     "recovery": {
+      "title": "Recovery",
+      "type": "string"
+     },
+     "repeats": {
+      "title": "Repeats",
+      "type": "integer"
+     },
+     "retrievalCalls": {
+      "title": "Retrievalcalls",
+      "type": "integer"
+     },
+     "scoreKind": {
+      "title": "Scorekind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "reader",
+     "recovery",
+     "scoreKind",
+     "cells",
+     "repeats",
+     "orderBlocks",
+     "readerInvocations",
+     "retrievalCalls",
+     "externalCallsUpperBound",
+     "priceKnown",
+     "contextTokensUpperBound"
+    ],
+    "title": "PlannedArmView",
+    "type": "object"
+   },
+   "ProviderView": {
+    "additionalProperties": false,
+    "properties": {
+     "alias": {
+      "title": "Alias",
+      "type": "string"
+     },
+     "evidence": {
+      "title": "Evidence",
+      "type": "string"
+     },
+     "external": {
+      "title": "External",
+      "type": "boolean"
+     },
+     "maxCalls": {
+      "title": "Maxcalls",
+      "type": "integer"
+     },
+     "maxCostUsd": {
+      "title": "Maxcostusd",
+      "type": "string"
+     },
+     "priceKnown": {
+      "title": "Priceknown",
+      "type": "boolean"
+     },
+     "scope": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Scope",
+      "type": "array"
+     },
+     "trust": {
+      "title": "Trust",
+      "type": "string"
+     }
+    },
+    "required": [
+     "alias",
+     "evidence",
+     "external",
+     "trust",
+     "scope",
+     "maxCalls",
+     "maxCostUsd",
+     "priceKnown"
+    ],
+    "title": "ProviderView",
+    "type": "object"
+   },
+   "RegradeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "caseHandle": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Casehandle",
+      "type": "string"
+     }
+    },
+    "required": [
+     "caseHandle"
+    ],
+    "title": "RegradeRequest",
+    "type": "object"
+   },
+   "ReportView": {
+    "additionalProperties": false,
+    "properties": {
+     "markdown": {
+      "title": "Markdown",
+      "type": "string"
+     }
+    },
+    "required": [
+     "markdown"
+    ],
+    "title": "ReportView",
+    "type": "object"
+   },
+   "Resource": {
+    "additionalProperties": false,
+    "properties": {
+     "detail": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Detail",
+      "type": "object"
+     },
+     "handle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Handle"
+     },
+     "kind": {
+      "enum": [
+       "draft",
+       "run",
+       "analysis",
+       "download",
+       "catalog",
+       "grades"
+      ],
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "handle"
+    ],
+    "title": "Resource",
+    "type": "object"
+   },
+   "ResumeRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "confirmation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Confirmation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "expectedRevision": {
+      "title": "Expectedrevision",
+      "type": "string"
+     },
+     "retryUncertain": {
+      "default": false,
+      "title": "Retryuncertain",
+      "type": "boolean"
+     },
+     "workers": {
+      "default": 1,
+      "maximum": 8.0,
+      "minimum": 1.0,
+      "title": "Workers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "expectedRevision"
+    ],
+    "title": "ResumeRequest",
+    "type": "object"
+   },
+   "RevealRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "kind": {
+      "enum": [
+       "memories",
+       "requests"
+      ],
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "ids"
+    ],
+    "title": "RevealRequest",
+    "type": "object"
+   },
+   "RevealView": {
+    "additionalProperties": false,
+    "properties": {
+     "texts": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Texts",
+      "type": "object"
+     }
+    },
+    "required": [
+     "texts"
+    ],
+    "title": "RevealView",
+    "type": "object"
+   },
+   "ReviewIn": {
+    "additionalProperties": false,
+    "properties": {
+     "reviewer": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewer"
+     },
+     "tasks": {
+      "default": {},
+      "patternProperties": {
+       "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+        "$ref": "#/components/schemas/TaskDecision"
+       }
+      },
+      "title": "Tasks",
+      "type": "object"
+     }
+    },
+    "title": "ReviewIn",
+    "type": "object"
+   },
+   "ReweightRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "epsilon": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "pattern": "^\\d+(\\.\\d+|/[1-9]\\d*)?$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Epsilon"
+     },
+     "lawsSource": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Lawssource",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "normalizeCounts": {
+      "default": false,
+      "title": "Normalizecounts",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "lawsSource",
+     "name"
+    ],
+    "title": "ReweightRequest",
+    "type": "object"
+   },
+   "RunDetail": {
+    "additionalProperties": false,
+    "properties": {
+     "accounting": {
+      "additionalProperties": true,
+      "title": "Accounting",
+      "type": "object"
+     },
+     "analyses": {
+      "items": {
+       "$ref": "#/components/schemas/AnalysisRef"
+      },
+      "title": "Analyses",
+      "type": "array"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Budget"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "canAnalyze": {
+      "title": "Cananalyze",
+      "type": "boolean"
+     },
+     "canRegrade": {
+      "title": "Canregrade",
+      "type": "boolean"
+     },
+     "canResume": {
+      "title": "Canresume",
+      "type": "boolean"
+     },
+     "caseVerified": {
+      "title": "Caseverified",
+      "type": "boolean"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "created": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created"
+     },
+     "environment": {
+      "additionalProperties": true,
+      "title": "Environment",
+      "type": "object"
+     },
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "failures": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Failures",
+      "type": "object"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "limitReached": {
+      "title": "Limitreached",
+      "type": "boolean"
+     },
+     "limits": {
+      "additionalProperties": true,
+      "title": "Limits",
+      "type": "object"
+     },
+     "memories": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memories"
+     },
+     "observations": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Observations"
+     },
+     "origin": {
+      "enum": [
+       "workspace",
+       "registered"
+      ],
+      "title": "Origin",
+      "type": "string"
+     },
+     "planDigest": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plandigest"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ErrorBody"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "retainedContent": {
+      "title": "Retainedcontent",
+      "type": "boolean"
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     },
+     "split": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Split"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "tasks": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasks"
+     },
+     "writable": {
+      "title": "Writable",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "handle",
+     "label",
+     "origin",
+     "status",
+     "problem",
+     "writable",
+     "created",
+     "revision",
+     "counts",
+     "observations",
+     "tasks",
+     "memories",
+     "budget",
+     "evidence",
+     "split",
+     "analyses",
+     "accounting",
+     "failures",
+     "limits",
+     "environment",
+     "limitReached",
+     "planDigest",
+     "caseVerified",
+     "retainedContent",
+     "canResume",
+     "canAnalyze",
+     "canRegrade"
+    ],
+    "title": "RunDetail",
+    "type": "object"
+   },
+   "RunList": {
+    "additionalProperties": false,
+    "properties": {
+     "nextCursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nextcursor"
+     },
+     "runs": {
+      "items": {
+       "$ref": "#/components/schemas/RunSummary"
+      },
+      "title": "Runs",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "runs",
+     "nextCursor",
+     "total"
+    ],
+    "title": "RunList",
+    "type": "object"
+   },
+   "RunRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "analyzeAfter": {
+      "default": false,
+      "title": "Analyzeafter",
+      "type": "boolean"
+     },
+     "confirmation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Confirmation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "expectedDigest": {
+      "pattern": "^[A-Za-z0-9:_-]{8,128}$",
+      "title": "Expecteddigest",
+      "type": "string"
+     },
+     "planHandle": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Planhandle",
+      "type": "string"
+     },
+     "workers": {
+      "default": 1,
+      "maximum": 8.0,
+      "minimum": 1.0,
+      "title": "Workers",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "planHandle",
+     "expectedDigest"
+    ],
+    "title": "RunRequest",
+    "type": "object"
+   },
+   "RunSummary": {
+    "additionalProperties": false,
+    "properties": {
+     "analyses": {
+      "items": {
+       "$ref": "#/components/schemas/AnalysisRef"
+      },
+      "title": "Analyses",
+      "type": "array"
+     },
+     "budget": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Budget"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "created": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created"
+     },
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "memories": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memories"
+     },
+     "observations": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Observations"
+     },
+     "origin": {
+      "enum": [
+       "workspace",
+       "registered"
+      ],
+      "title": "Origin",
+      "type": "string"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ErrorBody"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "revision": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Revision"
+     },
+     "split": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Split"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "tasks": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tasks"
+     },
+     "writable": {
+      "title": "Writable",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "handle",
+     "label",
+     "origin",
+     "status",
+     "problem",
+     "writable",
+     "created",
+     "revision",
+     "counts",
+     "observations",
+     "tasks",
+     "memories",
+     "budget",
+     "evidence",
+     "split",
+     "analyses"
+    ],
+    "title": "RunSummary",
+    "type": "object"
+   },
+   "SessionCheckpoints": {
+    "additionalProperties": false,
+    "properties": {
+     "checkpoints": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Checkpoints",
+      "type": "array"
+     },
+     "session": {
+      "title": "Session",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session",
+     "checkpoints"
+    ],
+    "title": "SessionCheckpoints",
+    "type": "object"
+   },
+   "SessionView": {
+    "additionalProperties": false,
+    "properties": {
+     "csrf": {
+      "title": "Csrf",
+      "type": "string"
+     }
+    },
+    "required": [
+     "csrf"
+    ],
+    "title": "SessionView",
+    "type": "object"
+   },
+   "Snapshot": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Active",
+      "type": "array"
+     },
+     "aggregate": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Aggregate"
+     },
+     "analysis": {
+      "title": "Analysis",
+      "type": "string"
+     },
+     "arm": {
+      "title": "Arm",
+      "type": "string"
+     },
+     "cost": {
+      "title": "Cost",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+     },
+     "estimateLabel": {
+      "title": "Estimatelabel",
+      "type": "string"
+     },
+     "focus": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TaskResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "impact": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Impact"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemRow"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "law": {
+      "title": "Law",
+      "type": "string"
+     },
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "nextTaskCursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nexttaskcursor"
+     },
+     "replicateSe": {
+      "anyOf": [
+       {
+        "discriminator": {
+         "mapping": {
+          "complete": "#/components/schemas/Measured",
+          "missing": "#/components/schemas/Absent",
+          "unavailable": "#/components/schemas/Absent",
+          "unmeasured": "#/components/schemas/Absent"
+         },
+         "propertyName": "status"
+        },
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/Measured"
+         },
+         {
+          "$ref": "#/components/schemas/Absent"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Replicatese"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "string"
+     },
+     "tasks": {
+      "items": {
+       "$ref": "#/components/schemas/TaskResult"
+      },
+      "title": "Tasks",
+      "type": "array"
+     },
+     "tieCount": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tiecount"
+     },
+     "totalTasks": {
+      "title": "Totaltasks",
+      "type": "integer"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     },
+     "winner": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Winner"
+     }
+    },
+    "required": [
+     "analysis",
+     "revision",
+     "arm",
+     "law",
+     "active",
+     "eligible",
+     "cost",
+     "aggregate",
+     "replicateSe",
+     "winner",
+     "tieCount",
+     "estimateLabel",
+     "tasks",
+     "focus",
+     "nextTaskCursor",
+     "totalTasks",
+     "items",
+     "impact",
+     "lineageHandle",
+     "warnings"
+    ],
+    "title": "Snapshot",
+    "type": "object"
+   },
+   "SnapshotRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "items": {
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Active",
+      "type": "array"
+     },
+     "arm": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Arm",
+      "type": "string"
+     },
+     "focusTask": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Focustask"
+     },
+     "inspectedItem": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inspecteditem"
+     },
+     "law": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Law",
+      "type": "string"
+     },
+     "limit": {
+      "default": 50,
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "taskCursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Taskcursor"
+     }
+    },
+    "required": [
+     "arm",
+     "law",
+     "active"
+    ],
+    "title": "SnapshotRequest",
+    "type": "object"
+   },
+   "SourceBody": {
+    "additionalProperties": false,
+    "properties": {
+     "body": {
+      "title": "Body"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "handle",
+     "kind",
+     "body"
+    ],
+    "title": "SourceBody",
+    "type": "object"
+   },
+   "SourceList": {
+    "additionalProperties": false,
+    "properties": {
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceView"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "sources"
+    ],
+    "title": "SourceList",
+    "type": "object"
+   },
+   "SourceView": {
+    "additionalProperties": false,
+    "properties": {
+     "example": {
+      "title": "Example",
+      "type": "boolean"
+     },
+     "handle": {
+      "title": "Handle",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "trace",
+       "case",
+       "design",
+       "laws"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ErrorBody"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sessions": {
+      "items": {
+       "$ref": "#/components/schemas/SessionCheckpoints"
+      },
+      "title": "Sessions",
+      "type": "array"
+     },
+     "status": {
+      "enum": [
+       "ready",
+       "invalid"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "handle",
+     "kind",
+     "label",
+     "example",
+     "status",
+     "problem",
+     "sessions"
+    ],
+    "title": "SourceView",
+    "type": "object"
+   },
+   "Study": {
+    "additionalProperties": false,
+    "properties": {
+     "accounting": {
+      "additionalProperties": true,
+      "title": "Accounting",
+      "type": "object"
+     },
+     "analysis": {
+      "title": "Analysis",
+      "type": "string"
+     },
+     "arms": {
+      "items": {
+       "$ref": "#/components/schemas/ArmRef"
+      },
+      "title": "Arms",
+      "type": "array"
+     },
+     "background": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Background",
+      "type": "array"
+     },
+     "budget": {
+      "$ref": "#/components/schemas/Budget"
+     },
+     "canReveal": {
+      "title": "Canreveal",
+      "type": "boolean"
+     },
+     "completeFamily": {
+      "title": "Completefamily",
+      "type": "boolean"
+     },
+     "constructionCalls": {
+      "title": "Constructioncalls",
+      "type": "integer"
+     },
+     "decisions": {
+      "title": "Decisions",
+      "type": "integer"
+     },
+     "diagnostics": {
+      "title": "Diagnostics",
+      "type": "integer"
+     },
+     "engine": {
+      "title": "Engine",
+      "type": "string"
+     },
+     "epsilon": {
+      "title": "Epsilon",
+      "type": "string"
+     },
+     "initial": {
+      "$ref": "#/components/schemas/StudySelection"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "laws": {
+      "items": {
+       "$ref": "#/components/schemas/LawRef"
+      },
+      "title": "Laws",
+      "type": "array"
+     },
+     "lookup": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Lookup",
+      "type": "array"
+     },
+     "memories": {
+      "items": {
+       "$ref": "#/components/schemas/MemoryRef"
+      },
+      "title": "Memories",
+      "type": "array"
+     },
+     "mix": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Mix",
+      "type": "object"
+     },
+     "mixOrigin": {
+      "title": "Mixorigin",
+      "type": "string"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "ordering": {
+      "title": "Ordering",
+      "type": "string"
+     },
+     "partial": {
+      "title": "Partial",
+      "type": "boolean"
+     },
+     "persisted": {
+      "title": "Persisted",
+      "type": "boolean"
+     },
+     "planDigest": {
+      "title": "Plandigest",
+      "type": "string"
+     },
+     "provisional": {
+      "title": "Provisional",
+      "type": "boolean"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "string"
+     },
+     "run": {
+      "title": "Run",
+      "type": "string"
+     },
+     "seed": {
+      "title": "Seed",
+      "type": "integer"
+     },
+     "singleTask": {
+      "title": "Singletask",
+      "type": "boolean"
+     },
+     "sqlite": {
+      "title": "Sqlite",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "supplied": {
+      "additionalProperties": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "title": "Supplied",
+      "type": "object"
+     },
+     "synthetic": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Synthetic"
+     },
+     "tables": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/TableRef"
+      },
+      "title": "Tables",
+      "type": "object"
+     },
+     "targets": {
+      "items": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "title": "Targets",
+      "type": "array"
+     },
+     "tasks": {
+      "items": {
+       "$ref": "#/components/schemas/TaskRef"
+      },
+      "title": "Tasks",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "analysis",
+     "run",
+     "revision",
+     "name",
+     "label",
+     "persisted",
+     "partial",
+     "status",
+     "synthetic",
+     "budget",
+     "mode",
+     "completeFamily",
+     "decisions",
+     "diagnostics",
+     "singleTask",
+     "provisional",
+     "canReveal",
+     "ordering",
+     "memories",
+     "tasks",
+     "laws",
+     "mix",
+     "mixOrigin",
+     "epsilon",
+     "arms",
+     "targets",
+     "background",
+     "supplied",
+     "tables",
+     "warnings",
+     "accounting",
+     "constructionCalls",
+     "seed",
+     "planDigest",
+     "engine",
+     "sqlite",
+     "lookup",
+     "initial"
+    ],
+    "title": "Study",
+    "type": "object"
+   },
+   "StudySelection": {
+    "additionalProperties": false,
+    "properties": {
+     "active": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Active",
+      "type": "array"
+     },
+     "arm": {
+      "title": "Arm",
+      "type": "string"
+     },
+     "law": {
+      "title": "Law",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "arm",
+     "law",
+     "active",
+     "reason"
+    ],
+    "title": "StudySelection",
+    "type": "object"
+   },
+   "TableFilter": {
+    "additionalProperties": false,
+    "properties": {
+     "column": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Column",
+      "type": "string"
+     },
+     "op": {
+      "default": "eq",
+      "enum": [
+       "eq",
+       "contains",
+       "missing"
+      ],
+      "title": "Op",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "column"
+    ],
+    "title": "TableFilter",
+    "type": "object"
+   },
+   "TablePage": {
+    "additionalProperties": false,
+    "properties": {
+     "columns": {
+      "items": {
+       "$ref": "#/components/schemas/ColumnRef"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "nextCursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nextcursor"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "string"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/TableRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "table": {
+      "title": "Table",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "table",
+     "revision",
+     "columns",
+     "rows",
+     "total",
+     "nextCursor"
+    ],
+    "title": "TablePage",
+    "type": "object"
+   },
+   "TableRef": {
+    "additionalProperties": false,
+    "properties": {
+     "available": {
+      "title": "Available",
+      "type": "boolean"
+     },
+     "columns": {
+      "items": {
+       "$ref": "#/components/schemas/ColumnRef"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "rows": {
+      "title": "Rows",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "available",
+     "rows",
+     "columns"
+    ],
+    "title": "TableRef",
+    "type": "object"
+   },
+   "TableRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cursor"
+     },
+     "filters": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/TableFilter"
+      },
+      "maxItems": 12,
+      "title": "Filters",
+      "type": "array"
+     },
+     "limit": {
+      "default": 50,
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "sort": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TableSort"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "table": {
+      "enum": [
+       "cells",
+       "sets",
+       "marginals",
+       "swaps",
+       "shapley",
+       "interactions",
+       "budget_marginals",
+       "frontier",
+       "recovery",
+       "sensitivity"
+      ],
+      "title": "Table",
+      "type": "string"
+     }
+    },
+    "required": [
+     "table"
+    ],
+    "title": "TableRequest",
+    "type": "object"
+   },
+   "TableRow": {
+    "additionalProperties": false,
+    "properties": {
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "values": {
+      "additionalProperties": true,
+      "title": "Values",
+      "type": "object"
+     }
+    },
+    "required": [
+     "lineageHandle",
+     "values"
+    ],
+    "title": "TableRow",
+    "type": "object"
+   },
+   "TableSort": {
+    "additionalProperties": false,
+    "properties": {
+     "column": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Column",
+      "type": "string"
+     },
+     "descending": {
+      "default": false,
+      "title": "Descending",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "column"
+    ],
+    "title": "TableSort",
+    "type": "object"
+   },
+   "TaskDecision": {
+    "additionalProperties": false,
+    "properties": {
+     "decision": {
+      "enum": [
+       "accept",
+       "reject"
+      ],
+      "title": "Decision",
+      "type": "string"
+     },
+     "support": {
+      "anyOf": [
+       {
+        "enum": [
+         "certified",
+         "unknown"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Support"
+     }
+    },
+    "required": [
+     "decision"
+    ],
+    "title": "TaskDecision",
+    "type": "object"
+   },
+   "TaskRef": {
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "origin": {
+      "title": "Origin",
+      "type": "string"
+     },
+     "verification": {
+      "title": "Verification",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "verification",
+     "origin"
+    ],
+    "title": "TaskRef",
+    "type": "object"
+   },
+   "TaskResult": {
+    "additionalProperties": false,
+    "properties": {
+     "aliasOfEmpty": {
+      "title": "Aliasofempty",
+      "type": "boolean"
+     },
+     "lineageHandle": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lineagehandle"
+     },
+     "observed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Observed"
+     },
+     "planned": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Planned"
+     },
+     "presentation": {
+      "enum": [
+       "covered",
+       "missing_support",
+       "recoverable",
+       "fractional",
+       "behavior",
+       "unknown"
+      ],
+      "title": "Presentation",
+      "type": "string"
+     },
+     "score": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Score"
+     },
+     "task": {
+      "title": "Task",
+      "type": "string"
+     },
+     "verification": {
+      "title": "Verification",
+      "type": "string"
+     },
+     "weight": {
+      "title": "Weight",
+      "type": "string"
+     }
+    },
+    "required": [
+     "task",
+     "score",
+     "weight",
+     "observed",
+     "planned",
+     "aliasOfEmpty",
+     "lineageHandle",
+     "verification",
+     "presentation"
+    ],
+    "title": "TaskResult",
+    "type": "object"
+   },
+   "TrialView": {
+    "additionalProperties": false,
+    "properties": {
+     "arm": {
+      "title": "Arm",
+      "type": "string"
+     },
+     "attempts": {
+      "title": "Attempts",
+      "type": "integer"
+     },
+     "failure": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Failure"
+     },
+     "grade": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Grade"
+     },
+     "initial": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Initial",
+      "type": "array"
+     },
+     "orderBlock": {
+      "title": "Orderblock",
+      "type": "integer"
+     },
+     "repeat": {
+      "title": "Repeat",
+      "type": "integer"
+     },
+     "retrieval": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Evidence"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "score": {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ],
+      "title": "Score"
+     },
+     "shared": {
+      "title": "Shared",
+      "type": "boolean"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "task": {
+      "title": "Task",
+      "type": "string"
+     }
+    },
+    "required": [
+     "arm",
+     "initial",
+     "task",
+     "repeat",
+     "orderBlock",
+     "status",
+     "failure",
+     "grade",
+     "score",
+     "attempts",
+     "shared",
+     "retrieval"
+    ],
+    "title": "TrialView",
+    "type": "object"
+   },
+   "TwinRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "arm": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Arm",
+      "type": "string"
+     },
+     "changed": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Changed",
+      "type": "string"
+     },
+     "initial": {
+      "items": {
+       "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+       "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Initial",
+      "type": "array"
+     },
+     "original": {
+      "pattern": "^[a-z]{2,4}_[A-Za-z0-9_-]{6,40}$",
+      "title": "Original",
+      "type": "string"
+     }
+    },
+    "required": [
+     "original",
+     "changed",
+     "arm",
+     "initial"
+    ],
+    "title": "TwinRequest",
+    "type": "object"
+   },
+   "TwinRow": {
+    "additionalProperties": false,
+    "properties": {
+     "bothCorrect": {
+      "title": "Bothcorrect",
+      "type": "boolean"
+     },
+     "changedAnswer": {
+      "title": "Changedanswer",
+      "type": "boolean"
+     },
+     "task": {
+      "title": "Task",
+      "type": "string"
+     }
+    },
+    "required": [
+     "task",
+     "changedAnswer",
+     "bothCorrect"
+    ],
+    "title": "TwinRow",
+    "type": "object"
+   },
+   "TwinView": {
+    "additionalProperties": false,
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/TwinRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "rows"
+    ],
+    "title": "TwinView",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "DreamLab studio",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/aggregate": {
+   "post": {
+    "operationId": "aggregate_studies_api_v1_aggregate_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AggregateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_AggregateView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Aggregate Studies"
+   }
+  },
+  "/api/v1/analyses/{analysis}": {
+   "get": {
+    "operationId": "read_study_api_v1_analyses__analysis__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Study_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Study"
+   }
+  },
+  "/api/v1/analyses/{analysis}/explain": {
+   "post": {
+    "operationId": "read_explanation_api_v1_analyses__analysis__explain_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExplainRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_ExplanationView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Explanation"
+   }
+  },
+  "/api/v1/analyses/{analysis}/exports": {
+   "post": {
+    "operationId": "export_api_v1_analyses__analysis__exports_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Export"
+   }
+  },
+  "/api/v1/analyses/{analysis}/lineage": {
+   "post": {
+    "operationId": "read_lineage_api_v1_analyses__analysis__lineage_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LineageRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_LineageView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Lineage"
+   }
+  },
+  "/api/v1/analyses/{analysis}/report": {
+   "post": {
+    "description": "The engine's own report, for this person on this computer. It is not the public export.",
+    "operationId": "private_report_api_v1_analyses__analysis__report_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Empty"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_ReportView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Private Report"
+   }
+  },
+  "/api/v1/analyses/{analysis}/reveal": {
+   "post": {
+    "description": "Selected memory or request text from the verified case. Answers and supports are never included.",
+    "operationId": "reveal_api_v1_analyses__analysis__reveal_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RevealRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_RevealView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Reveal"
+   }
+  },
+  "/api/v1/analyses/{analysis}/snapshot": {
+   "post": {
+    "operationId": "read_snapshot_api_v1_analyses__analysis__snapshot_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SnapshotRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Snapshot_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Snapshot"
+   }
+  },
+  "/api/v1/analyses/{analysis}/table": {
+   "post": {
+    "operationId": "read_table_api_v1_analyses__analysis__table_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "analysis",
+      "required": true,
+      "schema": {
+       "title": "Analysis",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TableRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_TablePage_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Table"
+   }
+  },
+  "/api/v1/capabilities": {
+   "get": {
+    "operationId": "capabilities_api_v1_capabilities_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Capabilities_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Capabilities"
+   }
+  },
+  "/api/v1/cases": {
+   "get": {
+    "operationId": "list_cases_api_v1_cases_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_CaseList_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "List Cases"
+   },
+   "post": {
+    "operationId": "freeze_case_api_v1_cases_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_CaseView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Freeze Case"
+   }
+  },
+  "/api/v1/catalog/rescan": {
+   "post": {
+    "operationId": "rescan_api_v1_catalog_rescan_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Empty"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Rescan"
+   }
+  },
+  "/api/v1/compare": {
+   "post": {
+    "operationId": "compare_runs_api_v1_compare_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompareRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_CompareView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Compare Runs"
+   }
+  },
+  "/api/v1/downloads/{download}": {
+   "get": {
+    "operationId": "fetch_api_v1_downloads__download__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download",
+      "required": true,
+      "schema": {
+       "title": "Download",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Fetch"
+   }
+  },
+  "/api/v1/drafts": {
+   "post": {
+    "operationId": "build_draft_api_v1_drafts_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DraftRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Build Draft"
+   }
+  },
+  "/api/v1/drafts/{draft}": {
+   "get": {
+    "description": "The private review surface. It is the only response that carries answers and supports.",
+    "operationId": "read_draft_api_v1_drafts__draft__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "draft",
+      "required": true,
+      "schema": {
+       "title": "Draft",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_DraftView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Draft"
+   }
+  },
+  "/api/v1/jobs": {
+   "get": {
+    "operationId": "list_jobs_api_v1_jobs_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_JobList_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "List Jobs"
+   }
+  },
+  "/api/v1/jobs/{job}": {
+   "get": {
+    "operationId": "read_job_api_v1_jobs__job__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job",
+      "required": true,
+      "schema": {
+       "title": "Job",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_JobView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Job"
+   }
+  },
+  "/api/v1/plans": {
+   "get": {
+    "operationId": "list_plans_api_v1_plans_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_PlanList_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "List Plans"
+   },
+   "post": {
+    "operationId": "make_plan_api_v1_plans_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_PlanView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Make Plan"
+   }
+  },
+  "/api/v1/plans/{plan}": {
+   "get": {
+    "operationId": "read_plan_api_v1_plans__plan__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "plan",
+      "required": true,
+      "schema": {
+       "title": "Plan",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_PlanView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Plan"
+   }
+  },
+  "/api/v1/runs": {
+   "get": {
+    "operationId": "list_runs_api_v1_runs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{1,6}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[a-z]{1,20}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_RunList_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "List Runs"
+   },
+   "post": {
+    "operationId": "start_run_api_v1_runs_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RunRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Start Run"
+   }
+  },
+  "/api/v1/runs/{run}": {
+   "get": {
+    "operationId": "read_run_api_v1_runs__run__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run",
+      "required": true,
+      "schema": {
+       "title": "Run",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_RunDetail_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Run"
+   }
+  },
+  "/api/v1/runs/{run}/analyses": {
+   "post": {
+    "operationId": "analyze_run_api_v1_runs__run__analyses_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run",
+      "required": true,
+      "schema": {
+       "title": "Run",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalysisRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Analyze Run"
+   }
+  },
+  "/api/v1/runs/{run}/regrade": {
+   "post": {
+    "description": "Grade retained answers again under another key. The original grades stay in place.",
+    "operationId": "regrade_run_api_v1_runs__run__regrade_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run",
+      "required": true,
+      "schema": {
+       "title": "Run",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegradeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Regrade Run"
+   }
+  },
+  "/api/v1/runs/{run}/resume": {
+   "post": {
+    "operationId": "resume_run_api_v1_runs__run__resume_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run",
+      "required": true,
+      "schema": {
+       "title": "Run",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResumeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Resume Run"
+   }
+  },
+  "/api/v1/runs/{run}/reweight": {
+   "post": {
+    "operationId": "reweight_run_api_v1_runs__run__reweight_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run",
+      "required": true,
+      "schema": {
+       "title": "Run",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReweightRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_Accepted_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Reweight Run"
+   }
+  },
+  "/api/v1/session": {
+   "get": {
+    "operationId": "read_session_api_v1_session_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_SessionView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Session"
+   },
+   "post": {
+    "operationId": "open_session_api_v1_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LaunchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_SessionView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Open Session"
+   }
+  },
+  "/api/v1/sources": {
+   "get": {
+    "operationId": "list_sources_api_v1_sources_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_SourceList_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "List Sources"
+   },
+   "post": {
+    "operationId": "add_source_api_v1_sources_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Idempotency-Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_add_source_api_v1_sources_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_SourceView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Add Source"
+   }
+  },
+  "/api/v1/sources/{source}": {
+   "get": {
+    "description": "Designs and workloads only. Traces and cases carry private text and are read through review instead.",
+    "operationId": "read_source_api_v1_sources__source__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "source",
+      "required": true,
+      "schema": {
+       "title": "Source",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_SourceBody_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Read Source"
+   }
+  },
+  "/api/v1/twins": {
+   "post": {
+    "description": "Joint correctness on matched histories where one fact differs.",
+    "operationId": "twin_runs_api_v1_twins_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "X-DreamLab-CSRF",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Dreamlab-Csrf",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TwinRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Envelope_TwinView_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "4XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Client Error"
+     },
+     "5XX": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Failure"
+        }
+       }
+      },
+      "description": "Server Error"
+     }
+    },
+    "summary": "Twin Runs"
+   }
+  }
+ }
+}
