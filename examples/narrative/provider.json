@@ -1,0 +1,15 @@
+{
+  "schema":"dreamlab.provider/1",
+  "transport":"chat_json",
+  "endpoint":"http://127.0.0.1:8080/v1/chat/completions",
+  "model":"local-example",
+  "credential_env":null,
+  "trust":"loopback",
+  "timeout_seconds":60,
+  "max_input_bytes":24000,
+  "max_output_tokens":1024,
+  "max_calls":12,
+  "max_cost_usd":"0",
+  "pricing":"declared_local_zero",
+  "seed_supported":false
+}

@@ -1,0 +1,15 @@
+{
+  "schema":"dreamlab.design/1",
+  "seed":17,
+  "coalitions":{"mode":"downward","explain":"each_feasible","pairs":true},
+  "ordering":"source",
+  "arms":[
+    {"id":"cov0","reader":"coverage","recovery":{"kind":"none"},"repeats":1},
+    {"id":"cov50","reader":"coverage","recovery":{"kind":"ideal_one","rho":"1/2"},"repeats":1},
+    {"id":"cov1","reader":"coverage","recovery":{"kind":"ideal_one","rho":"1"},"repeats":1},
+    {"id":"rules0","reader":"assignment","recovery":{"kind":"none"},"repeats":1},
+    {"id":"rules_search","reader":"assignment","recovery":{"kind":"lexical_replace_one","max_queries":1},"repeats":1}
+  ],
+  "limits":{"max_cells":1000,"max_remote_calls":0,"max_cost_usd":"0"},
+  "retain_content":false
+}

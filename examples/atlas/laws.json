@@ -1,0 +1,7 @@
+{
+  "laws":[
+    {"id":"routing","origin":"authored","weights":{"q01":"4/5","q02":"1/10","q03":"1/10"}},
+    {"id":"ownership","origin":"authored","weights":{"q01":"1/10","q02":"1/10","q03":"4/5"}}
+  ],
+  "mix_weights":{"routing":"1/2","ownership":"1/2"}
+}
