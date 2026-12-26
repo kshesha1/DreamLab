@@ -199,6 +199,8 @@ class CaseView(Out):
     budget: Budget
     memories: int
     tasks: int
+    memory_ids: list[str]
+    task_ids: list[str]
     events: int
     laws: list[str]
     single_task: bool
@@ -438,6 +440,12 @@ class ArmRef(Out):
     baseline: str | None
 
 
+class RecoveryPair(Out):
+    baseline: str
+    treatment: str
+    comparison: str
+
+
 class TableRef(Out):
     available: bool
     rows: int
@@ -494,6 +502,7 @@ class Study(Out):
     engine: str
     sqlite: str
     lookup: list[dict[str, Any]]
+    recovery_pairs: list[RecoveryPair]
     initial: StudySelection
 
 

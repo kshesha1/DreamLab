@@ -290,9 +290,9 @@ def add_source(who: Writing, s: S, kind: Annotated[Literal["trace", "case", "des
 
 @api.get("/sources/{source}")
 def read_source(source: str, _: Session, s: S) -> E[m.SourceBody]:
-    """Designs and workloads only. Traces and cases carry private text and are read through review instead."""
+    """For the local authoring screen. A trace is never returned, because it can hold messages after the checkpoint."""
     item = s.ws.get(source, "source")
-    if item.body["kind"] not in ("design", "laws"):
+    if item.body["kind"] == "trace":
         raise StudioError(403, "PRIVATE_SOURCE", "The contents of this file are not shown here.")
     return E(data=m.SourceBody(handle=item.handle, kind=item.body["kind"], body=read_json(item.path, stage="validate")))
 
@@ -367,7 +367,8 @@ def _case_view(item: Item, case: dl.FrozenCase) -> m.CaseView:
     return m.CaseView(handle=item.handle, label=case.case.case_id, validation=man["validation_status"],
                       capabilities=[k for k, v in man["capabilities"].items() if v] if isinstance(man["capabilities"], dict)
                       else list(man["capabilities"]), budget=m.Budget(**case.budget.dump()), memories=len(case.memories),
-                      tasks=len(case.tasks), events=len(case.case.events), laws=[w.id for w in case.laws],
+                      tasks=len(case.tasks), memory_ids=list(case.ids), task_ids=[t.id for t in case.tasks],
+                      events=len(case.case.events), laws=[w.id for w in case.laws],
                       single_task=meta.single_task or len(case.tasks) < 2, provisional="span_verified" in levels,
                       warnings=warnings, semantic_digest=case.semantic_digest,
                       origin="workspace" if item.body["own"] else "registered")

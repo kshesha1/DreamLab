@@ -876,6 +876,13 @@
       "title": "Memories",
       "type": "integer"
      },
+     "memoryIds": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Memoryids",
+      "type": "array"
+     },
      "origin": {
       "enum": [
        "workspace",
@@ -895,6 +902,13 @@
      "singleTask": {
       "title": "Singletask",
       "type": "boolean"
+     },
+     "taskIds": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Taskids",
+      "type": "array"
      },
      "tasks": {
       "title": "Tasks",
@@ -920,6 +934,8 @@
      "budget",
      "memories",
      "tasks",
+     "memoryIds",
+     "taskIds",
      "events",
      "laws",
      "singleTask",
@@ -3687,6 +3703,30 @@
     "title": "ProviderView",
     "type": "object"
    },
+   "RecoveryPair": {
+    "additionalProperties": false,
+    "properties": {
+     "baseline": {
+      "title": "Baseline",
+      "type": "string"
+     },
+     "comparison": {
+      "title": "Comparison",
+      "type": "string"
+     },
+     "treatment": {
+      "title": "Treatment",
+      "type": "string"
+     }
+    },
+    "required": [
+     "baseline",
+     "treatment",
+     "comparison"
+    ],
+    "title": "RecoveryPair",
+    "type": "object"
+   },
    "RegradeRequest": {
     "additionalProperties": false,
     "properties": {
@@ -4900,6 +4940,13 @@
       "title": "Provisional",
       "type": "boolean"
      },
+     "recoveryPairs": {
+      "items": {
+       "$ref": "#/components/schemas/RecoveryPair"
+      },
+      "title": "Recoverypairs",
+      "type": "array"
+     },
      "revision": {
       "title": "Revision",
       "type": "string"
@@ -5015,6 +5062,7 @@
      "engine",
      "sqlite",
      "lookup",
+     "recoveryPairs",
      "initial"
     ],
     "title": "Study",
@@ -7633,7 +7681,7 @@
   },
   "/api/v1/sources/{source}": {
    "get": {
-    "description": "Designs and workloads only. Traces and cases carry private text and are read through review instead.",
+    "description": "For the local authoring screen. A trace is never returned, because it can hold messages after the checkpoint.",
     "operationId": "read_source_api_v1_sources__source__get",
     "parameters": [
      {

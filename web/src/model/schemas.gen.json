@@ -1,0 +1,4043 @@
+{
+ "Envelope_Accepted_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/Accepted"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Accepted": {
+  "additionalProperties": false,
+  "properties": {
+   "job": {
+    "type": "string"
+   },
+   "phase": {
+    "type": "string"
+   },
+   "resource": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Resource"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "job",
+   "phase"
+  ],
+  "type": "object"
+ },
+ "Resource": {
+  "additionalProperties": false,
+  "properties": {
+   "detail": {
+    "additionalProperties": true,
+    "default": {},
+    "type": "object"
+   },
+   "handle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "kind": {
+    "enum": [
+     "draft",
+     "run",
+     "analysis",
+     "download",
+     "catalog",
+     "grades"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "kind",
+   "handle"
+  ],
+  "type": "object"
+ },
+ "Envelope_AggregateView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/AggregateView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "AggregateView": {
+  "additionalProperties": false,
+  "properties": {
+   "bootstrap": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "groupDifferences": {
+    "additionalProperties": {
+     "discriminator": {
+      "mapping": {
+       "complete": "#/components/schemas/Measured",
+       "missing": "#/components/schemas/Absent",
+       "unavailable": "#/components/schemas/Absent",
+       "unmeasured": "#/components/schemas/Absent"
+      },
+      "propertyName": "status"
+     },
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/Measured"
+      },
+      {
+       "$ref": "#/components/schemas/Absent"
+      }
+     ]
+    },
+    "type": "object"
+   },
+   "histories": {
+    "items": {
+     "$ref": "#/components/schemas/HistoryRow"
+    },
+    "type": "array"
+   },
+   "independentGroups": {
+    "type": "integer"
+   },
+   "mean": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "notes": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "population": {
+    "type": "string"
+   },
+   "sd": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "se": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "weighting": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "population",
+   "weighting",
+   "mean",
+   "independentGroups",
+   "histories",
+   "groupDifferences",
+   "sd",
+   "se",
+   "bootstrap",
+   "notes"
+  ],
+  "type": "object"
+ },
+ "Measured": {
+  "additionalProperties": false,
+  "properties": {
+   "basis": {
+    "enum": [
+     "analytic",
+     "evidence",
+     "behavior",
+     "sampled"
+    ],
+    "type": "string"
+   },
+   "decimal": {
+    "type": "string"
+   },
+   "exact": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "status": {
+    "const": "complete",
+    "default": "complete",
+    "type": "string"
+   },
+   "unit": {
+    "enum": [
+     "score",
+     "difference",
+     "variance",
+     "se"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "decimal",
+   "exact",
+   "basis",
+   "unit"
+  ],
+  "type": "object"
+ },
+ "Absent": {
+  "additionalProperties": false,
+  "properties": {
+   "reason": {
+    "type": "string"
+   },
+   "status": {
+    "enum": [
+     "missing",
+     "unmeasured",
+     "unavailable"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "status",
+   "reason"
+  ],
+  "type": "object"
+ },
+ "HistoryRow": {
+  "additionalProperties": false,
+  "properties": {
+   "case": {
+    "type": "string"
+   },
+   "difference": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "group": {
+    "type": "string"
+   },
+   "split": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "case",
+   "group",
+   "split",
+   "difference"
+  ],
+  "type": "object"
+ },
+ "Envelope_Capabilities_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/Capabilities"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Capabilities": {
+  "additionalProperties": false,
+  "properties": {
+   "api": {
+    "type": "string"
+   },
+   "canCreate": {
+    "type": "boolean"
+   },
+   "canExport": {
+    "type": "boolean"
+   },
+   "canResume": {
+    "type": "boolean"
+   },
+   "canRevealText": {
+    "type": "boolean"
+   },
+   "engine": {
+    "type": "string"
+   },
+   "fts5": {
+    "type": "boolean"
+   },
+   "limits": {
+    "$ref": "#/components/schemas/Limit"
+   },
+   "providers": {
+    "items": {
+     "$ref": "#/components/schemas/ProviderView"
+    },
+    "type": "array"
+   },
+   "python": {
+    "type": "string"
+   },
+   "readOnly": {
+    "type": "boolean"
+   },
+   "readers": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "recoveryKinds": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "redactionProfiles": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "remoteEnabled": {
+    "type": "boolean"
+   },
+   "sqlite": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "engine",
+   "api",
+   "python",
+   "sqlite",
+   "fts5",
+   "readOnly",
+   "canCreate",
+   "canResume",
+   "canExport",
+   "canRevealText",
+   "readers",
+   "recoveryKinds",
+   "providers",
+   "redactionProfiles",
+   "limits",
+   "remoteEnabled"
+  ],
+  "type": "object"
+ },
+ "Limit": {
+  "additionalProperties": false,
+  "properties": {
+   "page": {
+    "type": "integer"
+   },
+   "uploadBytes": {
+    "type": "integer"
+   },
+   "workers": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "page",
+   "uploadBytes",
+   "workers"
+  ],
+  "type": "object"
+ },
+ "ProviderView": {
+  "additionalProperties": false,
+  "properties": {
+   "alias": {
+    "type": "string"
+   },
+   "evidence": {
+    "type": "string"
+   },
+   "external": {
+    "type": "boolean"
+   },
+   "maxCalls": {
+    "type": "integer"
+   },
+   "maxCostUsd": {
+    "type": "string"
+   },
+   "priceKnown": {
+    "type": "boolean"
+   },
+   "scope": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "trust": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "alias",
+   "evidence",
+   "external",
+   "trust",
+   "scope",
+   "maxCalls",
+   "maxCostUsd",
+   "priceKnown"
+  ],
+  "type": "object"
+ },
+ "Envelope_CaseList_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/CaseList"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "CaseList": {
+  "additionalProperties": false,
+  "properties": {
+   "cases": {
+    "items": {
+     "$ref": "#/components/schemas/CaseView"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "cases"
+  ],
+  "type": "object"
+ },
+ "CaseView": {
+  "additionalProperties": false,
+  "properties": {
+   "budget": {
+    "$ref": "#/components/schemas/Budget"
+   },
+   "capabilities": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "events": {
+    "type": "integer"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "laws": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "memories": {
+    "type": "integer"
+   },
+   "memoryIds": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "origin": {
+    "enum": [
+     "workspace",
+     "registered"
+    ],
+    "type": "string"
+   },
+   "provisional": {
+    "type": "boolean"
+   },
+   "semanticDigest": {
+    "type": "string"
+   },
+   "singleTask": {
+    "type": "boolean"
+   },
+   "taskIds": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "tasks": {
+    "type": "integer"
+   },
+   "validation": {
+    "type": "string"
+   },
+   "warnings": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "handle",
+   "label",
+   "validation",
+   "capabilities",
+   "budget",
+   "memories",
+   "tasks",
+   "memoryIds",
+   "taskIds",
+   "events",
+   "laws",
+   "singleTask",
+   "provisional",
+   "warnings",
+   "semanticDigest",
+   "origin"
+  ],
+  "type": "object"
+ },
+ "Budget": {
+  "additionalProperties": false,
+  "properties": {
+   "limit": {
+    "type": "integer"
+   },
+   "mode": {
+    "type": "string"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "unit",
+   "mode",
+   "limit"
+  ],
+  "type": "object"
+ },
+ "Envelope_CaseView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/CaseView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Envelope_CompareView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/CompareView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "CompareView": {
+  "additionalProperties": false,
+  "properties": {
+   "bestValues": {
+    "items": {
+     "$ref": "#/components/schemas/BestValue"
+    },
+    "type": "array"
+   },
+   "checks": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "differingAxes": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "firstMismatch": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "note": {
+    "type": "string"
+   },
+   "origins": {
+    "additionalProperties": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "type": "object"
+   },
+   "parity": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "provenanceDiffers": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "parity",
+   "firstMismatch",
+   "checks",
+   "provenanceDiffers",
+   "origins",
+   "differingAxes",
+   "bestValues",
+   "note"
+  ],
+  "type": "object"
+ },
+ "BestValue": {
+  "additionalProperties": false,
+  "properties": {
+   "arm": {
+    "type": "string"
+   },
+   "law": {
+    "type": "string"
+   },
+   "left": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "leftWinners": {
+    "items": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "type": "array"
+   },
+   "right": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "rightWinners": {
+    "items": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "arm",
+   "law",
+   "left",
+   "right",
+   "leftWinners",
+   "rightWinners"
+  ],
+  "type": "object"
+ },
+ "Envelope_DraftView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/DraftView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "DraftView": {
+  "additionalProperties": false,
+  "properties": {
+   "builder": {
+    "type": "string"
+   },
+   "case": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "constructionCalls": {
+    "type": "integer"
+   },
+   "diagnostics": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "evidence": {
+    "type": "string"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "provisional": {
+    "type": "boolean"
+   },
+   "reasons": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "review": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "revision": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "verification": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   }
+  },
+  "required": [
+   "handle",
+   "revision",
+   "status",
+   "reasons",
+   "provisional",
+   "builder",
+   "case",
+   "review",
+   "verification",
+   "diagnostics",
+   "constructionCalls",
+   "evidence"
+  ],
+  "type": "object"
+ },
+ "Envelope_ExplanationView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/ExplanationView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "ExplanationView": {
+  "additionalProperties": false,
+  "properties": {
+   "arm": {
+    "type": "string"
+   },
+   "background": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "baseline": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "complete": {
+    "type": "boolean"
+   },
+   "contrast": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Contrast"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "draws": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "efficiencyResidual": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "interactions": {
+    "items": {
+     "$ref": "#/components/schemas/Interaction"
+    },
+    "type": "array"
+   },
+   "law": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "ledger": {
+    "items": {
+     "$ref": "#/components/schemas/LedgerRow"
+    },
+    "type": "array"
+   },
+   "operands": {
+    "items": {
+     "$ref": "#/components/schemas/Operand"
+    },
+    "type": "array"
+   },
+   "pairDraws": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "scope": {
+    "type": "string"
+   },
+   "scoreKind": {
+    "type": "string"
+   },
+   "shapley": {
+    "items": {
+     "$ref": "#/components/schemas/Credit"
+    },
+    "type": "array"
+   },
+   "target": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "targetScore": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "task": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "verification": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "arm",
+   "scoreKind",
+   "scope",
+   "target",
+   "background",
+   "task",
+   "law",
+   "baseline",
+   "targetScore",
+   "shapley",
+   "interactions",
+   "operands",
+   "efficiencyResidual",
+   "complete",
+   "draws",
+   "pairDraws",
+   "verification",
+   "ledger",
+   "contrast"
+  ],
+  "type": "object"
+ },
+ "Contrast": {
+  "additionalProperties": false,
+  "properties": {
+   "ledger": {
+    "items": {
+     "$ref": "#/components/schemas/LedgerRow"
+    },
+    "type": "array"
+   },
+   "left": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "right": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "total": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "left",
+   "right",
+   "total",
+   "ledger"
+  ],
+  "type": "object"
+ },
+ "LedgerRow": {
+  "additionalProperties": false,
+  "properties": {
+   "difference": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "left": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "mass": {
+    "type": "string"
+   },
+   "right": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "task": {
+    "type": "string"
+   },
+   "weighted": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "task",
+   "mass",
+   "left",
+   "right",
+   "difference",
+   "weighted"
+  ],
+  "type": "object"
+ },
+ "Interaction": {
+  "additionalProperties": false,
+  "properties": {
+   "index": {
+    "type": "string"
+   },
+   "pair": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "value": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "index",
+   "pair",
+   "value"
+  ],
+  "type": "object"
+ },
+ "Operand": {
+  "additionalProperties": false,
+  "properties": {
+   "example": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Evidence"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "initial": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "observations": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "outcomes": {
+    "anyOf": [
+     {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "trials": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "value": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "initial",
+   "value",
+   "trials",
+   "observations",
+   "outcomes",
+   "example",
+   "lineageHandle"
+  ],
+  "type": "object"
+ },
+ "Evidence": {
+  "additionalProperties": false,
+  "properties": {
+   "admitted": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "coveredFinal": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "evicted": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "fetched": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "final": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "initial": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "missingAfter": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "ranked": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "stop": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "initial",
+   "ranked",
+   "fetched",
+   "admitted",
+   "evicted",
+   "final",
+   "stop",
+   "coveredFinal",
+   "missingAfter"
+  ],
+  "type": "object"
+ },
+ "Credit": {
+  "additionalProperties": false,
+  "properties": {
+   "item": {
+    "type": "string"
+   },
+   "mcSe": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "value": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "item",
+   "value",
+   "mcSe"
+  ],
+  "type": "object"
+ },
+ "Envelope_JobList_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/JobList"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "JobList": {
+  "additionalProperties": false,
+  "properties": {
+   "jobs": {
+    "items": {
+     "$ref": "#/components/schemas/JobView"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "jobs"
+  ],
+  "type": "object"
+ },
+ "JobView": {
+  "additionalProperties": false,
+  "properties": {
+   "counts": {
+    "anyOf": [
+     {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "created": {
+    "type": "number"
+   },
+   "error": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "job": {
+    "type": "string"
+   },
+   "nextJob": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "operation": {
+    "type": "string"
+   },
+   "phase": {
+    "enum": [
+     "queued",
+     "validating",
+     "running",
+     "analyzing",
+     "reporting",
+     "succeeded",
+     "incomplete",
+     "failed",
+     "interrupted",
+     "requires_action"
+    ],
+    "type": "string"
+   },
+   "planned": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "resource": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Resource"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "run": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "terminal": {
+    "type": "boolean"
+   },
+   "updated": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "job",
+   "operation",
+   "phase",
+   "terminal",
+   "created",
+   "updated",
+   "run",
+   "counts",
+   "planned",
+   "resource",
+   "error",
+   "nextJob"
+  ],
+  "type": "object"
+ },
+ "ErrorBody": {
+  "additionalProperties": false,
+  "properties": {
+   "code": {
+    "type": "string"
+   },
+   "details": {},
+   "message": {
+    "type": "string"
+   },
+   "namespace": {
+    "enum": [
+     "engine",
+     "studio"
+    ],
+    "type": "string"
+   },
+   "objectId": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "remedy": {
+    "default": "",
+    "type": "string"
+   },
+   "stage": {
+    "default": "",
+    "type": "string"
+   }
+  },
+  "required": [
+   "namespace",
+   "code",
+   "message"
+  ],
+  "type": "object"
+ },
+ "Envelope_JobView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/JobView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Envelope_LineageView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/LineageView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "LineageView": {
+  "additionalProperties": false,
+  "properties": {
+   "formula": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "lineageHandle": {
+    "type": "string"
+   },
+   "nextCursor": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "operands": {
+    "items": {
+     "$ref": "#/components/schemas/LineageOperand"
+    },
+    "type": "array"
+   },
+   "total": {
+    "type": "integer"
+   },
+   "value": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "lineageHandle",
+   "label",
+   "formula",
+   "value",
+   "operands",
+   "total",
+   "nextCursor"
+  ],
+  "type": "object"
+ },
+ "LineageOperand": {
+  "additionalProperties": false,
+  "properties": {
+   "coefficient": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "trial": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/TrialView"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "value": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   }
+  },
+  "required": [
+   "label",
+   "coefficient",
+   "value",
+   "lineageHandle",
+   "trial"
+  ],
+  "type": "object"
+ },
+ "TrialView": {
+  "additionalProperties": false,
+  "properties": {
+   "arm": {
+    "type": "string"
+   },
+   "attempts": {
+    "type": "integer"
+   },
+   "failure": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "grade": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "initial": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "orderBlock": {
+    "type": "integer"
+   },
+   "repeat": {
+    "type": "integer"
+   },
+   "retrieval": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Evidence"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "score": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "shared": {
+    "type": "boolean"
+   },
+   "status": {
+    "type": "string"
+   },
+   "task": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "arm",
+   "initial",
+   "task",
+   "repeat",
+   "orderBlock",
+   "status",
+   "failure",
+   "grade",
+   "score",
+   "attempts",
+   "shared",
+   "retrieval"
+  ],
+  "type": "object"
+ },
+ "Envelope_PlanList_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/PlanList"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "PlanList": {
+  "additionalProperties": false,
+  "properties": {
+   "plans": {
+    "items": {
+     "$ref": "#/components/schemas/PlanView"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "plans"
+  ],
+  "type": "object"
+ },
+ "PlanView": {
+  "additionalProperties": false,
+  "properties": {
+   "arms": {
+    "items": {
+     "$ref": "#/components/schemas/PlannedArmView"
+    },
+    "type": "array"
+   },
+   "caseHandle": {
+    "type": "string"
+   },
+   "constructionCalls": {
+    "type": "integer"
+   },
+   "costUsdUpperBound": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "counts": {
+    "additionalProperties": {
+     "type": "integer"
+    },
+    "type": "object"
+   },
+   "digest": {
+    "type": "string"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "laws": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "limits": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "mode": {
+    "type": "string"
+   },
+   "needsConfirmation": {
+    "type": "boolean"
+   },
+   "retainContent": {
+    "type": "boolean"
+   },
+   "warnings": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "handle",
+   "digest",
+   "caseHandle",
+   "label",
+   "mode",
+   "counts",
+   "costUsdUpperBound",
+   "constructionCalls",
+   "limits",
+   "arms",
+   "laws",
+   "retainContent",
+   "needsConfirmation",
+   "warnings"
+  ],
+  "type": "object"
+ },
+ "PlannedArmView": {
+  "additionalProperties": false,
+  "properties": {
+   "cells": {
+    "type": "integer"
+   },
+   "contextTokensUpperBound": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "externalCallsUpperBound": {
+    "type": "integer"
+   },
+   "id": {
+    "type": "string"
+   },
+   "orderBlocks": {
+    "type": "integer"
+   },
+   "priceKnown": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "reader": {
+    "type": "string"
+   },
+   "readerInvocations": {
+    "type": "integer"
+   },
+   "recovery": {
+    "type": "string"
+   },
+   "repeats": {
+    "type": "integer"
+   },
+   "retrievalCalls": {
+    "type": "integer"
+   },
+   "scoreKind": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "id",
+   "reader",
+   "recovery",
+   "scoreKind",
+   "cells",
+   "repeats",
+   "orderBlocks",
+   "readerInvocations",
+   "retrievalCalls",
+   "externalCallsUpperBound",
+   "priceKnown",
+   "contextTokensUpperBound"
+  ],
+  "type": "object"
+ },
+ "Envelope_PlanView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/PlanView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Envelope_ReportView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/ReportView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "ReportView": {
+  "additionalProperties": false,
+  "properties": {
+   "markdown": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "markdown"
+  ],
+  "type": "object"
+ },
+ "Envelope_RevealView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/RevealView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "RevealView": {
+  "additionalProperties": false,
+  "properties": {
+   "texts": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   }
+  },
+  "required": [
+   "texts"
+  ],
+  "type": "object"
+ },
+ "Envelope_RunDetail_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/RunDetail"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "RunDetail": {
+  "additionalProperties": false,
+  "properties": {
+   "accounting": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "analyses": {
+    "items": {
+     "$ref": "#/components/schemas/AnalysisRef"
+    },
+    "type": "array"
+   },
+   "budget": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Budget"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "canAnalyze": {
+    "type": "boolean"
+   },
+   "canRegrade": {
+    "type": "boolean"
+   },
+   "canResume": {
+    "type": "boolean"
+   },
+   "caseVerified": {
+    "type": "boolean"
+   },
+   "counts": {
+    "additionalProperties": {
+     "type": "integer"
+    },
+    "type": "object"
+   },
+   "created": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "environment": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "evidence": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "failures": {
+    "additionalProperties": {
+     "type": "integer"
+    },
+    "type": "object"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "limitReached": {
+    "type": "boolean"
+   },
+   "limits": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "memories": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "observations": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "origin": {
+    "enum": [
+     "workspace",
+     "registered"
+    ],
+    "type": "string"
+   },
+   "planDigest": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "problem": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "retainedContent": {
+    "type": "boolean"
+   },
+   "revision": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "split": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "status": {
+    "type": "string"
+   },
+   "tasks": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "writable": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "handle",
+   "label",
+   "origin",
+   "status",
+   "problem",
+   "writable",
+   "created",
+   "revision",
+   "counts",
+   "observations",
+   "tasks",
+   "memories",
+   "budget",
+   "evidence",
+   "split",
+   "analyses",
+   "accounting",
+   "failures",
+   "limits",
+   "environment",
+   "limitReached",
+   "planDigest",
+   "caseVerified",
+   "retainedContent",
+   "canResume",
+   "canAnalyze",
+   "canRegrade"
+  ],
+  "type": "object"
+ },
+ "AnalysisRef": {
+  "additionalProperties": false,
+  "properties": {
+   "handle": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "partial": {
+    "type": "boolean"
+   },
+   "persisted": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "handle",
+   "name",
+   "persisted",
+   "partial"
+  ],
+  "type": "object"
+ },
+ "Envelope_RunList_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/RunList"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "RunList": {
+  "additionalProperties": false,
+  "properties": {
+   "nextCursor": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "runs": {
+    "items": {
+     "$ref": "#/components/schemas/RunSummary"
+    },
+    "type": "array"
+   },
+   "total": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "runs",
+   "nextCursor",
+   "total"
+  ],
+  "type": "object"
+ },
+ "RunSummary": {
+  "additionalProperties": false,
+  "properties": {
+   "analyses": {
+    "items": {
+     "$ref": "#/components/schemas/AnalysisRef"
+    },
+    "type": "array"
+   },
+   "budget": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Budget"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "counts": {
+    "additionalProperties": {
+     "type": "integer"
+    },
+    "type": "object"
+   },
+   "created": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "evidence": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "memories": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "observations": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "origin": {
+    "enum": [
+     "workspace",
+     "registered"
+    ],
+    "type": "string"
+   },
+   "problem": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "revision": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "split": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "status": {
+    "type": "string"
+   },
+   "tasks": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "writable": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "handle",
+   "label",
+   "origin",
+   "status",
+   "problem",
+   "writable",
+   "created",
+   "revision",
+   "counts",
+   "observations",
+   "tasks",
+   "memories",
+   "budget",
+   "evidence",
+   "split",
+   "analyses"
+  ],
+  "type": "object"
+ },
+ "Envelope_SessionView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/SessionView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "SessionView": {
+  "additionalProperties": false,
+  "properties": {
+   "csrf": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "csrf"
+  ],
+  "type": "object"
+ },
+ "Envelope_Snapshot_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/Snapshot"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Snapshot": {
+  "additionalProperties": false,
+  "properties": {
+   "active": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "aggregate": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "analysis": {
+    "type": "string"
+   },
+   "arm": {
+    "type": "string"
+   },
+   "cost": {
+    "type": "integer"
+   },
+   "eligible": {
+    "type": "boolean"
+   },
+   "estimateLabel": {
+    "type": "string"
+   },
+   "focus": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/TaskResult"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "impact": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Impact"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "items": {
+    "items": {
+     "$ref": "#/components/schemas/ItemRow"
+    },
+    "type": "array"
+   },
+   "law": {
+    "type": "string"
+   },
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "nextTaskCursor": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "replicateSe": {
+    "anyOf": [
+     {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ]
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "revision": {
+    "type": "string"
+   },
+   "tasks": {
+    "items": {
+     "$ref": "#/components/schemas/TaskResult"
+    },
+    "type": "array"
+   },
+   "tieCount": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "totalTasks": {
+    "type": "integer"
+   },
+   "warnings": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "winner": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "analysis",
+   "revision",
+   "arm",
+   "law",
+   "active",
+   "eligible",
+   "cost",
+   "aggregate",
+   "replicateSe",
+   "winner",
+   "tieCount",
+   "estimateLabel",
+   "tasks",
+   "focus",
+   "nextTaskCursor",
+   "totalTasks",
+   "items",
+   "impact",
+   "lineageHandle",
+   "warnings"
+  ],
+  "type": "object"
+ },
+ "TaskResult": {
+  "additionalProperties": false,
+  "properties": {
+   "aliasOfEmpty": {
+    "type": "boolean"
+   },
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "observed": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "planned": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "presentation": {
+    "enum": [
+     "covered",
+     "missing_support",
+     "recoverable",
+     "fractional",
+     "behavior",
+     "unknown"
+    ],
+    "type": "string"
+   },
+   "score": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "task": {
+    "type": "string"
+   },
+   "verification": {
+    "type": "string"
+   },
+   "weight": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "task",
+   "score",
+   "weight",
+   "observed",
+   "planned",
+   "aliasOfEmpty",
+   "lineageHandle",
+   "verification",
+   "presentation"
+  ],
+  "type": "object"
+ },
+ "Impact": {
+  "additionalProperties": false,
+  "properties": {
+   "addedCost": {
+    "type": "integer"
+   },
+   "background": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "delta": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "item": {
+    "type": "string"
+   },
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "massNegative": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "massPositive": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "massZero": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "taskVariance": {
+    "anyOf": [
+     {
+      "discriminator": {
+       "mapping": {
+        "complete": "#/components/schemas/Measured",
+        "missing": "#/components/schemas/Absent",
+        "unavailable": "#/components/schemas/Absent",
+        "unmeasured": "#/components/schemas/Absent"
+       },
+       "propertyName": "status"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "$ref": "#/components/schemas/Absent"
+       }
+      ]
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "with": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "withEligible": {
+    "type": "boolean"
+   },
+   "without": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "withoutEligible": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "item",
+   "background",
+   "with",
+   "without",
+   "delta",
+   "withEligible",
+   "withoutEligible",
+   "addedCost",
+   "taskVariance",
+   "massPositive",
+   "massZero",
+   "massNegative",
+   "lineageHandle"
+  ],
+  "type": "object"
+ },
+ "ItemRow": {
+  "additionalProperties": false,
+  "properties": {
+   "active": {
+    "type": "boolean"
+   },
+   "delta": {
+    "discriminator": {
+     "mapping": {
+      "complete": "#/components/schemas/Measured",
+      "missing": "#/components/schemas/Absent",
+      "unavailable": "#/components/schemas/Absent",
+      "unmeasured": "#/components/schemas/Absent"
+     },
+     "propertyName": "status"
+    },
+    "oneOf": [
+     {
+      "$ref": "#/components/schemas/Measured"
+     },
+     {
+      "$ref": "#/components/schemas/Absent"
+     }
+    ]
+   },
+   "item": {
+    "type": "string"
+   },
+   "replacements": {
+    "items": {
+     "$ref": "#/components/schemas/Destination"
+    },
+    "type": "array"
+   },
+   "tasks": {
+    "additionalProperties": {
+     "discriminator": {
+      "mapping": {
+       "complete": "#/components/schemas/Measured",
+       "missing": "#/components/schemas/Absent",
+       "unavailable": "#/components/schemas/Absent",
+       "unmeasured": "#/components/schemas/Absent"
+      },
+      "propertyName": "status"
+     },
+     "oneOf": [
+      {
+       "$ref": "#/components/schemas/Measured"
+      },
+      {
+       "$ref": "#/components/schemas/Absent"
+      }
+     ]
+    },
+    "type": "object"
+   },
+   "toggle": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/Destination"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   }
+  },
+  "required": [
+   "item",
+   "active",
+   "toggle",
+   "replacements",
+   "delta",
+   "tasks"
+  ],
+  "type": "object"
+ },
+ "Destination": {
+  "additionalProperties": false,
+  "properties": {
+   "active": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "cost": {
+    "type": "integer"
+   },
+   "eligible": {
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "active",
+   "eligible",
+   "cost"
+  ],
+  "type": "object"
+ },
+ "Envelope_SourceBody_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/SourceBody"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "SourceBody": {
+  "additionalProperties": false,
+  "properties": {
+   "body": {},
+   "handle": {
+    "type": "string"
+   },
+   "kind": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "handle",
+   "kind",
+   "body"
+  ],
+  "type": "object"
+ },
+ "Envelope_SourceList_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/SourceList"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "SourceList": {
+  "additionalProperties": false,
+  "properties": {
+   "sources": {
+    "items": {
+     "$ref": "#/components/schemas/SourceView"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "sources"
+  ],
+  "type": "object"
+ },
+ "SourceView": {
+  "additionalProperties": false,
+  "properties": {
+   "example": {
+    "type": "boolean"
+   },
+   "handle": {
+    "type": "string"
+   },
+   "kind": {
+    "enum": [
+     "trace",
+     "case",
+     "design",
+     "laws"
+    ],
+    "type": "string"
+   },
+   "label": {
+    "type": "string"
+   },
+   "problem": {
+    "anyOf": [
+     {
+      "$ref": "#/components/schemas/ErrorBody"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "sessions": {
+    "items": {
+     "$ref": "#/components/schemas/SessionCheckpoints"
+    },
+    "type": "array"
+   },
+   "status": {
+    "enum": [
+     "ready",
+     "invalid"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "handle",
+   "kind",
+   "label",
+   "example",
+   "status",
+   "problem",
+   "sessions"
+  ],
+  "type": "object"
+ },
+ "SessionCheckpoints": {
+  "additionalProperties": false,
+  "properties": {
+   "checkpoints": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "session": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "session",
+   "checkpoints"
+  ],
+  "type": "object"
+ },
+ "Envelope_SourceView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/SourceView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Envelope_Study_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/Study"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "Study": {
+  "additionalProperties": false,
+  "properties": {
+   "accounting": {
+    "additionalProperties": true,
+    "type": "object"
+   },
+   "analysis": {
+    "type": "string"
+   },
+   "arms": {
+    "items": {
+     "$ref": "#/components/schemas/ArmRef"
+    },
+    "type": "array"
+   },
+   "background": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "budget": {
+    "$ref": "#/components/schemas/Budget"
+   },
+   "canReveal": {
+    "type": "boolean"
+   },
+   "completeFamily": {
+    "type": "boolean"
+   },
+   "constructionCalls": {
+    "type": "integer"
+   },
+   "decisions": {
+    "type": "integer"
+   },
+   "diagnostics": {
+    "type": "integer"
+   },
+   "engine": {
+    "type": "string"
+   },
+   "epsilon": {
+    "type": "string"
+   },
+   "initial": {
+    "$ref": "#/components/schemas/StudySelection"
+   },
+   "label": {
+    "type": "string"
+   },
+   "laws": {
+    "items": {
+     "$ref": "#/components/schemas/LawRef"
+    },
+    "type": "array"
+   },
+   "lookup": {
+    "items": {
+     "additionalProperties": true,
+     "type": "object"
+    },
+    "type": "array"
+   },
+   "memories": {
+    "items": {
+     "$ref": "#/components/schemas/MemoryRef"
+    },
+    "type": "array"
+   },
+   "mix": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "mixOrigin": {
+    "type": "string"
+   },
+   "mode": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "ordering": {
+    "type": "string"
+   },
+   "partial": {
+    "type": "boolean"
+   },
+   "persisted": {
+    "type": "boolean"
+   },
+   "planDigest": {
+    "type": "string"
+   },
+   "provisional": {
+    "type": "boolean"
+   },
+   "recoveryPairs": {
+    "items": {
+     "$ref": "#/components/schemas/RecoveryPair"
+    },
+    "type": "array"
+   },
+   "revision": {
+    "type": "string"
+   },
+   "run": {
+    "type": "string"
+   },
+   "seed": {
+    "type": "integer"
+   },
+   "singleTask": {
+    "type": "boolean"
+   },
+   "sqlite": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "supplied": {
+    "additionalProperties": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "type": "object"
+   },
+   "synthetic": {
+    "anyOf": [
+     {
+      "type": "boolean"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "tables": {
+    "additionalProperties": {
+     "$ref": "#/components/schemas/TableRef"
+    },
+    "type": "object"
+   },
+   "targets": {
+    "items": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "type": "array"
+   },
+   "tasks": {
+    "items": {
+     "$ref": "#/components/schemas/TaskRef"
+    },
+    "type": "array"
+   },
+   "warnings": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "analysis",
+   "run",
+   "revision",
+   "name",
+   "label",
+   "persisted",
+   "partial",
+   "status",
+   "synthetic",
+   "budget",
+   "mode",
+   "completeFamily",
+   "decisions",
+   "diagnostics",
+   "singleTask",
+   "provisional",
+   "canReveal",
+   "ordering",
+   "memories",
+   "tasks",
+   "laws",
+   "mix",
+   "mixOrigin",
+   "epsilon",
+   "arms",
+   "targets",
+   "background",
+   "supplied",
+   "tables",
+   "warnings",
+   "accounting",
+   "constructionCalls",
+   "seed",
+   "planDigest",
+   "engine",
+   "sqlite",
+   "lookup",
+   "recoveryPairs",
+   "initial"
+  ],
+  "type": "object"
+ },
+ "ArmRef": {
+  "additionalProperties": false,
+  "properties": {
+   "aliasEmpty": {
+    "type": "boolean"
+   },
+   "baseline": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "blocks": {
+    "type": "integer"
+   },
+   "candidateDepth": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "deterministic": {
+    "type": "boolean"
+   },
+   "estimateLabel": {
+    "type": "string"
+   },
+   "evidenceType": {
+    "type": "string"
+   },
+   "external": {
+    "type": "boolean"
+   },
+   "finalLimit": {
+    "type": "integer"
+   },
+   "id": {
+    "type": "string"
+   },
+   "maxQueries": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "reader": {
+    "type": "string"
+   },
+   "recovery": {
+    "type": "string"
+   },
+   "renderer": {
+    "type": "string"
+   },
+   "repeats": {
+    "type": "integer"
+   },
+   "rho": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "scoreKind": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "id",
+   "reader",
+   "scoreKind",
+   "evidenceType",
+   "recovery",
+   "rho",
+   "maxQueries",
+   "candidateDepth",
+   "repeats",
+   "blocks",
+   "finalLimit",
+   "renderer",
+   "aliasEmpty",
+   "deterministic",
+   "external",
+   "estimateLabel",
+   "baseline"
+  ],
+  "type": "object"
+ },
+ "StudySelection": {
+  "additionalProperties": false,
+  "properties": {
+   "active": {
+    "items": {
+     "type": "string"
+    },
+    "type": "array"
+   },
+   "arm": {
+    "type": "string"
+   },
+   "law": {
+    "type": "string"
+   },
+   "reason": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "arm",
+   "law",
+   "active",
+   "reason"
+  ],
+  "type": "object"
+ },
+ "LawRef": {
+  "additionalProperties": false,
+  "properties": {
+   "denominator": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "id": {
+    "type": "string"
+   },
+   "origin": {
+    "type": "string"
+   },
+   "weights": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   }
+  },
+  "required": [
+   "id",
+   "origin",
+   "weights",
+   "denominator"
+  ],
+  "type": "object"
+ },
+ "MemoryRef": {
+  "additionalProperties": false,
+  "properties": {
+   "cost": {
+    "type": "integer"
+   },
+   "id": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "id",
+   "cost"
+  ],
+  "type": "object"
+ },
+ "RecoveryPair": {
+  "additionalProperties": false,
+  "properties": {
+   "baseline": {
+    "type": "string"
+   },
+   "comparison": {
+    "type": "string"
+   },
+   "treatment": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "baseline",
+   "treatment",
+   "comparison"
+  ],
+  "type": "object"
+ },
+ "TableRef": {
+  "additionalProperties": false,
+  "properties": {
+   "available": {
+    "type": "boolean"
+   },
+   "columns": {
+    "items": {
+     "$ref": "#/components/schemas/ColumnRef"
+    },
+    "type": "array"
+   },
+   "rows": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "available",
+   "rows",
+   "columns"
+  ],
+  "type": "object"
+ },
+ "ColumnRef": {
+  "additionalProperties": false,
+  "properties": {
+   "kind": {
+    "enum": [
+     "metric",
+     "set",
+     "sets",
+     "text",
+     "count",
+     "flag",
+     "json"
+    ],
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name",
+   "kind"
+  ],
+  "type": "object"
+ },
+ "TaskRef": {
+  "additionalProperties": false,
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "origin": {
+    "type": "string"
+   },
+   "verification": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "id",
+   "verification",
+   "origin"
+  ],
+  "type": "object"
+ },
+ "Envelope_TablePage_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/TablePage"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "TablePage": {
+  "additionalProperties": false,
+  "properties": {
+   "columns": {
+    "items": {
+     "$ref": "#/components/schemas/ColumnRef"
+    },
+    "type": "array"
+   },
+   "nextCursor": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "revision": {
+    "type": "string"
+   },
+   "rows": {
+    "items": {
+     "$ref": "#/components/schemas/TableRow"
+    },
+    "type": "array"
+   },
+   "table": {
+    "type": "string"
+   },
+   "total": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "table",
+   "revision",
+   "columns",
+   "rows",
+   "total",
+   "nextCursor"
+  ],
+  "type": "object"
+ },
+ "TableRow": {
+  "additionalProperties": false,
+  "properties": {
+   "lineageHandle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ]
+   },
+   "values": {
+    "additionalProperties": true,
+    "type": "object"
+   }
+  },
+  "required": [
+   "lineageHandle",
+   "values"
+  ],
+  "type": "object"
+ },
+ "Envelope_TwinView_": {
+  "additionalProperties": false,
+  "properties": {
+   "data": {
+    "$ref": "#/components/schemas/TwinView"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "data"
+  ],
+  "type": "object"
+ },
+ "TwinView": {
+  "additionalProperties": false,
+  "properties": {
+   "rows": {
+    "items": {
+     "$ref": "#/components/schemas/TwinRow"
+    },
+    "type": "array"
+   }
+  },
+  "required": [
+   "rows"
+  ],
+  "type": "object"
+ },
+ "TwinRow": {
+  "additionalProperties": false,
+  "properties": {
+   "bothCorrect": {
+    "type": "boolean"
+   },
+   "changedAnswer": {
+    "type": "boolean"
+   },
+   "task": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "task",
+   "changedAnswer",
+   "bothCorrect"
+  ],
+  "type": "object"
+ },
+ "Failure": {
+  "additionalProperties": false,
+  "properties": {
+   "error": {
+    "$ref": "#/components/schemas/ErrorBody"
+   },
+   "schema": {
+    "const": "dreamlab.studio/1",
+    "default": "dreamlab.studio/1",
+    "type": "string"
+   }
+  },
+  "required": [
+   "error"
+  ],
+  "type": "object"
+ }
+}

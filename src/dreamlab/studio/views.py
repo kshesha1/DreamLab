@@ -27,7 +27,7 @@ Unit = Literal["score", "difference", "variance", "se"]
 Basis = Literal["analytic", "evidence", "behavior", "sampled"]
 BASIS: dict[str, Basis] = {"analytic_coverage": "analytic", "evidence_coverage": "evidence", "graded_behavior": "behavior"}
 DIFFERENCES = {"delta", "credit", "efficiency_residual", "difference", "selection_gap", "commitment_gap", "preload_gain",
-               "gain"}
+               "gain", "value"}
 SPREAD: dict[str, Unit] = {"replicate_sd": "se", "replicate_se": "se", "mc_se": "se", "task_variance": "variance"}
 SHARES = {"mass_positive", "mass_zero", "mass_negative", "rescue", "harm", "both_correct", "both_wrong", "covered_initial",
           "covered_final"}
@@ -200,7 +200,9 @@ class View:
                     for k in COLUMNS},
             warnings=list(a.warnings), accounting=manifest["accounting"], construction_calls=meta["construction"]["calls"],
             seed=t.plan.data["design"]["seed"], plan_digest=a.run.plan.digest, engine=str(manifest["environment"]["dreamlab"]),
-            sqlite=str(manifest["environment"]["sqlite"]), lookup=lookup_summary(a), initial=self.initial())
+            sqlite=str(manifest["environment"]["sqlite"]), lookup=lookup_summary(a), initial=self.initial(),
+            recovery_pairs=[m.RecoveryPair(baseline=x, treatment=y, comparison=z) for x, y, z in dict.fromkeys(
+                (r["baseline_arm"], r["treatment_arm"], r["comparison"]) for r in a.tables.get("recovery", []))])
 
     # ------------------------------------------------------------ snapshot
 
@@ -476,7 +478,7 @@ def _sort_key(name: str) -> Callable[[dict[str, Any]], Any]:
 # ---------------------------------------------------------------- across studies
 
 def compare(left: dl.Run, right: dl.Run, q: m.CompareRequest) -> m.CompareView:
-    names = {k: v for k, v in q.id_map.items()} if q.id_map else None
+    names: dict[str, Any] | None = {str(k): v for k, v in q.id_map.items()} if q.id_map else None
     out = dl.compare(left, right, require_parity=q.require_parity, id_map=names)
     kinds = {a.id: a.score_kind for a in left.plan.arms}
 
