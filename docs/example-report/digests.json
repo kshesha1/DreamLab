@@ -1,0 +1,18 @@
+{
+  "analysis_id": "74c3226c00bf3862cc24278a72b033a4",
+  "files": {
+    "budget_marginals.csv": "a4bdcbeb298f49fd29beb60176782de153d59ee242017e650a72a44f0ef5b7f7",
+    "cells.csv": "8424d7cda0d3a8ecee581b4af47e3fe64cfa0a955e11b47984a9699f207d5c46",
+    "frontier.csv": "01db6d9e9b0c12683757a926483db1e5c076db93d3027bef290cfc12f0281086",
+    "interactions.csv": "2e79f76d51bc3e28d8bed143de477cd7a41e53c32a8653bc0d42e87bfe1b2911",
+    "lineage.jsonl": "6c9c23afaf31e40022802907ec2e810a5c9dae0d167c3a76ce9c5b4c9368e386",
+    "marginals.csv": "8ed072ec90655dd53bc39770c89cbc4e673a0cd0460288f7e0bb153a5f934e96",
+    "recovery.csv": "5e7d19bfe0f4350b591931f22dbc7cb6e5a5e3909d90b78d789932116ccaf161",
+    "report.md": "707b04b78e4073f98548f67be56a6eca769ba15e3d813c70b382f4ae12501765",
+    "sensitivity.csv": "114a824fc3d9cc7aade29635ab1f2fda7e058687375025fbe0c02799df1bc4d7",
+    "sets.csv": "013f6e1954b56a9051e4d0a8f6af1faab326f2fc12ca999a347cd3a56666d77f",
+    "shapley.csv": "edb1249a616ed05eb32fd06e8d0edd484f5e5f59dfb9e08506ff0f99ef27cacb",
+    "summary.json": "ae6495344cf9add0b86b22f9dfb2b3084560c160057751c9ecc9d9250f517e22",
+    "swaps.csv": "6ce5ab5331eb233ae415315e890bee6404ac3c064540d940d1ab15033a6113a5"
+  }
+}

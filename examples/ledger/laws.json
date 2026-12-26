@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "id": "mixed",
+      "origin": "authored",
+      "weights": {
+        "P1": "3/10",
+        "P2": "3/20",
+        "R1": "3/10",
+        "R2": "3/20",
+        "T1": "1/15",
+        "T2": "1/30"
+      }
+    },
+    {
+      "id": "publish_heavy",
+      "origin": "authored",
+      "weights": {
+        "P1": "8/15",
+        "P2": "4/15",
+        "R1": "1/15",
+        "R2": "1/30",
+        "T1": "1/15",
+        "T2": "1/30"
+      }
+    },
+    {
+      "id": "reconcile_heavy",
+      "origin": "authored",
+      "weights": {
+        "P1": "1/15",
+        "P2": "1/30",
+        "R1": "8/15",
+        "R2": "4/15",
+        "T1": "1/15",
+        "T2": "1/30"
+      }
+    }
+  ],
+  "mix_weights": {
+    "mixed": "1/3",
+    "publish_heavy": "1/3",
+    "reconcile_heavy": "1/3"
+  }
+}

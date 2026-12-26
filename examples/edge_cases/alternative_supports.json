@@ -1,0 +1,112 @@
+{
+  "schema": "dreamlab.case/1",
+  "case_id": "alternatives",
+  "group_id": "alternatives",
+  "split": "dev",
+  "session": "alternatives",
+  "through": "e03",
+  "events": [
+    {
+      "id": "e01",
+      "seq": 1,
+      "role": "user",
+      "text": "The Vega region is us-2."
+    },
+    {
+      "id": "e02",
+      "seq": 2,
+      "role": "user",
+      "text": "The Vega region is us-2 and its owner is Lin."
+    },
+    {
+      "id": "e03",
+      "seq": 3,
+      "role": "user",
+      "text": "The Vega owner is Lin."
+    }
+  ],
+  "memories": [
+    {
+      "id": "a",
+      "event": "e01",
+      "cost": 1
+    },
+    {
+      "id": "both",
+      "event": "e02",
+      "cost": 2
+    },
+    {
+      "id": "b",
+      "event": "e03",
+      "cost": 1
+    }
+  ],
+  "budget": {
+    "unit": "cost",
+    "mode": "at_most",
+    "limit": 2
+  },
+  "tasks": [
+    {
+      "id": "q01",
+      "request": "Which region hosts Vega and who owns it?",
+      "fields": {
+        "region": "str",
+        "owner": "str"
+      },
+      "data": {}
+    },
+    {
+      "id": "q02",
+      "request": "Which region hosts Vega?",
+      "fields": {
+        "region": "str"
+      },
+      "data": {}
+    }
+  ],
+  "private": {
+    "keys": {
+      "q01": {
+        "answer": {
+          "region": "us-2",
+          "owner": "Lin"
+        },
+        "supports": [
+          [
+            "both"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "q02": {
+        "answer": {
+          "region": "us-2"
+        },
+        "supports": [
+          [
+            "a"
+          ],
+          [
+            "both"
+          ]
+        ]
+      }
+    },
+    "laws": [
+      {
+        "id": "even",
+        "origin": "assumed",
+        "weights": {
+          "q01": "1/2",
+          "q02": "1/2"
+        },
+        "rationale": "Illustration only."
+      }
+    ]
+  }
+}

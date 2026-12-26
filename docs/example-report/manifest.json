@@ -1,0 +1,31 @@
+{
+  "accounting": {
+    "analytic_cells": 63,
+    "charged_cost_usd_upper_bound": "0",
+    "external_calls": 0,
+    "independent_observations": 21,
+    "logical_observations": 105,
+    "reader_attempts": 21,
+    "retrieval_calls": 21,
+    "shared_observations": 21,
+    "unknown_cost_attempts": 0
+  },
+  "environment": {
+    "dreamlab": "0.1.0",
+    "implementation": "cpython",
+    "platform": "darwin",
+    "python": "3.13.5",
+    "sqlite": "3.45.3"
+  },
+  "labels": "Memories, tasks, arms and workloads use positional labels.",
+  "removed": [
+    "source text",
+    "requests",
+    "answers",
+    "provider payloads",
+    "content digests",
+    "session and case names"
+  ],
+  "schema": "dreamlab.public/1",
+  "synthetic": true
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "full_game",
+    "explain": "off",
+    "pairs": false
+  },
+  "arms": [
+    {
+      "id": "full",
+      "reader": "ledger",
+      "recovery": {
+        "kind": "none"
+      },
+      "final_limit": 8
+    }
+  ]
+}

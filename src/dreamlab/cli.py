@@ -116,6 +116,9 @@ def cmd_from_trace(args: argparse.Namespace) -> tuple[Any, str]:
             f"{len(draft.data['case']['memories'])} candidate memories.",
             f"Source coverage: {draft.diagnostics['source_coverage']['events_with_candidates']} of "
             f"{draft.diagnostics['source_coverage']['events_in_prefix']} events produced candidates."]
+    if draft.diagnostics.get("conflicts"):
+        text.append(f"Quarantined {len(draft.diagnostics['conflicts'])} field(s) with conflicting values. "
+                    "See diagnostics.json.")
     info: dict[str, Any] = {"status": draft.status, "reasons": draft.reasons, "frozen": False,
                             "diagnostics": draft.diagnostics}
     if args.draft_only:
@@ -177,7 +180,8 @@ def cmd_plan(args: argparse.Namespace) -> tuple[Any, str]:
 
 def _finish_run(run: Any) -> tuple[Any, str]:
     counts, m = run.manifest["counts"], run.manifest
-    info = {"run_id": m["run_id"], "status": run.status, "counts": counts, "accounting": m["accounting"],
+    info = {"run_id": m["run_id"], "status": run.status, "counts": counts, "failures": m["failures"],
+            "accounting": m["accounting"],
             "seal_digest": m["seal_digest"]}
     if not run.complete:
         code = "UNCERTAIN_CALL" if counts.get("uncertain") else "LIMIT_REACHED" if m["limit_reached"] \
@@ -290,7 +294,7 @@ def cmd_export(args: argparse.Namespace) -> tuple[Any, str]:
         raise DreamLabError("SCHEMA_INVALID", "only redacted exports are supported", stage="export",
                             remedy="Pass --public. Private files already live in the run directory.")
     run = api.load_run(Path(args.run))
-    out = api.export_public(api.load_analysis(run, args.analysis), Path(args.out))
+    out = api.export_public(api.load_analysis(run, args.analysis), Path(args.out), synthetic=args.synthetic)
     return ({"out": str(out), "anonymity_guaranteed": False},
             f"Public export: {out}\nText was removed, but structure and counts are not a guarantee of anonymity.")
 
@@ -414,6 +418,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("export", cmd_export, "write a redacted, shareable report")
     p.add_argument("run")
     p.add_argument("--public", action="store_true")
+    p.add_argument("--synthetic", action="store_true", help="label the export as made-up example data")
     p.add_argument("--out", required=True)
     p.add_argument("--analysis", default="default")
     p = add("aggregate", cmd_aggregate, "paired comparison across independent histories")

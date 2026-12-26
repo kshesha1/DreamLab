@@ -1,0 +1,47 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "downward"
+  },
+  "supplied": {
+    "original": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "arms": [
+    {
+      "id": "none",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "half",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "ideal_one",
+        "rho": "1/2"
+      }
+    },
+    {
+      "id": "nine",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "ideal_one",
+        "rho": "9/10"
+      }
+    },
+    {
+      "id": "one",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "ideal_one",
+        "rho": "1"
+      }
+    }
+  ]
+}

@@ -40,6 +40,7 @@ class Analysis:
     lineage: list[Row] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     cross_fits: dict[str, Any] = field(default_factory=dict)
+    synthetic: bool = False  # Set only by the operator, for a public export of made-up data.
     games: dict[tuple[str, str], dict[Coalition, Fraction]] = field(default_factory=dict)
 
     @cached_property
@@ -593,7 +594,8 @@ def analyze_run(run: Run, *, laws: Sequence[Law] | None = None, mix: Mapping[str
                 name: str = "default", partial: bool = False, epsilon: Fraction = Fraction(0)) -> Analysis:
     if not run.complete and not partial:
         raise DreamLabError("INCOMPLETE_GRID", "the run is incomplete", stage="analyze", object_id=run.path.name,
-                            details=run.manifest["counts"], remedy="Resume it, or request an explicit partial report.")
+                            details={"counts": run.manifest["counts"], "failures": run.manifest.get("failures", {})},
+                            remedy="Fix the listed failures and resume, or request an explicit partial report.")
     return analyze_table(run, load_table(run), laws=laws, mix=mix, name=name, partial=partial, epsilon=epsilon)
 
 

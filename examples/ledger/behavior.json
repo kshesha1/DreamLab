@@ -1,0 +1,45 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "downward"
+  },
+  "supplied": {
+    "original": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "arms": [
+    {
+      "id": "plain",
+      "reader": "ledger",
+      "recovery": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "search_only",
+      "reader": "ledger",
+      "recovery": {
+        "kind": "lexical_only"
+      }
+    },
+    {
+      "id": "fusion",
+      "reader": "ledger",
+      "recovery": {
+        "kind": "lexical_fusion"
+      }
+    },
+    {
+      "id": "padded",
+      "reader": "ledger",
+      "recovery": {
+        "kind": "none"
+      },
+      "renderer": "padded"
+    }
+  ]
+}

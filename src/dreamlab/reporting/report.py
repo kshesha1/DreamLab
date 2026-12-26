@@ -55,6 +55,9 @@ def markdown(a: Analysis) -> str:
     law = a.laws[0]
     arms = list(t.arms.values())
     out: list[str] = [f"# DreamLab report: {esc(meta['case_id'])}", ""]
+    if a.synthetic:
+        out += ["> **SYNTHETIC EXAMPLE.** The conversation, requests and answers were made up to demonstrate the software. "
+                "Nothing here measures a real user or a language model.", ""]
     if a.partial:
         out += ["> **PARTIAL RUN.** Exploratory available-case output. Missing cells are listed as missing, not zero.", ""]
     if "span_verified" in levels:

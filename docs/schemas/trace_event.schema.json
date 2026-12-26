@@ -1,0 +1,59 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "content": {
+      "default": null,
+      "title": "Content"
+    },
+    "id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "role": {
+      "enum": [
+        "user",
+        "assistant",
+        "tool",
+        "system"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "seq": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seq"
+    },
+    "session": {
+      "title": "Session",
+      "type": "string"
+    },
+    "text": {
+      "default": null,
+      "title": "Text"
+    }
+  },
+  "required": [
+    "session",
+    "role"
+  ],
+  "title": "TraceEvent",
+  "type": "object"
+}

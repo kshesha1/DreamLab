@@ -1,0 +1,37 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "full_game",
+    "explain": "targets",
+    "targets": [
+      [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    ]
+  },
+  "arms": [
+    {
+      "id": "none",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "nine",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "ideal_one",
+        "rho": "9/10"
+      }
+    }
+  ]
+}

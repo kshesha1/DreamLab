@@ -1,0 +1,221 @@
+{
+  "accounting": {
+    "analytic_cells": 63,
+    "charged_cost_usd_upper_bound": "0",
+    "external_calls": 0,
+    "independent_observations": 21,
+    "logical_observations": 105,
+    "reader_attempts": 21,
+    "retrieval_calls": 21,
+    "shared_observations": 21,
+    "unknown_cost_attempts": 0
+  },
+  "adaptation": [],
+  "analysis_id": "74c3226c00bf3862cc24278a72b033a4",
+  "analysis_new_reader_calls": 0,
+  "case_semantic_digest": "withheld",
+  "construction": {
+    "builder": null,
+    "calls": 0,
+    "exclusions": 0,
+    "provider": null,
+    "reviews": 0,
+    "usage": null
+  },
+  "decisions": [
+    {
+      "B": "1/3",
+      "E": "0",
+      "W": "1",
+      "arm": "a01",
+      "commitment_gap": "2/3",
+      "label": "exact_optimum",
+      "law": "w01",
+      "status": "complete",
+      "winners": [
+        [
+          "k01",
+          "k02"
+        ],
+        [
+          "k01",
+          "k03"
+        ],
+        [
+          "k02",
+          "k03"
+        ]
+      ]
+    },
+    {
+      "B": "2/3",
+      "E": "0",
+      "W": "1",
+      "arm": "a02",
+      "commitment_gap": "1/3",
+      "label": "exact_optimum",
+      "law": "w01",
+      "status": "complete",
+      "winners": [
+        [
+          "k01",
+          "k02"
+        ],
+        [
+          "k01",
+          "k03"
+        ],
+        [
+          "k02",
+          "k03"
+        ]
+      ]
+    },
+    {
+      "B": "1",
+      "E": "0",
+      "W": "1",
+      "arm": "a03",
+      "commitment_gap": "0",
+      "label": "exact_optimum",
+      "law": "w01",
+      "status": "complete",
+      "winners": [
+        [
+          "k01",
+          "k02"
+        ],
+        [
+          "k01",
+          "k03"
+        ],
+        [
+          "k02",
+          "k03"
+        ]
+      ]
+    },
+    {
+      "B": "1/3",
+      "E": "0",
+      "W": "1",
+      "arm": "a04",
+      "commitment_gap": "2/3",
+      "label": "exact_optimum",
+      "law": "w01",
+      "status": "complete",
+      "winners": [
+        [
+          "k01",
+          "k02"
+        ],
+        [
+          "k01",
+          "k03"
+        ],
+        [
+          "k02",
+          "k03"
+        ]
+      ]
+    },
+    {
+      "B": "2/3",
+      "E": "0",
+      "W": "1",
+      "arm": "a05",
+      "commitment_gap": "1/3",
+      "label": "exact_optimum",
+      "law": "w01",
+      "status": "complete",
+      "winners": [
+        [
+          "k01",
+          "k02"
+        ],
+        [
+          "k01",
+          "k03"
+        ],
+        [
+          "k02",
+          "k03"
+        ]
+      ]
+    }
+  ],
+  "epsilon": "0",
+  "evidence_types": {
+    "a01": "analytic_coverage",
+    "a02": "analytic_coverage",
+    "a03": "analytic_coverage",
+    "a04": "deterministic_reader",
+    "a05": "deterministic_reader"
+  },
+  "held_out": [],
+  "independent_histories": 1,
+  "intervention_mode": "downward",
+  "laws": [
+    {
+      "id": "w01",
+      "origin": "assumed",
+      "weights": {
+        "t01": "1/3",
+        "t02": "1/3",
+        "t03": "1/3"
+      }
+    }
+  ],
+  "lookup": [
+    {
+      "arm": "a05",
+      "empty_results": 0,
+      "one_missing_completed": 12,
+      "one_missing_denominator": 12,
+      "recovery": "lexical_replace_one",
+      "searches": 21,
+      "sets_with_evictions": 9
+    }
+  ],
+  "mix_origin": "assumed_equal",
+  "mix_weights": {
+    "w01": "1"
+  },
+  "name": "public",
+  "origins": {
+    "t01": "authored",
+    "t02": "authored",
+    "t03": "authored"
+  },
+  "plan_digest": "withheld",
+  "population_interval": null,
+  "population_reason": "One history supports no population claim.",
+  "provisional": false,
+  "schema": "dreamlab.analysis/1",
+  "score_kinds": {
+    "a01": "analytic_coverage",
+    "a02": "analytic_coverage",
+    "a03": "analytic_coverage",
+    "a04": "graded_behavior",
+    "a05": "graded_behavior"
+  },
+  "seal_digest": "withheld",
+  "status": "complete",
+  "table_rows": {
+    "budget_marginals": 30,
+    "cells": 105,
+    "frontier": 12,
+    "interactions": 120,
+    "marginals": 180,
+    "recovery": 84,
+    "sets": 35,
+    "shapley": 120,
+    "swaps": 60
+  },
+  "verification": {
+    "t01": "author_supplied",
+    "t02": "author_supplied",
+    "t03": "author_supplied"
+  },
+  "warnings": []
+}

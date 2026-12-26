@@ -1,0 +1,854 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "minimum": 0,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "exact",
+          "enum": [
+            "exact",
+            "at_most"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "unit": {
+          "default": "items",
+          "enum": [
+            "items",
+            "cost"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "limit"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "event": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event",
+        "start",
+        "end"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Call Id"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant",
+            "tool",
+            "system"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        },
+        "tool_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Name"
+        }
+      },
+      "required": [
+        "id",
+        "seq",
+        "role",
+        "text"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Key": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$": {}
+          },
+          "title": "Answer",
+          "type": "object"
+        },
+        "derivation": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Derivation"
+        },
+        "supports": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supports"
+        },
+        "tolerances": {
+          "anyOf": [
+            {
+              "patternProperties": {
+                "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerances"
+        }
+      },
+      "required": [
+        "answer",
+        "supports"
+      ],
+      "title": "Key",
+      "type": "object"
+    },
+    "Law": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "anyOf": [
+            {
+              "patternProperties": {
+                "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Counts"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mapping": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping"
+        },
+        "origin": {
+          "enum": [
+            "assumed",
+            "authored",
+            "empirical",
+            "model_proposed"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "weights": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "type": "string"
+            }
+          },
+          "title": "Weights",
+          "type": "object"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        }
+      },
+      "required": [
+        "id",
+        "origin",
+        "weights"
+      ],
+      "title": "Law",
+      "type": "object"
+    },
+    "Memory": {
+      "additionalProperties": false,
+      "properties": {
+        "cost": {
+          "exclusiveMinimum": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "event": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Event",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "id",
+        "event",
+        "cost"
+      ],
+      "title": "Memory",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "builder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Builder"
+        },
+        "builder_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Builder Version"
+        },
+        "construction_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Construction Calls",
+          "type": "integer"
+        },
+        "construction_usage": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Construction Usage"
+        },
+        "counts": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Counts",
+          "type": "object"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "extraction_method": {
+          "default": "authored_span",
+          "title": "Extraction Method",
+          "type": "string"
+        },
+        "post_generation_edit": {
+          "default": false,
+          "title": "Post Generation Edit",
+          "type": "boolean"
+        },
+        "prefix_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefix Digest"
+        },
+        "prompt_digests": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Prompt Digests",
+          "type": "object"
+        },
+        "proposal_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal Digest"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "provisional_accepted": {
+          "default": false,
+          "title": "Provisional Accepted",
+          "type": "boolean"
+        },
+        "redactions": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Redactions",
+          "type": "array"
+        },
+        "reviews": {
+          "default": [],
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Reviews",
+          "type": "array"
+        },
+        "single_task": {
+          "default": false,
+          "title": "Single Task",
+          "type": "boolean"
+        },
+        "source_file_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source File Digest"
+        },
+        "source_format": {
+          "title": "Source Format",
+          "type": "string"
+        },
+        "sources": {
+          "default": {},
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "items": {
+                "$ref": "#/$defs/Citation"
+              },
+              "type": "array"
+            }
+          },
+          "title": "Sources",
+          "type": "object"
+        },
+        "tasks": {
+          "default": {},
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "$ref": "#/$defs/TaskStatus"
+            }
+          },
+          "title": "Tasks",
+          "type": "object"
+        },
+        "tool": {
+          "default": "dreamlab",
+          "title": "Tool",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tool_version",
+        "source_format"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "Policies": {
+      "additionalProperties": false,
+      "properties": {
+        "duplicates": {
+          "default": "collapse",
+          "enum": [
+            "collapse",
+            "keep"
+          ],
+          "title": "Duplicates",
+          "type": "string"
+        },
+        "overlaps_reviewed": {
+          "default": false,
+          "title": "Overlaps Reviewed",
+          "type": "boolean"
+        }
+      },
+      "title": "Policies",
+      "type": "object"
+    },
+    "Private": {
+      "additionalProperties": false,
+      "properties": {
+        "keys": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+              "$ref": "#/$defs/Key"
+            }
+          },
+          "title": "Keys",
+          "type": "object"
+        },
+        "laws": {
+          "items": {
+            "$ref": "#/$defs/Law"
+          },
+          "minItems": 1,
+          "title": "Laws",
+          "type": "array"
+        }
+      },
+      "required": [
+        "keys",
+        "laws"
+      ],
+      "title": "Private",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        },
+        "fields": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$": {
+              "enum": [
+                "str",
+                "int",
+                "number",
+                "bool"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "Fields",
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "instructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instructions"
+        },
+        "request": {
+          "minLength": 1,
+          "title": "Request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "request",
+        "fields",
+        "data"
+      ],
+      "title": "Task",
+      "type": "object"
+    },
+    "TaskStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "content_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Digest"
+        },
+        "edited": {
+          "default": false,
+          "title": "Edited",
+          "type": "boolean"
+        },
+        "origin": {
+          "enum": [
+            "authored",
+            "generated_rule",
+            "generated_model",
+            "observed"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "author_supplied",
+            "rule_verified",
+            "span_verified",
+            "reviewed"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "verification"
+      ],
+      "title": "TaskStatus",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+    },
+    "extensions": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extensions"
+    },
+    "group_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Group Id",
+      "type": "string"
+    },
+    "memories": {
+      "items": {
+        "$ref": "#/$defs/Memory"
+      },
+      "minItems": 1,
+      "title": "Memories",
+      "type": "array"
+    },
+    "metadata": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Metadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "policies": {
+      "$ref": "#/$defs/Policies",
+      "default": {
+        "duplicates": "collapse",
+        "overlaps_reviewed": false
+      }
+    },
+    "private": {
+      "$ref": "#/$defs/Private"
+    },
+    "schema": {
+      "const": "dreamlab.case/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "session": {
+      "minLength": 1,
+      "title": "Session",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test",
+        "exploratory"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/Task"
+      },
+      "minItems": 1,
+      "title": "Tasks",
+      "type": "array"
+    },
+    "through": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+      "title": "Through",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "group_id",
+    "split",
+    "session",
+    "through",
+    "events",
+    "memories",
+    "budget",
+    "tasks",
+    "private"
+  ],
+  "title": "Case",
+  "type": "object"
+}

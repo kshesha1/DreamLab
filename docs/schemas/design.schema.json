@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "Arm": {
+      "additionalProperties": false,
+      "properties": {
+        "final_limit": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Limit"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "max_context_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Context Tokens"
+        },
+        "max_retries": {
+          "default": 2,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "reader": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Reader",
+          "type": "string"
+        },
+        "recovery": {
+          "$ref": "#/$defs/Recovery"
+        },
+        "renderer": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "padded"
+          ],
+          "title": "Renderer",
+          "type": "string"
+        },
+        "repeats": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Repeats",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "reader",
+        "recovery"
+      ],
+      "title": "Arm",
+      "type": "object"
+    },
+    "Coalitions": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Background",
+          "type": "array"
+        },
+        "compare_sets": {
+          "default": [],
+          "items": {
+            "items": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Compare Sets",
+          "type": "array"
+        },
+        "explain": {
+          "anyOf": [
+            {
+              "enum": [
+                "each_feasible",
+                "targets",
+                "off"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explain"
+        },
+        "mode": {
+          "default": "downward",
+          "enum": [
+            "decisions",
+            "downward",
+            "targets",
+            "full_game",
+            "sampled"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "pair_draws": {
+          "default": 128,
+          "exclusiveMinimum": 0,
+          "title": "Pair Draws",
+          "type": "integer"
+        },
+        "pairs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+                    "type": "string"
+                  },
+                  {
+                    "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+                    "type": "string"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            }
+          ],
+          "default": true,
+          "title": "Pairs"
+        },
+        "permutations": {
+          "default": 128,
+          "exclusiveMinimum": 0,
+          "title": "Permutations",
+          "type": "integer"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "items": {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "title": "Coalitions",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_cells": {
+          "default": 20000,
+          "exclusiveMinimum": 0,
+          "title": "Max Cells",
+          "type": "integer"
+        },
+        "max_cost_usd": {
+          "default": "0",
+          "title": "Max Cost Usd",
+          "type": "string"
+        },
+        "max_remote_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Max Remote Calls",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "Recovery": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_depth": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Depth"
+        },
+        "kind": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_queries": {
+          "const": 1,
+          "default": 1,
+          "title": "Max Queries",
+          "type": "integer"
+        },
+        "rho": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rho"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Recovery",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "arms": {
+      "items": {
+        "$ref": "#/$defs/Arm"
+      },
+      "minItems": 1,
+      "title": "Arms",
+      "type": "array"
+    },
+    "coalitions": {
+      "$ref": "#/$defs/Coalitions",
+      "default": {
+        "background": [],
+        "compare_sets": [],
+        "explain": null,
+        "mode": "downward",
+        "pair_draws": 128,
+        "pairs": true,
+        "permutations": 128,
+        "targets": []
+      }
+    },
+    "extensions": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extensions"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits",
+      "default": {
+        "max_cells": 20000,
+        "max_cost_usd": "0",
+        "max_remote_calls": 0
+      }
+    },
+    "order_blocks": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order Blocks"
+    },
+    "ordering": {
+      "default": "source",
+      "enum": [
+        "source",
+        "balanced"
+      ],
+      "title": "Ordering",
+      "type": "string"
+    },
+    "retain_content": {
+      "default": false,
+      "title": "Retain Content",
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "dreamlab.design/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "supplied": {
+      "default": {},
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_.-]{0,63}$": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Supplied",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "seed",
+    "arms"
+  ],
+  "title": "Design",
+  "type": "object"
+}

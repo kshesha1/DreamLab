@@ -1,0 +1,10 @@
+{
+  "schema": "dreamlab.redaction/1",
+  "rules": [
+    {
+      "id": "owner-names",
+      "pattern": "(?<=owner is )[A-Za-z]+",
+      "replacement": "[REDACTED]"
+    }
+  ]
+}

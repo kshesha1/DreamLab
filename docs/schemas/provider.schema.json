@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "Pricing": {
+      "additionalProperties": false,
+      "properties": {
+        "input_usd_per_million": {
+          "title": "Input Usd Per Million",
+          "type": "string"
+        },
+        "output_usd_per_million": {
+          "title": "Output Usd Per Million",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_usd_per_million",
+        "output_usd_per_million"
+      ],
+      "title": "Pricing",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "credential_env": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Credential Env"
+    },
+    "endpoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Endpoint"
+    },
+    "max_calls": {
+      "default": 12,
+      "exclusiveMinimum": 0,
+      "title": "Max Calls",
+      "type": "integer"
+    },
+    "max_cost_usd": {
+      "default": "0",
+      "title": "Max Cost Usd",
+      "type": "string"
+    },
+    "max_input_bytes": {
+      "default": 24000,
+      "exclusiveMinimum": 0,
+      "title": "Max Input Bytes",
+      "type": "integer"
+    },
+    "max_output_tokens": {
+      "default": 1024,
+      "exclusiveMinimum": 0,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "model": {
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "pricing": {
+      "anyOf": [
+        {
+          "enum": [
+            "declared_local_zero",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/Pricing"
+        }
+      ],
+      "default": "unknown",
+      "title": "Pricing"
+    },
+    "schema": {
+      "const": "dreamlab.provider/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "scope": {
+      "default": [
+        "extract",
+        "construct",
+        "read"
+      ],
+      "items": {
+        "enum": [
+          "extract",
+          "construct",
+          "read"
+        ],
+        "type": "string"
+      },
+      "title": "Scope",
+      "type": "array"
+    },
+    "seed_supported": {
+      "default": false,
+      "title": "Seed Supported",
+      "type": "boolean"
+    },
+    "timeout_seconds": {
+      "default": 60,
+      "exclusiveMinimum": 0,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transcript"
+    },
+    "transport": {
+      "enum": [
+        "chat_json",
+        "http_bridge",
+        "recorded"
+      ],
+      "title": "Transport",
+      "type": "string"
+    },
+    "trust": {
+      "default": "loopback",
+      "enum": [
+        "loopback",
+        "remote",
+        "offline"
+      ],
+      "title": "Trust",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "transport",
+    "model"
+  ],
+  "title": "ProviderConfig",
+  "type": "object"
+}

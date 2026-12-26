@@ -279,7 +279,9 @@ def _write_manifest(out: Path, plan: Plan, store: Store, case_ref: str, blocked:
     used_calls, used_pico = store.usage()
     manifest = {
         "schema": RUN_SCHEMA, "run_id": row["run_id"], "plan_digest": plan.digest, "status": row["status"],
-        "seal_digest": row["seal_digest"], "counts": store.counts(), "case_ref": case_ref,
+        "seal_digest": row["seal_digest"], "counts": store.counts(), "failures": {
+            r[0]: r[1] for r in store.rows("SELECT failure, COUNT(*) FROM trials WHERE status IN ('failed','uncertain') "
+                                           "GROUP BY failure ORDER BY failure")}, "case_ref": case_ref,
         "case_manifest_digest": plan.data["case"]["manifest_digest"], "limits": plan.data["design"]["limits"],
         "limit_reached": blocked, "environment": environment(),
         "accounting": {

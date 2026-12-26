@@ -1,0 +1,23 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "downward"
+  },
+  "arms": [
+    {
+      "id": "evidence",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "reader",
+      "reader": "assignment",
+      "recovery": {
+        "kind": "none"
+      }
+    }
+  ]
+}

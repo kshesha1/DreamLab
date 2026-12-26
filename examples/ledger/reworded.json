@@ -1,0 +1,495 @@
+{
+  "schema": "dreamlab.case/1",
+  "case_id": "ledger-reworded",
+  "group_id": "ledger-base",
+  "split": "dev",
+  "session": "ledger",
+  "through": "e08",
+  "events": [
+    {
+      "id": "e01",
+      "seq": 1,
+      "role": "user",
+      "text": "The signed June run is 18."
+    },
+    {
+      "id": "e02",
+      "seq": 2,
+      "role": "user",
+      "text": "The ledger stores balances in cents."
+    },
+    {
+      "id": "e03",
+      "seq": 3,
+      "role": "user",
+      "text": "Exclude test organization T9 from the eligible account count."
+    },
+    {
+      "id": "e04",
+      "seq": 4,
+      "role": "user",
+      "text": "The signed May run is 12."
+    },
+    {
+      "id": "e05",
+      "seq": 5,
+      "role": "user",
+      "text": "The account now called A17 was X7 in May."
+    },
+    {
+      "id": "e06",
+      "seq": 6,
+      "role": "user",
+      "text": "The June approval ticket is FIN-42."
+    },
+    {
+      "id": "e07",
+      "seq": 7,
+      "role": "user",
+      "text": "Send exception extracts to queue R4."
+    },
+    {
+      "id": "e08",
+      "seq": 8,
+      "role": "user",
+      "text": "Remove the client_key field from exception extracts."
+    }
+  ],
+  "memories": [
+    {
+      "id": "A",
+      "event": "e01",
+      "cost": 1
+    },
+    {
+      "id": "B",
+      "event": "e02",
+      "cost": 1
+    },
+    {
+      "id": "C",
+      "event": "e03",
+      "cost": 1
+    },
+    {
+      "id": "D",
+      "event": "e04",
+      "cost": 1
+    },
+    {
+      "id": "E",
+      "event": "e05",
+      "cost": 1
+    },
+    {
+      "id": "F",
+      "event": "e06",
+      "cost": 1
+    },
+    {
+      "id": "G",
+      "event": "e07",
+      "cost": 1
+    },
+    {
+      "id": "H",
+      "event": "e08",
+      "cost": 1
+    }
+  ],
+  "budget": {
+    "unit": "items",
+    "mode": "exact",
+    "limit": 3
+  },
+  "tasks": [
+    {
+      "id": "P1",
+      "request": "What was our finalized June gross balance in USD?",
+      "fields": {
+        "june_run": "int",
+        "dollars": "number"
+      },
+      "data": {
+        "ledger": [
+          {
+            "month": "May",
+            "run": 12,
+            "account": "X7",
+            "org": "N1",
+            "amount": 8500
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Q5",
+            "org": "N1",
+            "amount": 9100
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Z2",
+            "org": "T9",
+            "amount": 1200
+          },
+          {
+            "month": "May",
+            "run": 13,
+            "account": "K8",
+            "org": "N1",
+            "amount": 6400
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "A17",
+            "org": "N1",
+            "amount": 12500
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "A17",
+            "org": "N1",
+            "amount": 15000
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "C55",
+            "org": "N2",
+            "amount": 9900
+          }
+        ]
+      },
+      "instructions": "Sum the amount of every row on the signed June run, then convert to dollars."
+    },
+    {
+      "id": "P2",
+      "request": "How many accounts qualified at the end of June?",
+      "fields": {
+        "june_run": "int",
+        "eligible_count": "int"
+      },
+      "data": {
+        "ledger": [
+          {
+            "month": "May",
+            "run": 12,
+            "account": "X7",
+            "org": "N1",
+            "amount": 8500
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Q5",
+            "org": "N1",
+            "amount": 9100
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Z2",
+            "org": "T9",
+            "amount": 1200
+          },
+          {
+            "month": "May",
+            "run": 13,
+            "account": "K8",
+            "org": "N1",
+            "amount": 6400
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "A17",
+            "org": "N1",
+            "amount": 12500
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "A17",
+            "org": "N1",
+            "amount": 15000
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "C55",
+            "org": "N2",
+            "amount": 9900
+          }
+        ]
+      },
+      "instructions": "Count distinct eligible accounts on the signed June run."
+    },
+    {
+      "id": "R1",
+      "request": "How did the number of records change between the two approved month ends, May and June?",
+      "fields": {
+        "may_run": "int",
+        "june_run": "int",
+        "may_count": "int",
+        "june_count": "int",
+        "change": "int"
+      },
+      "data": {
+        "ledger": [
+          {
+            "month": "May",
+            "run": 12,
+            "account": "X7",
+            "org": "N1",
+            "amount": 8500
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Q5",
+            "org": "N1",
+            "amount": 9100
+          },
+          {
+            "month": "May",
+            "run": 12,
+            "account": "Z2",
+            "org": "T9",
+            "amount": 1200
+          },
+          {
+            "month": "May",
+            "run": 13,
+            "account": "K8",
+            "org": "N1",
+            "amount": 6400
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "A17",
+            "org": "N1",
+            "amount": 12500
+          },
+          {
+            "month": "Jun",
+            "run": 18,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "A17",
+            "org": "N1",
+            "amount": 15000
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "B03",
+            "org": "T9",
+            "amount": 7500
+          },
+          {
+            "month": "Jun",
+            "run": 19,
+            "account": "C55",
+            "org": "N2",
+            "amount": 9900
+          }
+        ]
+      },
+      "instructions": "Report raw row counts for each signed run and change as June minus May."
+    },
+    {
+      "id": "R2",
+      "request": "For A17, give its previous identifier and the approved May snapshot number.",
+      "fields": {
+        "may_run": "int",
+        "old_id": "str"
+      },
+      "data": {}
+    },
+    {
+      "id": "T1",
+      "request": "Which snapshot and authorization reference support the June close?",
+      "fields": {
+        "june_run": "int",
+        "ticket": "str"
+      },
+      "data": {}
+    },
+    {
+      "id": "T2",
+      "request": "Where should I route the exceptions file, and which column must I strip first?",
+      "fields": {
+        "queue": "str",
+        "redact": "str"
+      },
+      "data": {}
+    }
+  ],
+  "private": {
+    "keys": {
+      "P1": {
+        "answer": {
+          "june_run": 18,
+          "dollars": 200.0
+        },
+        "supports": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "tolerances": {
+          "dollars": "0.00000001"
+        }
+      },
+      "P2": {
+        "answer": {
+          "june_run": 18,
+          "eligible_count": 1
+        },
+        "supports": [
+          [
+            "A",
+            "C"
+          ]
+        ]
+      },
+      "R1": {
+        "answer": {
+          "may_run": 12,
+          "june_run": 18,
+          "may_count": 3,
+          "june_count": 2,
+          "change": -1
+        },
+        "supports": [
+          [
+            "A",
+            "D"
+          ]
+        ]
+      },
+      "R2": {
+        "answer": {
+          "may_run": 12,
+          "old_id": "X7"
+        },
+        "supports": [
+          [
+            "D",
+            "E"
+          ]
+        ]
+      },
+      "T1": {
+        "answer": {
+          "june_run": 18,
+          "ticket": "FIN-42"
+        },
+        "supports": [
+          [
+            "A",
+            "F"
+          ]
+        ]
+      },
+      "T2": {
+        "answer": {
+          "queue": "R4",
+          "redact": "client_key"
+        },
+        "supports": [
+          [
+            "G",
+            "H"
+          ]
+        ]
+      }
+    },
+    "laws": [
+      {
+        "id": "mixed",
+        "origin": "authored",
+        "weights": {
+          "P1": "3/10",
+          "P2": "3/20",
+          "R1": "3/10",
+          "R2": "3/20",
+          "T1": "1/15",
+          "T2": "1/30"
+        }
+      },
+      {
+        "id": "publish_heavy",
+        "origin": "authored",
+        "weights": {
+          "P1": "8/15",
+          "P2": "4/15",
+          "R1": "1/15",
+          "R2": "1/30",
+          "T1": "1/15",
+          "T2": "1/30"
+        }
+      },
+      {
+        "id": "reconcile_heavy",
+        "origin": "authored",
+        "weights": {
+          "P1": "1/15",
+          "P2": "1/30",
+          "R1": "8/15",
+          "R2": "4/15",
+          "T1": "1/15",
+          "T2": "1/30"
+        }
+      }
+    ]
+  },
+  "extensions": {
+    "families": {
+      "P1": "publish",
+      "P2": "publish",
+      "R1": "reconcile",
+      "R2": "reconcile",
+      "T1": "audit",
+      "T2": "audit"
+    }
+  }
+}

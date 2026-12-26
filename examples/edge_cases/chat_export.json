@@ -1,0 +1,20 @@
+{
+  "session": "demo",
+  "messages": [
+    {
+      "role": "user",
+      "content": "The Atlas region is eu-west-1."
+    },
+    {
+      "role": "tool",
+      "content": {
+        "text": "The Atlas queue is ops-7.",
+        "status": "ok"
+      }
+    },
+    {
+      "role": "user",
+      "content": "The Atlas owner is Mira."
+    }
+  ]
+}

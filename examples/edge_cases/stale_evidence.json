@@ -1,0 +1,120 @@
+{
+  "schema": "dreamlab.case/1",
+  "case_id": "stale",
+  "group_id": "stale",
+  "split": "dev",
+  "session": "stale",
+  "through": "e04",
+  "events": [
+    {
+      "id": "e01",
+      "seq": 1,
+      "role": "user",
+      "text": "The Atlas region is eu-west-1."
+    },
+    {
+      "id": "e02",
+      "seq": 2,
+      "role": "tool",
+      "text": "The Atlas queue is ops-3."
+    },
+    {
+      "id": "e03",
+      "seq": 3,
+      "role": "tool",
+      "text": "The Atlas queue is ops-7."
+    },
+    {
+      "id": "e04",
+      "seq": 4,
+      "role": "user",
+      "text": "The Atlas owner is Mira."
+    }
+  ],
+  "memories": [
+    {
+      "id": "region",
+      "event": "e01",
+      "cost": 1
+    },
+    {
+      "id": "old_queue",
+      "event": "e02",
+      "cost": 1
+    },
+    {
+      "id": "queue",
+      "event": "e03",
+      "cost": 1
+    },
+    {
+      "id": "owner",
+      "event": "e04",
+      "cost": 1
+    }
+  ],
+  "budget": {
+    "unit": "items",
+    "mode": "at_most",
+    "limit": 3
+  },
+  "tasks": [
+    {
+      "id": "q01",
+      "request": "For Atlas, return region and queue.",
+      "fields": {
+        "region": "str",
+        "queue": "str"
+      },
+      "data": {}
+    },
+    {
+      "id": "q02",
+      "request": "For Atlas, return region and owner.",
+      "fields": {
+        "region": "str",
+        "owner": "str"
+      },
+      "data": {}
+    }
+  ],
+  "private": {
+    "keys": {
+      "q01": {
+        "answer": {
+          "region": "eu-west-1",
+          "queue": "ops-7"
+        },
+        "supports": [
+          [
+            "region",
+            "queue"
+          ]
+        ]
+      },
+      "q02": {
+        "answer": {
+          "region": "eu-west-1",
+          "owner": "Mira"
+        },
+        "supports": [
+          [
+            "region",
+            "owner"
+          ]
+        ]
+      }
+    },
+    "laws": [
+      {
+        "id": "even",
+        "origin": "assumed",
+        "weights": {
+          "q01": "1/2",
+          "q02": "1/2"
+        },
+        "rationale": "Illustration only."
+      }
+    ]
+  }
+}

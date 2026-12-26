@@ -1,0 +1,3 @@
+user: The Atlas region is eu-west-1.
+tool: The Atlas queue is ops-7.
+user: The Atlas owner is Mira.

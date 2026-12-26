@@ -35,7 +35,7 @@ def _public_law(w: Law, name: str, task: dict[str, str]) -> Law:
     return parse_record(Law, body, stage="export")
 
 
-def export_public(a: Analysis, out: Path) -> Path:
+def export_public(a: Analysis, out: Path, *, synthetic: bool = False) -> Path:
     """Write a content-free report with positional labels in place of every author-chosen name."""
     from .writers import write_analysis
     out = Path(out)
@@ -92,14 +92,15 @@ def export_public(a: Analysis, out: Path) -> Path:
          for (n, s, q, r, b), x in t.recoveries.items()},
         {(arm[n], rename(s), task[q], r, b): x for (n, s, q, r, b), x in t.trial_scores.items()})
     counts = a.run.manifest
-    manifest = {"schema": counts["schema"], "status": counts["status"], "seal_digest": None, "counts": counts["counts"],
+    manifest = {"schema": counts["schema"], "status": counts["status"], "seal_digest": WITHHELD, "counts": counts["counts"],
                 "accounting": counts["accounting"], "environment": counts["environment"], "plan_digest": WITHHELD}
     run = Run(out, plan, manifest)
     renamed = analyze_table(run, table, laws=laws, mix={law[k]: v for k, v in a.mix.items()} if a.mix_origin == "declared"
                             else None, name="public", partial=a.partial, epsilon=a.epsilon)
+    renamed.synthetic = synthetic
     write_analysis(renamed, out)
     write_json(out / "manifest.json", {
-        "schema": "dreamlab.public/1", "synthetic": None, "environment": counts["environment"],
+        "schema": "dreamlab.public/1", "synthetic": synthetic or None, "environment": counts["environment"],
         "accounting": counts["accounting"], "labels": "Memories, tasks, arms and workloads use positional labels.",
         "removed": ["source text", "requests", "answers", "provider payloads", "content digests", "session and case names"]},
         pretty=True)

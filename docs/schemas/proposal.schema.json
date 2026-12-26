@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "literal": {
+          "title": "Literal",
+          "type": "string"
+        },
+        "memory": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "title": "Memory",
+          "type": "string"
+        },
+        "occurrence": {
+          "minimum": 0,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "op": {
+          "enum": [
+            "copy",
+            "parse_integer"
+          ],
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "memory",
+        "literal",
+        "occurrence",
+        "op"
+      ],
+      "title": "Binding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "patternProperties": {
+        "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$": {
+          "$ref": "#/$defs/Binding"
+        }
+      },
+      "title": "Bindings",
+      "type": "object"
+    },
+    "fields": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z_][A-Za-z0-9_.-]{0,63}$": {
+          "enum": [
+            "str",
+            "int",
+            "number",
+            "bool"
+          ],
+          "type": "string"
+        }
+      },
+      "title": "Fields",
+      "type": "object"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rationale"
+    },
+    "request": {
+      "minLength": 1,
+      "title": "Request",
+      "type": "string"
+    },
+    "supports": {
+      "items": {
+        "items": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Supports",
+      "type": "array"
+    },
+    "uncertain": {
+      "title": "Uncertain",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "request",
+    "fields",
+    "bindings",
+    "supports",
+    "uncertain"
+  ],
+  "title": "Proposal",
+  "type": "object"
+}

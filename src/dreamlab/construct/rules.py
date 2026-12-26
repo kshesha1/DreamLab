@@ -74,10 +74,12 @@ def extract(prefix: PrefixView, options: BuildOptions) -> tuple[list[tuple[PoolM
             pool.append((PoolMemory(f"m{len(pool) + 1:02d}", text, ev, s, t, role, (cite,)), parsed))
     cap("candidates", len(pool), options.max_candidates)
     citations = Counter(p[:2] for p, *_ in found)
+    kept = {c["event"] for m, _ in pool for c in m.sources}
     diagnostics = {
         "spans": {"matched": len(found), "unmatched": sum(skipped.values()),
                   "skipped_by_reason": dict(sorted(skipped.items()))},
-        "source_coverage": {"events_in_prefix": len(prefix.events), "events_with_candidates": len(matched_events),
+        "source_coverage": {"events_in_prefix": len(prefix.events), "events_with_candidates": len(kept),
+                            "events_only_quarantined": len(matched_events - kept),
                             "note": "Only lines in the rules/v1 grammar are found. Other facts may be missed."},
         "conflicts": conflicts,
         "duplicate_groups": sum(1 for k, n in citations.items() if n > 1 and len(values[k]) == 1),
