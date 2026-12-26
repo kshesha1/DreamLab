@@ -14,6 +14,15 @@ Contract: [docs/spec/DreamLab-Measurement-V1-Spec.md](docs/spec/DreamLab-Measure
 
 **No live language model was evaluated.** The model builder and reader were exercised with scripted replies in process, a recorded transcript, and a local test server.
 
+## Final acceptance
+
+Run from two clean clones on macOS, with outbound network blocked by the operating system.
+
+| Python | SQLite | Tests | Ruff | mypy | Build |
+| --- | --- | --- | --- | --- | --- |
+| 3.11.14 | 3.50.4 | 282 passed, 0 failed | clean | clean, 52 files | wheel and sdist |
+| 3.13.5 | 3.45.3 | 282 passed, 0 failed | clean | clean, 52 files | wheel and sdist |
+
 ## Additions agreed before implementation
 
 The contract left two gaps. Both additions were approved by the project owner.
@@ -43,6 +52,6 @@ The contract left two gaps. Both additions were approved by the project owner.
 
 ## Known limits
 
-- FTS5 ranking was checked on SQLite 3.45.3 and 3.53.1. Another build could rank differently, and the R01 test would flag it.
+- FTS5 ranking was checked on SQLite 3.45.3, 3.50.4 and 3.53.1. Another build could rank differently, and the R01 test would flag it.
 - Windows was not tested. The CI file has not run yet because nothing has been pushed.
 - Exact global games are limited by `max_cells`. Sampled mode covers larger targets.
