@@ -51,3 +51,4 @@ button.sort { min-height: 32px; padding: 0 12px; background: none; border: 0; co
 .studio .stage { height: clamp(300px, calc(100dvh - 480px), 560px); }
 .matrix td.whole { text-align: start; }
 .studio td input { width: 130px; }
+@media (max-width: 590px) { .studio .stage { height: clamp(210px, 56vw, 330px); } }

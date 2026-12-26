@@ -35,7 +35,8 @@ def main(out: Path) -> None:
     twin = out / "atlas_two.json"
     twin.write_text(json.dumps({**body, "case_id": "atlas_two", "group_id": "second"}))
     other = out / "cedar.json"
-    other.write_text(json.dumps({**json.loads(json.dumps(body).replace("Atlas", "Cedar")), "case_id": "cedar", "group_id": "third"}))
+    cedar = json.loads(json.dumps(body).replace("Atlas", "Cedar"))
+    other.write_text(json.dumps({**cedar, "case_id": "cedar", "group_id": "third"}))
     design = json.loads((EXAMPLES / "atlas/design.json").read_text())
     dl.report(dl.analyze(measure(out, "atlas_two", twin, dl.load_design(EXAMPLES / "atlas/design.json"))))
     dl.report(dl.analyze(measure(out, "cedar", other, dl.load_design(EXAMPLES / "atlas/design.json"))))

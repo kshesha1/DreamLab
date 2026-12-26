@@ -14,7 +14,7 @@ export function StudyFiles({ study, canExport }: { study: Study; canExport: bool
 function Report({ study, onClose }: { study: Study; onClose: () => void }) {
   const source = useSource();
   const q = useQuery({ queryKey: ["report", study.analysis, study.revision], queryFn: ({ signal }) => source.call("ReportView", "POST", `/analyses/${study.analysis}/report`, { signal }) });
-  return <Dialog title="Private report" onClose={onClose} wide><p className="caption">For you only. It uses the names in your case.</p>{q.isPending ? <Loading what="the report" /> : q.error ? <Trouble error={q.error} /> : <pre className="raw" tabIndex={0}>{q.data.markdown}</pre>}</Dialog>;
+  return <Dialog title="Private report" onClose={onClose} wide><p className="caption">For you only. It uses the names in your case.</p>{q.isPending ? <Loading what="the report" /> : q.error ? <Trouble error={q.error} onRetry={() => void q.refetch()} /> : <pre className="raw" tabIndex={0}>{q.data.markdown}</pre>}</Dialog>;
 }
 function PublicCopy({ study, onClose }: { study: Study; onClose: () => void }) {
   const source = useSource(), [job, setJob] = useState<string | null>(null);

@@ -11,6 +11,7 @@ import sys
 import textwrap
 import threading
 from fractions import Fraction as F
+from pathlib import Path
 
 import pytest
 from conftest import ATLAS, design, ledger, scores, to_case
@@ -23,6 +24,8 @@ from dreamlab.errors import DreamLabError
 from dreamlab.providers.core import TransientRejection, UncertainCall
 from dreamlab.readers.base import AdapterSpec, ReaderResult, default_registry
 from dreamlab.schema.canonical import canonical_text
+
+EXAMPLES = Path(__file__).parents[2] / "examples"
 
 
 def pick(rows, **want):
@@ -442,3 +445,29 @@ def test_S02_groups_not_cells_are_the_unit(tmp_path, atlas_json):
 
 def test_run_plan_is_the_public_run():
     assert run_plan is not None and dl.run is api.run
+
+
+@pytest.mark.parametrize("leaves", [True, False])
+def test_a_reader_at_the_finish_cannot_fail_a_run(tmp_path, monkeypatch, leaves):
+    """Watching a run, from the studio or `dreamlab inspect`, must never change whether it completes."""
+    from dreamlab.engine import store as engine_store
+    if not leaves:
+        monkeypatch.setattr(engine_store, "JOURNAL_WAIT", 0.05)
+    case = dl.freeze(EXAMPLES / "atlas" / "authored.json")
+    plan = dl.plan(case, dl.load_design(EXAMPLES / "atlas" / "design.json"))
+    readers, close = [], engine_store.Store.close_run
+
+    def watched(self):
+        reader = engine_store.Store(self.path)
+        reader.counts()
+        readers.append(reader)
+        if leaves:
+            threading.Timer(0.2, reader.close).start()
+        return close(self)
+    monkeypatch.setattr(engine_store.Store, "close_run", watched)
+    run = dl.run(plan, out=tmp_path / "run")
+    assert run.manifest["status"] == "complete" and len(readers) == 1
+    if not leaves:
+        readers[0].close()
+    assert dl.load_run(tmp_path / "run").manifest["seal_digest"] == run.manifest["seal_digest"]
+    assert (tmp_path / "run" / "run.sqlite-wal").exists() is False

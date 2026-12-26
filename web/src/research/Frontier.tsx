@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Study, TablePage } from "../model/api";
 import { percent, rational, toNumber } from "../model/format";
 import { cell, Empty, Loading, Panel, setLabel, Trouble, useTable, Value } from "./parts";
@@ -29,11 +29,24 @@ export function Frontier({ study, arm, law }: { study: Study; arm: string; law: 
   );
 }
 
-const W = 640, H = 272, L = 46, R = 132, T = 14, B = 50;
-const x = (v: number) => L + v * (W - L - R), y = (v: number) => T + (1 - v) * (H - T - B);
+const H = 272, L = 46, R = 132, T = 14, B = 50;
+const y = (v: number) => T + (1 - v) * (H - T - B);
+
+/** The drawing is as wide as its box, so its text stays the same size on a phone. */
+function useWidth() {
+  const [box, setBox] = useState<HTMLDivElement | null>(null), [width, setWidth] = useState(640);
+  useEffect(() => {
+    if (!box || typeof ResizeObserver === "undefined") return;
+    const seen = new ResizeObserver(([e]) => { if (e && e.contentRect.width > 0) setWidth(Math.round(Math.max(260, e.contentRect.width))); });
+    seen.observe(box);
+    return () => seen.disconnect();
+  }, [box]);
+  return [setBox, width] as const;
+}
 
 function Curve({ rows }: { rows: Row[] }) {
-  const [at, setAt] = useState<number | null>(null);
+  const [at, setAt] = useState<number | null>(null), [box, W] = useWidth();
+  const x = (v: number) => L + v * (W - L - R);
   const num = (r: Row, k: string) => { const m = cell.metric(r[k]); return m.status === "complete" ? toNumber(m.decimal) : null; };
   const { grid, spans, ties } = useMemo(() => ({
     grid: rows.filter((r) => r.row_type === "grid").map((r) => ({ rho: num(r, "rho_low")!, b: num(r, "B"), w: num(r, "W"), r })).sort((p, q) => p.rho - q.rho),
@@ -45,8 +58,8 @@ function Curve({ rows }: { rows: Row[] }) {
   const last = grid[grid.length - 1]!, lift = last.b !== null && last.w !== null && Math.abs(y(last.b) - y(last.w)) < 18 ? 18 : 0;
   return (
     <Panel title="If the lookup worked more often" note="A calculated benchmark for one ideal lookup. Dots are the tested rates.">
-      <div className="chart"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Best fixed choice and choice after the request, by lookup success rate. The table below has every value."
-        onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(), v = (((e.clientX - box.left) / box.width) * W - L) / (W - L - R); setAt(grid.reduce((best, g, i) => (Math.abs(g.rho - v) < Math.abs(grid[best]!.rho - v) ? i : best), 0)); }} onPointerLeave={() => setAt(null)}>
+      <div className="chart" ref={box}><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Best fixed choice and choice after the request, by lookup success rate. The table below has every value."
+        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(), v = (((e.clientX - r.left) / r.width) * W - L) / (W - L - R); setAt(grid.reduce((best, g, i) => (Math.abs(g.rho - v) < Math.abs(grid[best]!.rho - v) ? i : best), 0)); }} onPointerLeave={() => setAt(null)}>
         {[0, 0.5, 1].map((v) => <g key={v}><line className="gridline" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text className="axis" x={L - 8} y={y(v) + 4} textAnchor="end">{v * 100}%</text><text className="axis" x={x(v)} y={H - 30} textAnchor="middle">{v * 100}%</text></g>)}
         <text className="axis" x={x(0.5)} y={H - 8} textAnchor="middle">How often the lookup works</text>
         {spot && <line className="cross" x1={x(spot.rho)} x2={x(spot.rho)} y1={T} y2={H - B} />}

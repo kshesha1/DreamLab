@@ -21,6 +21,7 @@ from ..version import __version__
 
 STORE_VERSION = 1
 PICO = Decimal(10) ** 12
+JOURNAL_WAIT = 30.0
 
 _DDL = """
 CREATE TABLE runs(run_id TEXT PRIMARY KEY, plan_digest TEXT NOT NULL, software TEXT NOT NULL,
@@ -86,6 +87,21 @@ def owner_token() -> str:
     return f"{socket.gethostname().replace('|', '-')}|{os.getpid()}|{time.monotonic_ns()}"
 
 
+def _journal(conn: sqlite3.Connection, mode: str) -> bool:
+    """Switch the journal mode. SQLite refuses at once, without its usual wait, while anyone else has the file open."""
+    deadline = time.monotonic() + JOURNAL_WAIT
+    while True:
+        try:
+            conn.execute(f"PRAGMA journal_mode={mode}")
+            return True
+        except sqlite3.OperationalError as exc:
+            if exc.sqlite_errorcode & 0xFF not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.005)
+
+
 class Store:
     def __init__(self, path: Path, *, create: bool = False) -> None:
         if not create and not path.exists():
@@ -96,7 +112,7 @@ class Store:
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA foreign_keys=ON")
         if create:
-            self._conn.execute("PRAGMA journal_mode=WAL")
+            _journal(self._conn, "WAL")
             self._conn.execute("PRAGMA synchronous=NORMAL")
             self._conn.executescript(_DDL)
             self._conn.execute(f"PRAGMA user_version={STORE_VERSION}")
@@ -299,8 +315,9 @@ class Store:
                 c.execute("UPDATE runs SET status='incomplete', owner=NULL")
         if complete:
             with self._lock:
+                # Tidying only: the sealed results are already committed, so a lasting reader cannot fail the run.
                 self._conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-                self._conn.execute("PRAGMA journal_mode=DELETE")
+                _journal(self._conn, "DELETE")
         return "complete" if complete else "incomplete"
 
     def verify_seal(self) -> None:

@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Page } from "@playwright/test";
@@ -205,4 +205,70 @@ test("the demo runs inside the studio without asking the engine", async ({ studi
   await p.getByTestId("chip-time").click();
   await expect(score(p)).toHaveText("1 / 3");
   expect(calls).toEqual([]);
+});
+
+test("a rejected request leaves the draft, and typed weights make a new view", async ({ studio: p }) => {
+  test.setTimeout(90_000);
+  await p.goto("/#/new");
+  await p.getByRole("button", { name: /^Atlas trace/ }).click();
+  await p.getByLabel("Use messages up to and including").selectOption("e03");
+  await p.getByRole("button", { name: "Find memories" }).click();
+  const review = p.getByRole("region", { name: "Review what was found" });
+  await p.getByRole("button", { name: "Keep every request" }).click();
+  await review.getByRole("combobox", { name: /^Use / }).last().selectOption("reject");
+  await p.getByRole("button", { name: "Freeze this case" }).click();
+  await expect(p.getByRole("region", { name: "Choose what to measure" })).toBeVisible();
+  await design(p, "Atlas design");
+  await p.getByRole("button", { name: "Work out the plan" }).click();
+  expect(await figures(p, "plan")).toMatchObject({ Requests: "2" });
+  await p.getByRole("button", { name: "Continue to run" }).click();
+  await p.getByRole("button", { name: "Run and analyze" }).click();
+  await expect(p.getByTestId("summary")).toBeVisible({ timeout: 30_000 });
+  await p.getByLabel("Study menu").click();
+  await p.getByRole("button", { name: "Run details" }).click();
+  await p.getByText("Change the workload").click();
+  const box = p.locator("details", { hasText: "Change the workload" }), weights = box.locator(".row-tools").last().locator("input");
+  await expect(weights).toHaveCount(2);
+  await weights.nth(0).fill("1/4"); await weights.nth(1).fill("1/4");
+  await box.getByRole("button", { name: "Apply the workload" }).click();
+  await expect(box.getByRole("alert")).toBeVisible();
+  await weights.nth(1).fill("3/4");
+  await box.getByRole("button", { name: "Apply the workload" }).click();
+  await expect(p.getByText("Same measurements. 0 additional reader calls.")).toBeVisible({ timeout: 20_000 });
+  await p.getByRole("button", { name: "Open the results" }).click();
+  await expect(p.locator(".control-actions").getByLabel("Workload")).toContainText("mine");
+});
+
+test("saved answers can be graded again without changing the originals", async ({ studio: p }) => {
+  test.setTimeout(90_000);
+  const changed = JSON.parse(readFileSync(join(ROOT, "examples/atlas/authored.json"), "utf8"));
+  const key = changed.private.keys.q01;
+  key.answer = Object.fromEntries(Object.keys(key.answer).map((k) => [k, "nowhere"])); key.supports = null; changed.case_id = "other-key";
+  await p.goto("/#/new");
+  await p.getByLabel("Open a case file").setInputFiles({ name: "other key.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(changed)) });
+  await p.getByRole("button", { name: "Freeze this case" }).click();
+  await expect(p.getByRole("region", { name: "Choose what to measure" })).toBeVisible();
+  // The answer key is part of what a case means, so this case has its own identity.
+  const digest = await p.evaluate(() => fetch("/api/v1/cases").then((r) => r.json()).then((x) => (x.data.cases as { created?: number; semanticDigest: string; label: string }[]).find((c) => c.label.includes("other-key"))?.semanticDigest.slice(0, 6) ?? ""));
+  expect(digest).not.toBe("");
+  await p.goto("/#/"); await p.goto("/#/new");
+  await p.getByRole("button", { name: /^Atlas case/ }).click();
+  await p.getByRole("button", { name: "Freeze this case" }).click();
+  await design(p, "Atlas design");
+  await p.getByLabel("Keep prompts and answers in the run folder").check();
+  await p.getByRole("button", { name: "Work out the plan" }).click();
+  await p.getByRole("button", { name: "Continue to run" }).click();
+  await p.getByRole("button", { name: "Run and analyze" }).click();
+  await p.getByRole("alertdialog").getByRole("button", { name: "I understand, start" }).click();
+  await expect(p.getByTestId("summary")).toBeVisible({ timeout: 30_000 });
+  await condition(p, "rules0"); await expect(score(p)).toHaveText("33.3%");
+  const study = p.url();
+  await p.getByLabel("Study menu").click();
+  await p.getByRole("button", { name: "Run details" }).click();
+  await p.getByText("Grade the saved answers again").click();
+  const list = p.getByLabel("Answer key from"), other = list.locator("option").filter({ hasText: digest });
+  await list.selectOption(await other.first().getAttribute("value"));
+  await p.getByRole("button", { name: "Grade again" }).click();
+  await expect(p.getByText("The new grades are saved beside the originals")).toContainText("wrong 5, abstain 27, correct 10", { timeout: 20_000 });
+  await p.goto(study); await condition(p, "rules0"); await expect(score(p)).toHaveText("33.3%");
 });

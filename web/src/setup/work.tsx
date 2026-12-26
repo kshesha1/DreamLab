@@ -84,4 +84,3 @@ export function JobPanel({ id, onDone, children }: { id: string; onDone?: (job: 
     </Panel>
   );
 }
-export function useNow<T>(value: T) { const r = useRef(value); useEffect(() => { r.current = value; }); return r; }
