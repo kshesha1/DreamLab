@@ -23,9 +23,16 @@ dreamlab-studio = "dreamlab.studio.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dreamlab"]
+# The built interface is ignored by git. Run `npm run build:studio` in web/ first, or the studio explains what is missing.
+artifacts = ["src/dreamlab/studio/static/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples" = "dreamlab/studio/examples"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "docs", "README.md", "pyproject.toml"]
+include = ["src", "tests", "examples", "docs", "tools", "web", "README.md", "constraints.txt", "pyproject.toml"]
+artifacts = ["src/dreamlab/studio/static/**"]
+exclude = ["web/node_modules", "web/dist", "web/test-results", "web/playwright-report"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

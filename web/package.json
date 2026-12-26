@@ -15,7 +15,8 @@
     "types": "openapi-typescript ../docs/studio/openapi.json -o src/model/api.gen.ts && node scripts/schemas.mjs",
     "build:public": "tsc --noEmit && vite build --mode public",
     "build:studio": "tsc --noEmit && vite build --mode studio",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "measure": "node scripts/measure.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.10",

@@ -100,7 +100,7 @@ function Authored({ from, onFrozen }: { from: SourceView; onFrozen: (c: Api["Cas
   const body = edited ?? q.data.body;
   return (
     <Panel title={`Review ${from.label}`} note="Check it, change anything you need, then freeze it. A frozen case cannot change, so results always match it.">
-      {isCase(body) ? <CaseEditor body={body} onChange={setEdited} /> : <p className="notice">This file does not look like a case.</p>}
+      {isCase(body) ? <CaseEditor body={body} onChange={setEdited} problem={act.error} /> : <p className="notice">This file does not look like a case.</p>}
       {act.view}<div className="buttons"><button type="button" className="primary" disabled={act.busy} onClick={() => void act.go({ edited })}>Freeze this case</button>{edited && <button type="button" onClick={() => setEdited(null)}>Undo all edits</button>}</div>
     </Panel>
   );
@@ -123,7 +123,7 @@ function ReviewDraft({ handle, onFrozen }: { handle: string; onFrozen: (c: Api["
     <Panel title="Review what was found" note={`${d.status === "eligible" ? "Ready to freeze" : "Needs your review"} · ${d.evidence === "model" ? "Suggested by a model" : "Found by rules"} · ${plural(d.constructionCalls, "call")} used`}>
       {d.reasons.length > 0 && <div className="notice"><ul>{d.reasons.map((r) => <li key={r}>{r}</li>)}</ul></div>}
       {quarantined > 0 && <p className="notice">{plural(quarantined, "conflict")} found in the history. Conflicting facts were left out.</p>}
-      <CaseEditor body={body} onChange={setEdited} verification={d.verification} decisions={decisions} onDecide={setDecisions} />
+      <CaseEditor body={body} onChange={setEdited} verification={d.verification} decisions={decisions} onDecide={setDecisions} problem={act.error} />
       <div className="row-tools"><button type="button" onClick={() => setDecisions(Object.fromEntries(body.tasks.map((t) => [t.id, { decision: "accept" as const, ...decisions[t.id] }])))}>Keep every request</button>
         <label className="choose"><span>Reviewer (optional)</span><input value={who} maxLength={64} onChange={(e) => setWho(e.target.value)} /></label>
         {d.provisional && <label className="check"><input type="checkbox" checked={loose} onChange={(e) => setLoose(e.target.checked)} />Accept requests that are only provisionally checked</label>}</div>

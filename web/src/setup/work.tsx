@@ -30,7 +30,7 @@ export function useAction<T>(send: (body: object, key: string) => Promise<T>, on
   };
   const confirm = () => { if (state.ask) { const w = state.ask.want, confirmation: Confirm = { externalCalls: w.externalCalls ?? null, costUsd: w.costUsd ?? null, retainContent: w.retainContent ?? null, uncertainCalls: w.uncertainCalls ?? null }; void go({ ...state.ask.body, confirmation }); } };
   const view = <>{state.error ? <Trouble error={state.error} /> : null}{state.ask && <Consent want={state.ask.want} onYes={confirm} onNo={() => set({ busy: false, error: null, ask: null })} />}</>;
-  return { go, busy: state.busy, view, asking: state.ask !== null };
+  return { go, busy: state.busy, view, asking: state.ask !== null, error: state.error };
 }
 
 /** Everything that costs money, leaves this computer or keeps private text is stated before it can start. */

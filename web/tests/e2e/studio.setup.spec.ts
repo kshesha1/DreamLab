@@ -94,8 +94,15 @@ test("bad input points at the field and keeps the edits", async ({ studio: p }) 
   await p.getByLabel("Weight of q01 in uniform").fill("1/2");
   await p.getByRole("button", { name: "Freeze this case" }).click();
   await expect(p.getByRole("alert")).toContainText("weights must sum exactly to one");
+  await expect(p.getByLabel("Weight of q01 in uniform")).toBeFocused();
   await expect(p.getByLabel("Weight of q01 in uniform")).toHaveValue("1/2");
   await p.getByLabel("Weight of q01 in uniform").fill("1/3");
+  const limit = p.getByRole("group", { name: "How much can be kept" }).getByLabel("Limit");
+  await limit.fill("99");
+  await p.getByRole("button", { name: "Freeze this case" }).click();
+  await expect(p.getByRole("alert")).toHaveAttribute("data-code", "INFEASIBLE_BUDGET");
+  await expect(limit).toBeFocused();
+  await limit.fill("2");
   await p.getByRole("button", { name: "Freeze this case" }).click();
   await expect(p.getByRole("region", { name: "Choose what to measure" })).toBeVisible();
   await p.getByLabel("Most results").fill("5");
