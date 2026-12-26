@@ -1,0 +1,1035 @@
+{
+  "arms": [
+    {
+      "id": "none",
+      "kind": "none",
+      "rho": null
+    },
+    {
+      "id": "one",
+      "kind": "ideal_one",
+      "rho": "1"
+    }
+  ],
+  "details": [
+    {
+      "arm": "none",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "station",
+            "time"
+          ],
+          "value": "1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "time"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station",
+            "time"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "station": "1/2",
+        "time": "1/2"
+      },
+      "target": [
+        "station",
+        "time"
+      ],
+      "target_score": "1",
+      "task": "pickup"
+    },
+    {
+      "arm": "none",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "time",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "time"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "hotel"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "time",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "hotel": "1/2",
+        "time": "1/2"
+      },
+      "target": [
+        "time",
+        "hotel"
+      ],
+      "target_score": "1",
+      "task": "checkin"
+    },
+    {
+      "arm": "none",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "station",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "hotel"
+          ],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "hotel": "1/2",
+        "station": "1/2"
+      },
+      "target": [
+        "station",
+        "hotel"
+      ],
+      "target_score": "1",
+      "task": "route"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "station",
+            "time"
+          ],
+          "value": "-1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "time"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "station",
+            "time"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "station": "1/2",
+        "time": "1/2"
+      },
+      "target": [
+        "station",
+        "time"
+      ],
+      "target_score": "1",
+      "task": "pickup"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "time",
+            "hotel"
+          ],
+          "value": "-1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "time"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "hotel"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "time",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "hotel": "1/2",
+        "time": "1/2"
+      },
+      "target": [
+        "time",
+        "hotel"
+      ],
+      "target_score": "1",
+      "task": "checkin"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "baseline": "0",
+      "efficiency_residual": "0",
+      "interactions": [
+        {
+          "index": "sii",
+          "pair": [
+            "station",
+            "hotel"
+          ],
+          "value": "-1"
+        }
+      ],
+      "operands": [
+        {
+          "initial": [],
+          "value": "0"
+        },
+        {
+          "initial": [
+            "station"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "hotel"
+          ],
+          "value": "1"
+        },
+        {
+          "initial": [
+            "station",
+            "hotel"
+          ],
+          "value": "1"
+        }
+      ],
+      "scope": "local_exact",
+      "shapley": {
+        "hotel": "1/2",
+        "station": "1/2"
+      },
+      "target": [
+        "station",
+        "hotel"
+      ],
+      "target_score": "1",
+      "task": "route"
+    }
+  ],
+  "engine": "0.1.0",
+  "facts": [
+    {
+      "id": "station",
+      "label": "Station",
+      "value": "Kyoto Station"
+    },
+    {
+      "id": "time",
+      "label": "Arrival time",
+      "value": "8:20 PM"
+    },
+    {
+      "id": "hotel",
+      "label": "Hotel",
+      "value": "Hotel Sora"
+    }
+  ],
+  "impacts": [
+    {
+      "arm": "none",
+      "background": [],
+      "delta": "0",
+      "item": "station",
+      "with": "0",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [],
+      "delta": "0",
+      "item": "time",
+      "with": "0",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [],
+      "delta": "0",
+      "item": "hotel",
+      "with": "0",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "time"
+      ],
+      "delta": "1/3",
+      "item": "station",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "station"
+      ],
+      "delta": "1/3",
+      "item": "time",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "hotel"
+      ],
+      "delta": "1/3",
+      "item": "station",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "station"
+      ],
+      "delta": "1/3",
+      "item": "hotel",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "hotel"
+      ],
+      "delta": "1/3",
+      "item": "time",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "time"
+      ],
+      "delta": "1/3",
+      "item": "hotel",
+      "with": "1/3",
+      "without": "0"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "time",
+        "hotel"
+      ],
+      "delta": "2/3",
+      "item": "station",
+      "with": "1",
+      "without": "1/3"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "station",
+        "hotel"
+      ],
+      "delta": "2/3",
+      "item": "time",
+      "with": "1",
+      "without": "1/3"
+    },
+    {
+      "arm": "none",
+      "background": [
+        "station",
+        "time"
+      ],
+      "delta": "2/3",
+      "item": "hotel",
+      "with": "1",
+      "without": "1/3"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "delta": "2/3",
+      "item": "station",
+      "with": "2/3",
+      "without": "0"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "delta": "2/3",
+      "item": "time",
+      "with": "2/3",
+      "without": "0"
+    },
+    {
+      "arm": "one",
+      "background": [],
+      "delta": "2/3",
+      "item": "hotel",
+      "with": "2/3",
+      "without": "0"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "time"
+      ],
+      "delta": "1/3",
+      "item": "station",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "station"
+      ],
+      "delta": "1/3",
+      "item": "time",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "hotel"
+      ],
+      "delta": "1/3",
+      "item": "station",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "station"
+      ],
+      "delta": "1/3",
+      "item": "hotel",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "hotel"
+      ],
+      "delta": "1/3",
+      "item": "time",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "time"
+      ],
+      "delta": "1/3",
+      "item": "hotel",
+      "with": "1",
+      "without": "2/3"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "time",
+        "hotel"
+      ],
+      "delta": "0",
+      "item": "station",
+      "with": "1",
+      "without": "1"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "station",
+        "hotel"
+      ],
+      "delta": "0",
+      "item": "time",
+      "with": "1",
+      "without": "1"
+    },
+    {
+      "arm": "one",
+      "background": [
+        "station",
+        "time"
+      ],
+      "delta": "0",
+      "item": "hotel",
+      "with": "1",
+      "without": "1"
+    }
+  ],
+  "law": {
+    "id": "uniform",
+    "origin": "assumed",
+    "weights": {
+      "checkin": "1/3",
+      "pickup": "1/3",
+      "route": "1/3"
+    }
+  },
+  "schema": "dreamlab.kyoto-scene/1",
+  "scoreKind": "analytic_coverage",
+  "source": "I get to Kyoto Station at 8:20 PM. I’m staying at Hotel Sora.",
+  "states": [
+    {
+      "active": [],
+      "arm": "none",
+      "covered": 0,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "0"
+    },
+    {
+      "active": [
+        "station"
+      ],
+      "arm": "none",
+      "covered": 0,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "0"
+    },
+    {
+      "active": [
+        "time"
+      ],
+      "arm": "none",
+      "covered": 0,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "0"
+    },
+    {
+      "active": [
+        "hotel"
+      ],
+      "arm": "none",
+      "covered": 0,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "0"
+    },
+    {
+      "active": [
+        "station",
+        "time"
+      ],
+      "arm": "none",
+      "covered": 1,
+      "results": [
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "1/3"
+    },
+    {
+      "active": [
+        "station",
+        "hotel"
+      ],
+      "arm": "none",
+      "covered": 1,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "route"
+        }
+      ],
+      "score": "1/3"
+    },
+    {
+      "active": [
+        "time",
+        "hotel"
+      ],
+      "arm": "none",
+      "covered": 1,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "1/3"
+    },
+    {
+      "active": [
+        "station",
+        "time",
+        "hotel"
+      ],
+      "arm": "none",
+      "covered": 3,
+      "results": [
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "route"
+        }
+      ],
+      "score": "1"
+    },
+    {
+      "active": [],
+      "arm": "one",
+      "covered": 0,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "0"
+    },
+    {
+      "active": [
+        "station"
+      ],
+      "arm": "one",
+      "covered": 2,
+      "results": [
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "pickup"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "route"
+        }
+      ],
+      "score": "2/3"
+    },
+    {
+      "active": [
+        "time"
+      ],
+      "arm": "one",
+      "covered": 2,
+      "results": [
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "checkin"
+        },
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "route"
+        }
+      ],
+      "score": "2/3"
+    },
+    {
+      "active": [
+        "hotel"
+      ],
+      "arm": "one",
+      "covered": 2,
+      "results": [
+        {
+          "score": "0",
+          "state": "missing",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "route"
+        }
+      ],
+      "score": "2/3"
+    },
+    {
+      "active": [
+        "station",
+        "time"
+      ],
+      "arm": "one",
+      "covered": 3,
+      "results": [
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "route"
+        }
+      ],
+      "score": "1"
+    },
+    {
+      "active": [
+        "station",
+        "hotel"
+      ],
+      "arm": "one",
+      "covered": 3,
+      "results": [
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "route"
+        }
+      ],
+      "score": "1"
+    },
+    {
+      "active": [
+        "time",
+        "hotel"
+      ],
+      "arm": "one",
+      "covered": 3,
+      "results": [
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "recovered",
+          "task": "route"
+        }
+      ],
+      "score": "1"
+    },
+    {
+      "active": [
+        "station",
+        "time",
+        "hotel"
+      ],
+      "arm": "one",
+      "covered": 3,
+      "results": [
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "pickup"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "checkin"
+        },
+        {
+          "score": "1",
+          "state": "covered",
+          "task": "route"
+        }
+      ],
+      "score": "1"
+    }
+  ],
+  "synthetic": true,
+  "tasks": [
+    {
+      "art": "tower",
+      "id": "pickup",
+      "label": "Train pickup",
+      "pair": [
+        "station",
+        "time"
+      ],
+      "request": "Where and when should my friend meet me?"
+    },
+    {
+      "art": "pagoda",
+      "id": "checkin",
+      "label": "Late check-in",
+      "pair": [
+        "time",
+        "hotel"
+      ],
+      "request": "Which hotel should I notify, and what time do I arrive?"
+    },
+    {
+      "art": "bridge",
+      "id": "route",
+      "label": "Directions",
+      "pair": [
+        "station",
+        "hotel"
+      ],
+      "request": "Where does my route start and end?"
+    }
+  ]
+}

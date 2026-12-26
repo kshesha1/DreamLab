@@ -1,0 +1,35 @@
+{
+  "schema": "dreamlab.design/1",
+  "seed": 17,
+  "coalitions": {
+    "mode": "downward",
+    "explain": "each_feasible",
+    "pairs": true
+  },
+  "ordering": "source",
+  "arms": [
+    {
+      "id": "none",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "none"
+      },
+      "repeats": 1
+    },
+    {
+      "id": "one",
+      "reader": "coverage",
+      "recovery": {
+        "kind": "ideal_one",
+        "rho": "1"
+      },
+      "repeats": 1
+    }
+  ],
+  "limits": {
+    "max_cells": 48,
+    "max_remote_calls": 0,
+    "max_cost_usd": "0"
+  },
+  "retain_content": false
+}
