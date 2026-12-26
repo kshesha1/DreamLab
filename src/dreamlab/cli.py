@@ -191,16 +191,129 @@ def _finish_run(run: Any) -> tuple[Any, str]:
                   f"calls. Sealed {m['seal_digest'][:12]}.")
 
 
+def _headline(analysis: Any) -> str:
+    rows = [r for r in analysis.tables["frontier"] if r["row_type"] == "arm" and r["status"] == "complete"]
+    lines = []
+    for r in rows:
+        shown = " or ".join("{" + ", ".join(s) + "}" for s in r["winners"][:3])
+        more = f" (+{len(r['winners']) - 3} tied)" if len(r["winners"]) > 3 else ""
+        lines.append(f"  {r['arm']} / {r['law']}: best {shown}{more} = {float(r['B']):.4g} [{r['label']}]")
+    return "\n".join(lines)
+
+
+def _report_after(run: Any, info: Any, text: str) -> tuple[Any, str]:
+    analysis = api.analyze(run)
+    path = api.report(analysis)
+    info["report"] = "analysis/default/" + path.name
+    return info, "\n".join([text, _headline(analysis), f"Report: {path}"])
+
+
 def cmd_run(args: argparse.Namespace) -> tuple[Any, str]:
     plan, registry = _planned(args)
     _progress(f"running {plan.logical_observations} logical observations")
-    return _finish_run(api.run(plan, out=Path(args.out), adapters=registry, workers=args.workers))
+    run = api.run(plan, out=Path(args.out), adapters=registry, workers=args.workers)
+    return _report_after(run, *_finish_run(run))
 
 
 def cmd_resume(args: argparse.Namespace) -> tuple[Any, str]:
-    return _finish_run(api.resume(Path(args.run), adapters=_registry(args), workers=args.workers,
-                                  case_dir=Path(args.case) if args.case else None,
-                                  retry_uncertain=args.retry_uncertain))
+    run = api.resume(Path(args.run), adapters=_registry(args), workers=args.workers,
+                     case_dir=Path(args.case) if args.case else None, retry_uncertain=args.retry_uncertain)
+    return _report_after(run, *_finish_run(run))
+
+
+def cmd_report(args: argparse.Namespace) -> tuple[Any, str]:
+    run = api.load_run(Path(args.run))
+    if args.partial and not run.complete:
+        analysis = api.analyze(run, partial=True, name="partial")
+        analysis.name = f"partial-{analysis.id[:8]}"
+    else:
+        analysis = api.load_analysis(run, args.analysis)
+    path = api.report(analysis)
+    return ({"report": str(path), "analysis": analysis.name, "status": "partial" if analysis.partial else "complete"},
+            f"{_headline(analysis)}\nReport: {path}")
+
+
+def cmd_reweight(args: argparse.Namespace) -> tuple[Any, str]:
+    run = api.load_run(Path(args.run))
+    laws = api.load_laws(Path(args.laws), normalize_counts=args.normalize_counts)
+    analysis = api.reweight(run, laws, name=args.name, epsilon=args.epsilon)
+    gains = {r["arm"]: str(r["gain"]) for r in analysis.tables.get("sensitivity", []) if r["row_type"] == "adaptation"}
+    info = {"analysis": args.name, "analysis_id": analysis.id, "new_reader_calls": 0, "new_retrieval_calls": 0,
+            "adaptation_gain": gains}
+    lines = [f"Analysis {args.name}: 0 new reader calls, 0 new searches", _headline(analysis)]
+    lines += [f"  {n}: knowing the workload in advance is worth {x}" for n, x in gains.items()]
+    return info, "\n".join(lines)
+
+
+def _split(text: str | None) -> list[str]:
+    return [x for x in (text or "").split(",") if x]
+
+
+def cmd_explain(args: argparse.Namespace) -> tuple[Any, str]:
+    from .analysis.explain import resolve_arm
+    run = api.load_run(Path(args.run))
+    analysis = api.load_analysis(run, args.analysis)
+    arm = resolve_arm(analysis, arm=args.arm, recovery=args.recovery)
+    found = api.explain(analysis, target=_split(args.set), arm=arm, task=args.task, law=args.law,
+                        versus=_split(args.versus) if args.versus is not None else None)
+    info, text = found.to_json(), found.to_text()
+    if args.show_content:
+        case = api.load_case((run.path / run.manifest["case_ref"]).resolve())
+        if case.manifest["manifest_digest"] != run.manifest["case_manifest_digest"]:
+            raise DreamLabError("HASH_MISMATCH", "the local case differs from the one that was run", stage="explain")
+        wanted = {m for o in info["operands"] for m in o["initial"]} | {
+            m for o in info["operands"] for e in o.get("evidence", []) for m in e["final"]}
+        content = {"memories": {m.id: m.text for m in case.memories if m.id in wanted},
+                   "request": next((t.request for t in case.tasks if t.id == args.task), None)}
+        info["private_content"] = content
+        text += "\nPrivate content:\n" + "\n".join(f"  {k}: {v}" for k, v in content["memories"].items())  # type: ignore[union-attr]
+    return info, text
+
+
+def cmd_compare(args: argparse.Namespace) -> tuple[Any, str]:
+    left, right = api.load_run(Path(args.left)), api.load_run(Path(args.right))
+    out = api.compare(left, right, require_parity=args.parity,
+                      id_map=read_json(Path(args.map)) if args.map else None)
+    if args.parity:
+        if not out["parity"]:
+            raise DreamLabError("PARITY_MISMATCH", str(out["first_mismatch"]), stage="compare", details=out,
+                                remedy="Inspect the first mismatch, or supply --map for different IDs.")
+        return out, ("PARITY: the runs are semantically equivalent.\nChecked: " + "; ".join(out["checks"])
+                     + f"\nTask origins: {out['origins']['left']} versus {out['origins']['right']}")
+    lines = ["Differing axes: " + ("; ".join(out["differing_axes"]) or "none")]
+    lines += [f"  {r['arm']} / {r['law']}: best {r['left_best']} versus {r['right_best']}" for r in out["best_values"]]
+    return out, "\n".join(lines)
+
+
+def cmd_export(args: argparse.Namespace) -> tuple[Any, str]:
+    if not args.public:
+        raise DreamLabError("SCHEMA_INVALID", "only redacted exports are supported", stage="export",
+                            remedy="Pass --public. Private files already live in the run directory.")
+    run = api.load_run(Path(args.run))
+    out = api.export_public(api.load_analysis(run, args.analysis), Path(args.out))
+    return ({"out": str(out), "anonymity_guaranteed": False},
+            f"Public export: {out}\nText was removed, but structure and counts are not a guarantee of anonymity.")
+
+
+def _method(text: str) -> tuple[str, list[str]]:
+    arm, _, ids = text.partition(":")
+    return arm, _split(ids)
+
+
+def cmd_aggregate(args: argparse.Namespace) -> tuple[Any, str]:
+    analyses = [api.load_analysis(api.load_run(Path(p)), args.analysis) for p in args.runs]
+    out = api.aggregate(analyses, treatment=_method(args.treatment), baseline=_method(args.baseline), law=args.law,
+                        seed=args.seed)
+    interval = out["bootstrap_95"]
+    return out, "\n".join([f"Mean paired difference {out['mean']} over {out['independent_groups']} independent group(s)",
+                           "95% bootstrap interval: " + (f"{interval[0]:.4g} to {interval[1]:.4g}" if interval else
+                                                         "unavailable"), *out["notes"]])
+
+
+def cmd_schemas(args: argparse.Namespace) -> tuple[Any, str]:
+    from .reporting.writers import write_schemas
+    write_schemas(Path(args.out))
+    return {"out": args.out}, f"Wrote JSON Schemas to {args.out}"
 
 
 def _remote(p: argparse.ArgumentParser) -> None:
@@ -273,6 +386,45 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--retry-uncertain", action="store_true", help="repeat calls whose outcome is unknown")
     _remote(p)
+    p = add("report", cmd_report, "rebuild a report from sealed records")
+    p.add_argument("run")
+    p.add_argument("--analysis", default="default")
+    p.add_argument("--partial", action="store_true", help="exploratory output for an incomplete run")
+    p = add("reweight", cmd_reweight, "analyze new workloads without new calls")
+    p.add_argument("run")
+    p.add_argument("--laws", required=True)
+    p.add_argument("--name", required=True)
+    p.add_argument("--epsilon", default="0", help="practical indifference threshold")
+    p.add_argument("--normalize-counts", action="store_true", help="turn integer counts into exact weights")
+    p = add("explain", cmd_explain, "trace one result to its operands")
+    p.add_argument("run")
+    p.add_argument("--set", required=True, help="comma-separated memory IDs")
+    p.add_argument("--versus", help="second set for a task-by-task contrast ledger")
+    p.add_argument("--task")
+    p.add_argument("--law")
+    p.add_argument("--arm")
+    p.add_argument("--recovery")
+    p.add_argument("--analysis", default="default")
+    p.add_argument("--show-content", action="store_true", help="include private text from the local case")
+    p = add("compare", cmd_compare, "compare two runs")
+    p.add_argument("left")
+    p.add_argument("right")
+    p.add_argument("--parity", action="store_true")
+    p.add_argument("--map", help="explicit ID mapping file")
+    p = add("export", cmd_export, "write a redacted, shareable report")
+    p.add_argument("run")
+    p.add_argument("--public", action="store_true")
+    p.add_argument("--out", required=True)
+    p.add_argument("--analysis", default="default")
+    p = add("aggregate", cmd_aggregate, "paired comparison across independent histories")
+    p.add_argument("runs", nargs="+")
+    p.add_argument("--treatment", required=True, metavar="ARM:IDS")
+    p.add_argument("--baseline", required=True, metavar="ARM:IDS")
+    p.add_argument("--law", required=True)
+    p.add_argument("--analysis", default="default")
+    p.add_argument("--seed", type=int, default=17)
+    p = add("schemas", cmd_schemas, "write generated JSON Schemas")
+    p.add_argument("--out", required=True)
     return parser
 
 

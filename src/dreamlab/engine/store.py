@@ -222,8 +222,8 @@ class Store:
     def end_attempt(self, trial_id: str, number: int, disposition: str, *, cost: Decimal | None = None,
                     request_id: str | None = None, response_digest: str | None = None) -> None:
         with self.tx() as c:
-            c.execute("UPDATE attempts SET ended=?, disposition=?, observed_cost_usd=?, request_id=?, response_digest=?,"
-                      " charged_pico=COALESCE(?, charged_pico) WHERE trial_id=? AND attempt_no=?",
+            c.execute("UPDATE attempts SET ended=?, disposition=?, observed_cost_usd=?, request_id=?, "
+                      "response_digest=?, charged_pico=COALESCE(?, charged_pico) WHERE trial_id=? AND attempt_no=?",
                       (time.time(), disposition, None if cost is None else str(cost), request_id, response_digest,
                        None if cost is None else pico(cost), trial_id, number))
 
@@ -261,8 +261,8 @@ class Store:
                                     remedy="Wait for it to finish, or stop that process first.")
             c.execute("UPDATE runs SET owner=?, status='running'", (owner,))
             # An external attempt with no recorded end may have been billed. Everything else is safe to redo.
-            c.execute("UPDATE trials SET status='uncertain', failure='LOST_RESPONSE', reserved_calls=0, reserved_pico=0,"
-                      " owner=NULL WHERE status='running' AND external=1 AND trial_id IN "
+            c.execute("UPDATE trials SET status='uncertain', failure='LOST_RESPONSE', reserved_calls=0, "
+                      "reserved_pico=0, owner=NULL WHERE status='running' AND external=1 AND trial_id IN "
                       "(SELECT trial_id FROM attempts WHERE external=1 AND disposition='sent')")
             c.execute("UPDATE attempts SET disposition='uncertain' WHERE disposition='sent' AND external=1")
             c.execute("UPDATE attempts SET disposition='interrupted' WHERE disposition='sent' AND external=0")

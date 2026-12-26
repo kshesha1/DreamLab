@@ -108,7 +108,8 @@ def assemble(prefix: PrefixView, pool: Sequence[PoolMemory], accepted: Sequence[
     }
     proposal_digest = digest([case["memories"], list(proposals)])
     case["metadata"]["proposal_digest"] = proposal_digest
-    data: dict[str, Any] = {"schema": DRAFT_SCHEMA, "status": "needs_review" if reasons else "eligible", "reasons": reasons,
+    data: dict[str, Any] = {
+            "schema": DRAFT_SCHEMA, "status": "needs_review" if reasons else "eligible", "reasons": reasons,
             "builder": builder, "case": case, "original_case": copy.deepcopy(case),
             "original_digest": digest(case), "proposals": list(proposals),
             "review": {"reviewer": None, "tasks": {}}}

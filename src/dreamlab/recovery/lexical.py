@@ -15,7 +15,9 @@ from ..errors import DreamLabError
 from ..schema.canonical import digest
 
 POLICY_VERSION = "lexical/1"
-STOP_WORDS = frozenset(["a", "an", "and", "for", "give", "the", "in", "of", "its", "to", "what", "how", "that", "is", "was", "or"])
+STOP_WORDS = frozenset((
+    "a", "an", "and", "for", "give", "the", "in", "of", "its", "to", "what", "how", "that", "is", "was", "or",
+))
 LEXICAL_KINDS = ("lexical_only", "lexical_replace_one", "lexical_fusion")
 FUSION_BONUS = Fraction(2, 5)
 DEFAULT_COST_FUSION_DEPTH = 3
