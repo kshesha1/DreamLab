@@ -1,0 +1,199 @@
+{
+  "entries": [
+    {
+      "operation": "read",
+      "request_digest": "14ac2f1d8ae3ee75669ab9123ccf5063b7c34c9ed5e042f06e3437795a47c15b",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": \"Dublin\", \"contact\": \"Iris\"}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "construct",
+      "request_digest": "215c1301214f2ac6d2acc7e5e493d758a0588a19fea7a61c70ea7253e00f1108",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"tasks\": [{\"bindings\": {\"city\": {\"literal\": \"Dublin\", \"memory\": \"m01\", \"occurrence\": 0, \"op\": \"copy\"}, \"contact\": {\"literal\": \"Iris\", \"memory\": \"m02\", \"occurrence\": 0, \"op\": \"copy\"}}, \"fields\": {\"city\": \"str\", \"contact\": \"str\"}, \"request\": \"Which city was chosen for Atlas, and who receives escalations?\", \"supports\": [[\"m01\", \"m02\"]], \"uncertain\": false}, {\"bindings\": {\"contact\": {\"literal\": \"Iris\", \"memory\": \"m02\", \"occurrence\": 0, \"op\": \"copy\"}, \"day\": {\"literal\": \"Monday\", \"memory\": \"m03\", \"occurrence\": 0, \"op\": \"copy\"}}, \"fields\": {\"contact\": \"str\", \"day\": \"str\"}, \"request\": \"Who receives escalations, and which day does support start?\", \"supports\": [[\"m02\", \"m03\"]], \"uncertain\": false}, {\"bindings\": {\"city\": {\"literal\": \"Lisbon\", \"memory\": \"m01\", \"occurrence\": 0, \"op\": \"copy\"}, \"day\": {\"literal\": \"Monday\", \"memory\": \"m03\", \"occurrence\": 0, \"op\": \"copy\"}}, \"fields\": {\"city\": \"str\", \"day\": \"str\"}, \"request\": \"Which backup city was chosen, and which day does support start?\", \"supports\": [[\"m01\", \"m03\"]], \"uncertain\": false}]}"
+      },
+      "schema_digest": "bd90db7f6f3100363eb3af73792f770f031f060b5c62bdb8298f1b32d3d962bd"
+    },
+    {
+      "operation": "read",
+      "request_digest": "37342f316d12b2a34a49fcda9dc21f08947ca449bc440e259a8b4efc86c61a0d",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": \"Dublin\", \"contact\": null}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "404fc599ffe82566f2fcd2ef1983292294af0beaf7412bfd3b04d66205fe9532",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": null, \"contact\": null}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "78cf09828207009754d58927b429ba132b800d3888aeec7fd1d5abde8d5aa6df",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": \"Iris\", \"day\": \"Monday\"}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "read",
+      "request_digest": "80e7ee1121cfe5ddb5112c8a50c4cec290bcbe452a6c9ad4bf73522c0ccc2404",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": \"Dublin\", \"contact\": null}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "a53eff2f9c71129e56eff0311efb447d903deeab518da47caee8a6e761782691",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": null, \"contact\": null}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "a5635f07c9afb644b9b0f88269aaac283c9cdcdd9ec6a48a6a4a14ecd091f866",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": null, \"day\": \"Monday\"}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "read",
+      "request_digest": "b59ab3438585d49a8cf39fd5aa331ccb2f5e440acffaa3748dec3b88bbc81a93",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": null, \"day\": null}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "read",
+      "request_digest": "c0fefb4777cd36b534c9ff4ca17b585a40c0878df25eca0d95d3506eb7fb6a37",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": null, \"contact\": \"Iris\"}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "c91633781193221680c9002016066e15158e4d6bd4d071b07b01a3728f73d962",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": null, \"day\": \"Monday\"}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "read",
+      "request_digest": "c9745054541ff1d94d92931ea3300b084d62ede784b0ec90a979ea39a38424c1",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"city\": null, \"contact\": \"Iris\"}"
+      },
+      "schema_digest": "5ee81c34eeb7fbe0c83140d45e3b1f8640eed6443207e632decaeb1e34297e97"
+    },
+    {
+      "operation": "read",
+      "request_digest": "d1cd3d2b8fde8b86e3e663ad3a7380c20416b79f1513c663692e889daaf00c4d",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": \"Iris\", \"day\": null}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "read",
+      "request_digest": "e124109c58df8efa698c79cfa808705edf74fa359f27b6506badd424c9893809",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": \"Iris\", \"day\": null}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    },
+    {
+      "operation": "extract",
+      "request_digest": "e6dffcd117786eb5ced9dc9382c7717abb63a2e66171e0d525c6288c0e042f9d",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"ambiguities\": [], \"candidates\": [{\"event\": \"e01\", \"occurrence\": 0, \"quote\": \"For Atlas we settled on Dublin.\"}, {\"event\": \"e01\", \"occurrence\": 0, \"quote\": \"Route escalations to Iris.\"}, {\"event\": \"e02\", \"occurrence\": 0, \"quote\": \"Support starts Monday.\"}]}"
+      },
+      "schema_digest": "ea270bb638960965f68e5482616ae3a1d21f2816c33c63a4d4fdfd3b290c21ba"
+    },
+    {
+      "operation": "read",
+      "request_digest": "ffe5f1cbb7f2f14318065c6c5181faaee13a14baf933ab53d4f2555232f3a5ac",
+      "response": {
+        "input_tokens": null,
+        "model_revision": "synthetic-script/1",
+        "output_tokens": null,
+        "request_id": null,
+        "text": "{\"contact\": null, \"day\": null}"
+      },
+      "schema_digest": "46388e4530e2353b4f52c0580a3c4596d62d4e458d9e0deaf3b094c4bfc5d579"
+    }
+  ],
+  "note": "Scripted responses. No language model produced or was evaluated by this file.",
+  "schema": "dreamlab.transcript/1",
+  "synthetic": true
+}

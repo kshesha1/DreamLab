@@ -1,0 +1,10 @@
+{
+  "schema":"dreamlab.provider/1",
+  "transport":"recorded",
+  "transcript":"transcript.json",
+  "model":"synthetic-script",
+  "trust":"offline",
+  "max_calls":200,
+  "max_cost_usd":"0",
+  "pricing":"declared_local_zero"
+}

@@ -59,6 +59,9 @@ class TransportFailure(Exception):
 class Transport(Protocol):
     @property
     def external(self) -> bool: ...
+    @property
+    def origin(self) -> str: ...
+    """`live`, `recorded` or `synthetic`. Every report label for model answers depends on it."""
     def wire(self, request: BridgeRequest) -> bytes: ...
     def send(self, request: BridgeRequest) -> BridgeResponse: ...
 
@@ -73,10 +76,17 @@ class Provider:
         return self.transport.external
 
     @property
+    def origin(self) -> str:
+        return self.transport.origin
+
+    @property
     def digest(self) -> str:
         """Settings fingerprint. The environment variable name and secret are both excluded."""
         body = self.config.dump()
         body.pop("credential_env", None)
+        if self.origin != "live":
+            # Replayed answers come from the transcript, so its content is part of the reader's identity.
+            body["origin"], body["content"] = self.origin, getattr(self.transport, "content_digest", None)
         return digest(body)
 
     def request(self, operation: str, system: str, payload: dict[str, Any], schema: dict[str, Any],

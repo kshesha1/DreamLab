@@ -12,6 +12,9 @@ from ..analysis.pipeline import Analysis
 EVIDENCE = {
     "analytic_coverage": "modeled evidence sufficiency, not reader performance",
     "deterministic_reader": "answers from one specific deterministic program",
+    "adapter_reader": "answers from one registered adapter",
+    "recorded_reader": "replayed answers recorded earlier, not a live evaluation",
+    "synthetic_reader": "SYNTHETIC scripted answers, not model performance",
     "model_reader": "measured answers from one model configuration"}
 
 
@@ -274,7 +277,11 @@ def _limits(a: Analysis) -> list[str]:
     if any(x.recovery["kind"].startswith("lexical") for x in arms):
         out.append("- Lexical search is an English keyword baseline. Rewording requests can change its hits.")
     if not any(x.evidence_type == "model_reader" for x in arms):
-        out.append("- No language model was evaluated in this run.")
+        out.append("- No live language model was evaluated in this run.")
+    if any(x.evidence_type == "synthetic_reader" for x in arms):
+        out.append("- Scripted answers exercised the software. Their scores say nothing about any model.")
+    if any(x.evidence_type == "adapter_reader" for x in arms):
+        out.append("- A registered adapter answered. DreamLab cannot check whether it calls a language model.")
     behaviors = [x for x in arms if x.score_kind == "graded_behavior"]
     for x in behaviors:
         empty = [t.cell(x.id, EMPTY, q) for q in t.tasks]

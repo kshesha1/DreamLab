@@ -69,7 +69,7 @@ class _Context:
     index: ReadOnlyIndex | None
     displays: dict[int, list[str]]
     sleep: Callable[[float], None]
-    cache: dict[str, tuple[str, ReaderResult]] = field(default_factory=dict)
+    cache: dict[str, tuple[dict[str, Any], ReaderResult]] = field(default_factory=dict)
 
 
 def environment() -> dict[str, Any]:
@@ -207,10 +207,12 @@ def _execute(ctx: _Context, arm: PlannedArm, trial: Any) -> dict[str, Any]:
     # Only declared-deterministic readers may share an observation, and only for identical input bytes.
     cached = ctx.cache.get(fingerprint) if arm.deterministic else None
     if cached:
-        observation, result = cached
+        out["observation"], result = cached
     else:
         result, elapsed = _ask(ctx, arm, view, trial)
-        observation = digest([tid, fingerprint, "observation"])[:32]
+        # A shared observation is named by its input, so workers may finish in any order. Each user of it
+        # submits the same row and the store keeps the first.
+        observation = digest([None if arm.deterministic else tid, fingerprint, "observation"])[:32]
         ref = _retain(ctx, observation, view, result) if ctx.plan.data["design"]["retain_content"] else None
         out["observation"] = {
             "id": observation, "fingerprint": fingerprint, "response_digest": text_digest(result.text),
@@ -219,8 +221,8 @@ def _execute(ctx: _Context, arm: PlannedArm, trial: Any) -> dict[str, Any]:
                          "evidence_tokens_upper_bound": sum(len(e.encode()) for e in view.evidence)},
             "usage": {"input_tokens": result.input_tokens, "output_tokens": result.output_tokens}}
         if arm.deterministic:
-            ctx.cache[fingerprint] = (observation, result)
-    out["observation_id"] = observation
+            ctx.cache[fingerprint] = (out["observation"], result)
+    out["observation_id"] = out["observation"]["id"]
     g = grade(result.text, dict(task.fields), key)
     out["grade"] = {"revision": grader_revision(key), "kind": arm.score_kind, "status": g.status, "num": g.score,
                     "den": 1, "fields": {"correct": g.correct, "null": g.nulls}, "error": g.error}

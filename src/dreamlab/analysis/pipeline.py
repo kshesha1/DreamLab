@@ -547,18 +547,18 @@ class Attribution:
 
 
 def attribute(a: Analysis, arm: str, label: str, target: tuple[str, ...], fixed: Coalition) -> Attribution | None:
-    """Exact credit when the power set is measured, else a planned sampled estimate, else None."""
+    """The planned sampled estimate when a design asked for one, else exact credit, else None."""
     v = a.games[arm, label]
     t = a.table
     full = fixed | frozenset(target)
-    if len(target) <= 20 and all(fixed | s in v for s in g.powerset(target)):
+    draws = t.family["draws"]
+    paths = [d["order"] for d in draws["permutations"] if tuple(d["target"]) == target]
+    if not paths and len(target) <= 20 and all(fixed | s in v for s in g.powerset(target)):
         weights = {i: g.shapley_coefficients(target, i, fixed) for i in target}
         pair_weights = {(i, j): g.sii_coefficients(target, i, j, fixed) for i, j in combinations(target, 2)}
         scope = "local_exact" if full in set(t.decisions) else "global_diagnostic"
         return Attribution(scope, "exact", {i: g.combine(v, w) for i, w in weights.items()}, weights, {}, None,
                            {p: g.combine(v, w) for p, w in pair_weights.items()}, pair_weights, {}, None)
-    draws = t.family["draws"]
-    paths = [d["order"] for d in draws["permutations"] if tuple(d["target"]) == target]
     if not paths or fixed != frozenset(t.family["background"]):
         return None
     if any(fixed | frozenset(p[:k]) not in v for p in paths for k in range(len(p) + 1)):

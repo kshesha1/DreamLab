@@ -29,13 +29,16 @@ class RecordedTransport:
 
     entries: dict[str, dict[str, Any]]
     external: bool = False
+    origin: str = "recorded"
+    content_digest: str | None = None
 
     @classmethod
     def load(cls, path: Path) -> RecordedTransport:
         body = read_json(path, stage="provider")
         if not isinstance(body, dict) or body.get("schema") != TRANSCRIPT_SCHEMA:
             raise DreamLabError("SCHEMA_INVALID", "unsupported transcript", stage="provider", object_id=path.name)
-        return cls({e["request_digest"]: e for e in body["entries"]})
+        return cls({e["request_digest"]: e for e in body["entries"]}, content_digest=digest(body["entries"]),
+                   origin="synthetic" if body.get("synthetic") else "recorded")
 
     def wire(self, request: BridgeRequest) -> bytes:
         return canonical_bytes(request.body())
@@ -56,6 +59,7 @@ class FakeTransport:
     handler: Callable[[BridgeRequest], BridgeResponse]
     chat: bool = True
     external: bool = True
+    origin: str = "synthetic"
 
     def wire(self, request: BridgeRequest) -> bytes:
         return canonical_bytes(chat_body(request) if self.chat else request.body())

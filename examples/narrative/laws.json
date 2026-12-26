@@ -1,0 +1,6 @@
+{
+  "laws":[
+    {"id":"site_first","origin":"authored","weights":{"q01":"4/5","q02":"1/5"},"rationale":"Assumed for illustration."},
+    {"id":"support_first","origin":"authored","weights":{"q01":"1/5","q02":"4/5"},"rationale":"Assumed for illustration."}
+  ]
+}

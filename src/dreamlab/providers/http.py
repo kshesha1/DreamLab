@@ -89,6 +89,7 @@ class HttpTransport:
     credential_env: str | None = field(repr=False)
     timeout: int
     external: bool = True
+    origin: str = "live"
 
     def wire(self, request: BridgeRequest) -> bytes:
         return canonical_bytes(chat_body(request) if self.chat else request.body())

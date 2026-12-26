@@ -1,0 +1,10 @@
+{
+  "schema":"dreamlab.design/1",
+  "seed":17,
+  "coalitions":{"mode":"downward"},
+  "arms":[
+    {"id":"no_search","reader":"model","provider":"local","recovery":{"kind":"none"},"max_context_tokens":16000},
+    {"id":"with_search","reader":"model","provider":"local","recovery":{"kind":"lexical_replace_one"},"max_context_tokens":16000}
+  ],
+  "limits":{"max_cells":200,"max_remote_calls":0,"max_cost_usd":"0"}
+}

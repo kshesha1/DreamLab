@@ -161,7 +161,14 @@ def resolve_arm(arm: Arm, case: FrozenCase, design: Design, registry: Registry) 
         else:
             raise _reject("INCOMPATIBLE_ARM", "reader is not registered", arm.id, remedy="Register the adapter.")
         score_kind = "graded_behavior"
-        evidence = "deterministic_reader" if spec.deterministic else "model_reader"
+        evidence = "deterministic_reader" if spec.deterministic else "adapter_reader"
+        if arm.reader == "model":
+            origin = provider.origin if provider else "live"
+            evidence = {"live": "model_reader", "recorded": "recorded_reader"}.get(origin, "synthetic_reader")
+            if provider and provider.config.transport == "recorded" and arm.repeats > 1 \
+                    and not provider.config.seed_supported:
+                raise _reject("INCOMPATIBLE_ARM", "a transcript replays one answer per request, so repeats would not "
+                              "be independent", arm.id, remedy="Use one repeat, or a live provider.")
     if (spec.external or arm.reader == "model") and arm.max_context_tokens is None:
         raise _reject("CONTEXT_OVERFLOW", "provider arms require max_context_tokens", arm.id,
                       remedy="Declare the reader's enforced context limit.")
