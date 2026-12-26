@@ -43,16 +43,31 @@ dreamlab reweight runs/atlas-b --laws examples/atlas/laws.json --name sensitivit
 
 Open `runs/atlas-b/analysis/default/report.md`. It starts with what ran and ends with how the result might mislead you.
 
+## In the browser
+
+The studio shows the same results, and can set up and run a study for you. It runs on your computer only.
+
+![The studio showing which requests a chosen pair of memories covers](docs/studio/screens/study-night.png)
+
+```bash
+.venv/bin/pip install -c constraints.txt -e ".[studio]"
+npm --prefix web ci && npm --prefix web run build:studio
+dreamlab-studio --workspace studio-work --runs-root runs --cases-root work
+```
+
+Open the link it prints. The [studio guide](docs/studio/README.md) also covers the public demo.
+
 ## Where to go next
 
 | You want to | Read |
 | --- | --- |
 | Work through each feature, on the command line and in Python | [docs/tutorial.md](docs/tutorial.md) |
 | Connect your own agent, search tool or model | [docs/tutorial.md](docs/tutorial.md#connect-your-own-agent-or-search) |
+| Use the browser studio, or publish the demo | [docs/studio/README.md](docs/studio/README.md) |
 | Know what is stored, what is private and what can be shared | [docs/data-handling.md](docs/data-handling.md) |
 | See a finished, shareable report (synthetic data) | [docs/example-report/report.md](docs/example-report/report.md) |
 | Check a file format | [docs/schemas](docs/schemas) |
-| See which test proves which requirement | [docs/acceptance.md](docs/acceptance.md) |
+| See which test proves which requirement | [docs/acceptance.md](docs/acceptance.md), [studio](docs/studio/acceptance.md) |
 | See status, deviations and limits | [IMPLEMENTATION.md](IMPLEMENTATION.md) |
 | Read the full contract | [docs/spec](docs/spec/DreamLab-Measurement-V1-Spec.md) |
 
@@ -71,5 +86,11 @@ pytest
 ```
 
 ```bash
-ruff check src tests examples && mypy
+ruff check . && mypy
 ```
+
+```bash
+cd web && npm run lint && npm test && npm run build:public && npm run build:studio && npm run e2e
+```
+
+Install `.[dev,studio]` first. The browser tests also need `npx playwright install chromium`.

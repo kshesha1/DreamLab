@@ -242,3 +242,14 @@ def test_static_files_do_not_expose_the_workspace(make, tmp_path):
     assert c.http.get("/").text == "<p>ok</p>"
     for path in ("/../secret.txt", "/%2e%2e/secret.txt", "/..%2fsecret.txt"):
         assert c.http.get(BASE + path).status_code in (400, 404)
+
+
+def test_a_run_without_its_case_opens_without_text(studies, make, tmp_path):
+    """The scores need no case folder. Private text does, and is offered only when the matching case is found."""
+    c = make("alone", runs_roots=(studies / "runs",))
+    alone = c.analysis_of("atlas")
+    study = c.get(f"/analyses/{alone}")
+    assert study["canReveal"] is False and study["arms"]
+    c.post(f"/analyses/{alone}/reveal", {"kind": "memories", "ids": ["m01"]}, status=409)
+    snap = c.post(f"/analyses/{alone}/snapshot", {"arm": "cov0", "law": "uniform", "active": ["m01", "m02"]})
+    assert snap["aggregate"]["exact"] == "1/3"

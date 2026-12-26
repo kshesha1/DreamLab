@@ -471,3 +471,22 @@ def test_a_reader_at_the_finish_cannot_fail_a_run(tmp_path, monkeypatch, leaves)
         readers[0].close()
     assert dl.load_run(tmp_path / "run").manifest["seal_digest"] == run.manifest["seal_digest"]
     assert (tmp_path / "run" / "run.sqlite-wal").exists() is False
+
+
+def test_a_failed_open_lets_go_of_the_file(tmp_path):
+    """Looking at a run while it is being created must not leave a connection that blocks its last step."""
+    import gc
+
+    from dreamlab.engine.store import Store
+    path = tmp_path / "run.sqlite"
+    writer = sqlite3.connect(path, isolation_level=None)
+    writer.execute("PRAGMA journal_mode=WAL")
+    writer.execute("CREATE TABLE early(x)")
+    gc.disable()
+    try:
+        with pytest.raises(DreamLabError):
+            Store(path)
+        assert writer.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete"
+    finally:
+        gc.enable()
+        writer.close()

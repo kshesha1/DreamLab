@@ -109,6 +109,14 @@ class Store:
         self.path = path
         self._lock = threading.RLock()
         self._conn = sqlite3.connect(path, check_same_thread=False, isolation_level=None, timeout=30)
+        try:
+            self._open(create)
+        except BaseException:
+            # A failed open must not keep holding the file, or the run being written could not finish cleanly.
+            self._conn.close()
+            raise
+
+    def _open(self, create: bool) -> None:
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA foreign_keys=ON")
         if create:

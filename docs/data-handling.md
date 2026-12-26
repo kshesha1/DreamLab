@@ -6,6 +6,7 @@
 | Draft and diagnostics | Source text, proposed questions, proposed answers | **No** |
 | Run (`runs/…`) | IDs, scores, evidence IDs, digests, costs | Not without checking. IDs you chose may be revealing, and digests of short answers can be guessed |
 | `runs/…/private/` | A copy of the case when it was not frozen to disk; prompts and answers if you passed `--retain-content` | **No** |
+| Studio workspace (`studio-work/`) | All of the above, plus files you opened in the last day | **No** |
 | `export --public` folder | Scores, positional labels, counts and weights | Yes, after a look |
 
 - Nothing is sent anywhere unless you configure a provider. Remote endpoints also need `--allow-remote`, a scope, prices and limits.
