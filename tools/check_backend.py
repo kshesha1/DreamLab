@@ -1,4 +1,4 @@
-"""Verify Studio's integration targets on the existing checkout. No UI or provider required."""
+"""Verify the offline Atlas and ledger examples against a local DreamLab checkout."""
 from __future__ import annotations
 
 import argparse

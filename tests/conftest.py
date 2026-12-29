@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import copy
-import importlib.util
 import json
 import socket
 from pathlib import Path
@@ -14,8 +13,6 @@ from dreamlab.studies.ledger import build_case
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "examples" / "atlas"
-# The engine tests run without the web packages, so the studio fixtures load only when those are present.
-pytest_plugins = ["studio_tools"] if importlib.util.find_spec("fastapi") else []
 
 
 @pytest.fixture(autouse=True)

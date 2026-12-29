@@ -11,28 +11,18 @@ requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11", "build>=1.2", "hatchling>=1.25", "httpx>=0.27"]
-# The local browser workbench. `import dreamlab` and the `dreamlab` command never need these.
-studio = ["fastapi>=0.115", "uvicorn>=0.30", "python-multipart>=0.0.18"]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11", "build>=1.2", "hatchling>=1.25"]
 # Vendor SDKs belong to user-written adapters. The shipped HTTP clients need only the standard library.
 model = []
 
 [project.scripts]
 dreamlab = "dreamlab.cli:main"
-dreamlab-studio = "dreamlab.studio.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dreamlab"]
-# The built interface is ignored by git. Run `npm run build:studio` in web/ first, or the studio explains what is missing.
-artifacts = ["src/dreamlab/studio/static/**"]
-
-[tool.hatch.build.targets.wheel.force-include]
-"examples" = "dreamlab/studio/examples"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "docs", "tools", "web", "README.md", "constraints.txt", "pyproject.toml"]
-artifacts = ["src/dreamlab/studio/static/**"]
-exclude = ["web/node_modules", "web/dist", "web/test-results", "web/playwright-report"]
+include = ["src", "tests", "examples", "docs", "README.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
