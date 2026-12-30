@@ -1,5 +1,9 @@
 # Implementation progress
 
+Start with [the LoCoMo pilot](README.md) on `salience-first`. Run `.venv/bin/dreamlab measure` for an offline measurement of annotated evidence coverage. The [pilot notes](docs/locomo.md) explain its assumptions. The Studio app remains on `studio-v1`.
+
+## Original measurement backend
+
 Contract: [docs/spec/DreamLab-Measurement-V1-Spec.md](docs/spec/DreamLab-Measurement-V1-Spec.md). Tests by requirement: [docs/acceptance.md](docs/acceptance.md).
 
 | Milestone | Status | Evidence |
@@ -14,7 +18,7 @@ Contract: [docs/spec/DreamLab-Measurement-V1-Spec.md](docs/spec/DreamLab-Measure
 
 **No live language model was evaluated.** The model builder and reader were exercised with scripted replies in process, a recorded transcript, and a local test server.
 
-## Final acceptance
+## Original release acceptance
 
 Run from two clean clones on macOS, with outbound network blocked by the operating system.
 

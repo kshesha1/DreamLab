@@ -122,3 +122,23 @@ dreamlab aggregate runs/atlas-a --treatment rules_search:m01,m02 --baseline rule
 ```
 
 With one history it reports the difference and declines to give an interval. Cases that share a `group_id` count once.
+
+## Appendix. Reproduce Atlas through both input paths
+
+The same small study, built two ways: written by hand, and built automatically from a raw conversation.
+
+```bash
+dreamlab doctor
+dreamlab freeze examples/atlas/authored.json --out work/atlas-a
+dreamlab from-trace examples/atlas/trace.jsonl --session demo --through e03 \
+  --builder rules --budget 2 --out work/atlas-b
+dreamlab plan work/atlas-b --design examples/atlas/design.json
+dreamlab run work/atlas-a --design examples/atlas/design.json --out runs/atlas-a
+dreamlab run work/atlas-b --design examples/atlas/design.json --out runs/atlas-b
+dreamlab compare runs/atlas-a runs/atlas-b --parity
+dreamlab report runs/atlas-b
+dreamlab explain runs/atlas-b --set m01,m02 --task q01 --recovery none
+dreamlab reweight runs/atlas-b --laws examples/atlas/laws.json --name sensitivity
+```
+
+Open `runs/atlas-b/analysis/default/report.md`. It starts with what ran and ends with how the result might mislead you.

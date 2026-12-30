@@ -42,9 +42,9 @@ def code_blocks(name):
     return re.findall(r"```bash\n(.*?)```", (ROOT / name).read_text(), re.S)
 
 
-def test_S08_readme_quick_start_runs_as_written(tmp_path):
-    """Every command in the first README block after installation runs in an empty work directory."""
-    script = next(b for b in code_blocks("README.md") if "dreamlab from-trace" in b)
+def test_S08_atlas_walkthrough_runs_as_written(tmp_path):
+    """The advanced Atlas walkthrough runs as written in an empty work directory."""
+    script = next(b for b in code_blocks("docs/tutorial.md") if "dreamlab from-trace examples/atlas/" in b)
     (tmp_path / "examples").symlink_to(EX)
     env_path = str(ROOT / ".venv" / "bin") if (ROOT / ".venv").exists() else ""
     bindir = str(__import__("pathlib").Path(sys.executable).parent)
@@ -159,7 +159,7 @@ def test_help_covers_every_command(capsys):
         main(["--help"])
     text = capsys.readouterr().out
     assert e.value.code == 0
-    for name in ("doctor", "validate", "from-trace", "freeze", "plan", "run", "resume", "report", "reweight", "explain",
+    for name in ("measure", "doctor", "validate", "from-trace", "freeze", "plan", "run", "resume", "report", "reweight", "explain",
                  "compare", "export"):
         assert name in text
 

@@ -1,96 +1,52 @@
 # DreamLab
 
-DreamLab conducts the experiments for memory salience ie measurements and prediction of memory.
+**Which three memories would cover the most questions?** Start with one real LoCoMo conversation. DreamLab tries every three-turn set and explains how much credit each turn earned. The experiment is offline and requires no API key.
 
-This first study, **Measurement V1**, answers one question. An agent can carry only a few memories into its next task and does not know what that task will be. Which memories should it keep, and how does the answer change when it can look something up later?
+## Run
 
-DreamLab removes and swaps memories, scores every combination against several possible next requests, and reports:
+From this checkout with DreamLab installed in `.venv`, run
 
-- the best set of memories, with every tie;
-- how much credit each memory earns, alone and in pairs;
-- how the choice changes with the workload;
-- what search rescues, and what it pushes out.
+```bash
+.venv/bin/dreamlab measure
+```
 
-It runs on your machine. The examples need no API keys and no network. It does not train or predict anything, and the shipped results are arithmetic or small scripted programs, **not language model performance**.
-
-## Install
-
-Python 3.11 or newer, with SQLite FTS5 (check with `dreamlab doctor`).
+For a fresh install, use Python 3.11 or newer.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -c constraints.txt -e ".[dev]"
-source .venv/bin/activate
+.venv/bin/python -m pip install -c constraints.txt -e .
+.venv/bin/dreamlab measure
 ```
 
-## Quick start
+## Read the result
 
-The same small study, built two ways: written by hand, and built automatically from a raw conversation.
+1. **Choose.** Keep three of 108 dialogue turns from the first six sessions of `conv-26`. A turn like `D4:3` means session 4, turn 3.
+2. **Score.** Each of 45 questions counts once if every turn cited for it is present. The best sets cover 8 questions. All seven winning sets include `D4:3` and `D4:13`.
+3. **Explain.** A single citation earns one question's credit. Two jointly required turns split the credit equally. These are the exact Shapley values for this scoring rule. A turn's credit over the full pool can differ from its contribution to a particular set.
+4. **Compare.** Allow an ideal lookup to supply one missing turn per question. Starting empty already covers 39 questions. Choosing the best three turns for this condition raises that to 44.
+
+This is **citation coverage**. The experiment uses LoCoMo's annotations as a proxy for needed evidence. No model answers questions. These figures cannot be compared to a published LoCoMo QA accuracy score.
+
+### Why did `D4:3` rank first?
+
+Caroline describes a necklace from her grandmother in Sweden. Three questions cite that turn alone. A fourth asks where Caroline moved from four years ago. That question also cites `D3:13`, where she mentions the move. Each turn gets half the credit for that question.
+
+So `D4:3` earns **3½ out of 45**, or **7.78 percentage points**, tied with `D4:13`. If you keep only `D4:3`, you cover three whole questions. You need both turns to cover the fourth.
+
+## Try one change
 
 ```bash
-dreamlab doctor
-dreamlab freeze examples/atlas/authored.json --out work/atlas-a
-dreamlab from-trace examples/atlas/trace.jsonl --session demo --through e03 \
-  --builder rules --budget 2 --out work/atlas-b
-dreamlab plan work/atlas-b --design examples/atlas/design.json
-dreamlab run work/atlas-a --design examples/atlas/design.json --out runs/atlas-a
-dreamlab run work/atlas-b --design examples/atlas/design.json --out runs/atlas-b
-dreamlab compare runs/atlas-a runs/atlas-b --parity
-dreamlab report runs/atlas-b
-dreamlab explain runs/atlas-b --set m01,m02 --task q01 --recovery none
-dreamlab reweight runs/atlas-b --laws examples/atlas/laws.json --name sensitivity
+.venv/bin/dreamlab measure --budget 2
 ```
 
-Open `runs/atlas-b/analysis/default/report.md`. It starts with what ran and ends with how the result might mislead you.
+Two slots cover 6 questions without lookup. The third slot adds 2. Use `--json` to inspect every tie, exact fraction, pair interaction and question-to-turn mapping.
 
-## In the browser
+## Where to look in the code
 
-The studio shows the same results, and can set up and run a study for you. It runs on your computer only.
+- [The experiment](src/dreamlab/studies/locomo.py) reads citations, tests choices and prepares the report.
+- [The math](src/dreamlab/analysis/games.py) assigns credit and measures interactions.
+- [The data notes](docs/locomo.md) explain the assumptions, exclusions and how to use your own LoCoMo file.
 
-![The studio showing which requests a chosen pair of memories covers](docs/studio/screens/study-night.png)
+The [advanced tutorial](docs/tutorial.md) keeps the authored cases, trace builders, model readers and search experiments available. See [privacy](docs/data-handling.md) and [backend checks](docs/acceptance.md). The full browser app remains on the `studio-v1` branch.
 
-```bash
-.venv/bin/pip install -c constraints.txt -e ".[studio]"
-npm --prefix web ci && npm --prefix web run build:studio
-dreamlab-studio --workspace studio-work --runs-root runs --cases-root work
-```
-
-Open the link it prints. The [studio guide](docs/studio/README.md) also covers the public demo.
-
-## Where to go next
-
-| You want to | Read |
-| --- | --- |
-| Work through each feature, on the command line and in Python | [docs/tutorial.md](docs/tutorial.md) |
-| Connect your own agent, search tool or model | [docs/tutorial.md](docs/tutorial.md#connect-your-own-agent-or-search) |
-| Use the browser studio, or publish the demo | [docs/studio/README.md](docs/studio/README.md) |
-| Know what is stored, what is private and what can be shared | [docs/data-handling.md](docs/data-handling.md) |
-| See a finished, shareable report (synthetic data) | [docs/example-report/report.md](docs/example-report/report.md) |
-| Check a file format | [docs/schemas](docs/schemas) |
-| See which test proves which requirement | [docs/acceptance.md](docs/acceptance.md), [studio](docs/studio/acceptance.md) |
-| See status, deviations and limits | [IMPLEMENTATION.md](IMPLEMENTATION.md) |
-| Read the full contract | [docs/spec](docs/spec/DreamLab-Measurement-V1-Spec.md) |
-
-## Reading results
-
-- **Coverage** arms ask whether the declared evidence was present. They say nothing about whether a reader would use it.
-- **Best set** is the best choice made *before* the next request is known. **After reveal** picks a set per request, so it is a benchmark and not something you could deploy.
-- **Shapley credit** divides credit inside one set. It does not tell you which memories to pick.
-- Workload weights are assumptions unless they are marked empirical.
-- One conversation is one data point, however many cells the grid has.
-
-## Develop
-
-```bash
-pytest
-```
-
-```bash
-ruff check . && mypy
-```
-
-```bash
-cd web && npm run lint && npm test && npm run build:public && npm run build:studio && npm run e2e
-```
-
-Install `.[dev,studio]` first. The browser tests also need `npx playwright install chromium`.
+For development install `.[dev]` in the virtual environment and run `pytest`, `ruff check .` and `mypy`.

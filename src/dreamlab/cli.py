@@ -1,4 +1,4 @@
-"""Command line. Every subcommand is a thin wrapper over dreamlab.api."""
+"""Measure memory salience. Start with dreamlab measure for the offline LoCoMo pilot."""
 
 from __future__ import annotations
 
@@ -47,6 +47,13 @@ def _budget(text: str) -> Budget:
     if len(parts) != 3 or not parts[2].isdecimal():
         raise DreamLabError("SCHEMA_INVALID", "budget must be N or UNIT:MODE:N", stage="cli")
     return parse_record(Budget, {"unit": parts[0], "mode": parts[1], "limit": int(parts[2])}, stage="cli")
+
+
+def cmd_measure(args: argparse.Namespace) -> tuple[Any, str]:
+    from .studies import locomo
+
+    result = locomo.measure(args.data or locomo.SAMPLE, args.sample, args.sessions, args.budget)
+    return result, locomo.summary(result)
 
 
 def cmd_doctor(args: argparse.Namespace) -> tuple[Any, str]:
@@ -345,6 +352,11 @@ def build_parser() -> argparse.ArgumentParser:
         p.set_defaults(handler=handler)
         return p
 
+    p = add("measure", cmd_measure, "start here: measure LoCoMo citation coverage offline")
+    p.add_argument("--data", type=Path, help="local locomo10.json (default: bundled conv-26 evidence IDs)")
+    p.add_argument("--sample", default="conv-26", help="conversation ID (default: conv-26)")
+    p.add_argument("--sessions", type=int, default=6, help="include this many sessions from the start (default: 6)")
+    p.add_argument("--budget", type=int, default=3, help="exact number of dialogue turns to keep (default: 3)")
     p = add("doctor", cmd_doctor, "check runtime capabilities")
     _remote(p)
     p = add("validate", cmd_validate, "check a draft, case or frozen directory")

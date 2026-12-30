@@ -5,7 +5,7 @@ Section 20 of the contract, with the tests that check each row.
 | ID | Requirement | Tests |
 | --- | --- | --- |
 | A01 | Authored round trip | `test_schema.py::test_A01_round_trip_preserves_semantics` |
-| A02 | Trace parity | `test_trace_parity.py::test_A02_both_paths_give_the_same_21_cells`, `test_cli.py::test_S08_readme_quick_start_runs_as_written` |
+| A02 | Trace parity | `test_trace_parity.py::test_A02_both_paths_give_the_same_21_cells`, `test_cli.py::test_S08_atlas_walkthrough_runs_as_written` |
 | A03 | Bad input | `test_schema.py::test_A03_malformed_cases_rejected`, `test_trace_parity.py::test_A03_bad_inputs`, `test_cli.py::test_failure_exit_codes_and_json_errors` |
 | A04 | Prefix isolation | `test_trace_parity.py::test_A04_suffix_never_changes_anything`, `test_free_form.py::test_A06_new_entities_and_values_flow_through` |
 | A05 | Corrected fact | `test_trace_parity.py::test_A05_conflicts_quarantine_and_repeats_collapse`, `test_schema.py::test_A05_duplicate_text_collapses_with_provenance_or_is_kept` |
@@ -34,4 +34,4 @@ Section 20 of the contract, with the tests that check each row.
 | S05 | Privacy | `test_measurement.py::test_S05_reader_sees_exactly_one_request_and_no_private_data`, `test_measurement.py::test_deterministic_reports_and_public_redaction`, `test_free_form.py::test_S05_credentials_never_reach_any_file_or_message` |
 | S06 | Resource limits | `test_execution.py::test_S06_hard_call_cap_holds_under_concurrency_and_retries`, `test_execution.py::test_S06_uncertain_call_blocks_until_explicitly_released` |
 | S07 | Provenance | `test_measurement.py::test_S07_recompute_every_aggregate_from_exports` |
-| S08 | Delivery | `test_cli.py::test_S08_readme_quick_start_runs_as_written`, `test_cli.py::test_S08_tutorial_python_blocks_run`, `test_cli.py::test_S08_published_schemas_are_current_and_accept_examples` |
+| S08 | Delivery | `test_cli.py::test_S08_atlas_walkthrough_runs_as_written`, `test_cli.py::test_S08_tutorial_python_blocks_run`, `test_cli.py::test_S08_published_schemas_are_current_and_accept_examples` |
