@@ -45,6 +45,26 @@ Two slots cover 6 questions without lookup. The third slot adds 2. Use `--json` 
 
 [notebooks/locomo_benchmark.ipynb](notebooks/locomo_benchmark.ipynb) runs all 10 LoCoMo conversations with charts. It compares Shapley with simpler rules on known and unseen questions, and with published evidence search. It also tests whether the chosen memories help two AI models answer correctly.
 
+## Study 02 · Inspect the memory index
+
+One original message is one memory. The [index](src/dreamlab/studies/study_02/memory_index.py) reads only dialogue fields through the selected session. It runs locally with the full LoCoMo file used by the notebook, at `work/locomo/locomo10.json`. Use `--data PATH` for another location. The bundled Study 01 sample contains IDs only.
+
+```bash
+.venv/bin/dreamlab index --turn D4:3
+.venv/bin/dreamlab index --sessions 6 --search necklace
+```
+
+The first command looks up Caroline's original message in all 419 turns of `conv-26`. The second searches only the first 108. Use `--sample conv-30` to change conversations. Add `--json` to inspect the session directory, checkpoint ID and matching turns. Text is printed only for explicit lookups or searches.
+
+```python
+from dreamlab.studies.study_02 import MemoryIndex
+
+with MemoryIndex(through=6) as history:
+    print(history.get_session(4))
+    print(history.get_turn("conv-26/D4:3").line)
+    print([turn.key for turn in history.search("necklace")])
+```
+
 ## Where to look in the code
 
 - [The experiment](src/dreamlab/studies/locomo.py) reads citations, tests choices and prepares the report.

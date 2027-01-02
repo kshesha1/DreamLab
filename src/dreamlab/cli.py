@@ -56,6 +56,28 @@ def cmd_measure(args: argparse.Namespace) -> tuple[Any, str]:
     return result, locomo.summary(result)
 
 
+def cmd_index(args: argparse.Namespace) -> tuple[Any, str]:
+    from .studies.study_02 import MemoryIndex
+
+    with MemoryIndex(args.data, args.sample, through=args.sessions) as history:
+        matches = []
+        if args.turn is not None:
+            matches = [history.get_turn(args.turn)]
+        elif args.search is not None:
+            matches = history.search(args.search)
+        result = {
+            "sample": history.conversation_id, "as_of": history.as_of, "checkpoint_id": history.checkpoint_id,
+            "sessions": [s.dump() for s in history.sessions], "turns": len(history.turns),
+            "matches": [dict(t.dump(), key=t.key) for t in matches],
+        }
+        lines = [f"{history.conversation_id} | {len(history.sessions)} sessions | {len(history.turns)} candidate memories",
+                 f"Through {history.as_of}"]
+        lines.extend(f"{t.key}  {t.line}" for t in matches)
+        if args.search is not None and not matches:
+            lines.append("No matches in these sessions.")
+        return result, "\n".join(lines)
+
+
 def cmd_doctor(args: argparse.Namespace) -> tuple[Any, str]:
     registry = _registry(args)
     fts = fts5_available()
@@ -357,6 +379,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sample", default="conv-26", help="conversation ID (default: conv-26)")
     p.add_argument("--sessions", type=int, default=6, help="include this many sessions from the start (default: 6)")
     p.add_argument("--budget", type=int, default=3, help="exact number of dialogue turns to keep (default: 3)")
+    p = add("index", cmd_index, "inspect the LoCoMo dialogue available to Study 02")
+    p.add_argument("--data", type=Path, help="full LoCoMo JSON file (default: work/locomo/locomo10.json)")
+    p.add_argument("--sample", default="conv-26", help="conversation ID (default: conv-26)")
+    p.add_argument("--sessions", type=int, help="stop after this session (default: all)")
+    view = p.add_mutually_exclusive_group()
+    view.add_argument("--turn", help="show an original turn, e.g. D4:3")
+    view.add_argument("--search", help="show up to five matching turns")
     p = add("doctor", cmd_doctor, "check runtime capabilities")
     _remote(p)
     p = add("validate", cmd_validate, "check a draft, case or frozen directory")
