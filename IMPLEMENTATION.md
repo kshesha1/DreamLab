@@ -1,6 +1,6 @@
 # Implementation progress
 
-Start with [the LoCoMo pilot](README.md) on `salience-first`. Run `.venv/bin/dreamlab measure` for an offline measurement of annotated evidence coverage. The [pilot notes](docs/locomo.md) explain its assumptions. The Studio app remains on `studio-v1`.
+Start with [the LoCoMo pilot](README.md) on `study_01`. Run `.venv/bin/dreamlab measure` for an offline measurement of annotated evidence coverage. The [pilot notes](docs/locomo.md) explain its assumptions. The Studio app remains on `studio-v1`.
 
 ## Original measurement backend
 

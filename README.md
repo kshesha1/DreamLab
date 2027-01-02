@@ -41,6 +41,10 @@ So `D4:3` earns **3½ out of 45**, or **7.78 percentage points**, tied with `D4:
 
 Two slots cover 6 questions without lookup. The third slot adds 2. Use `--json` to inspect every tie, exact fraction, pair interaction and question-to-turn mapping.
 
+## See the full benchmark
+
+[notebooks/locomo_benchmark.ipynb](notebooks/locomo_benchmark.ipynb) runs all 10 LoCoMo conversations with charts. It compares Shapley with simpler rules on known and unseen questions, and with published evidence search. It also tests whether the chosen memories help two AI models answer correctly.
+
 ## Where to look in the code
 
 - [The experiment](src/dreamlab/studies/locomo.py) reads citations, tests choices and prepares the report.
